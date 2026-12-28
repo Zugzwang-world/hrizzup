@@ -9,6 +9,7 @@ export const isObject = (value: unknown): value is JsonObject =>
 const DEEPEST = 24;
 /** Not text the database can keep: a zero character, or half of a two-part one. */
 const BROKEN_TEXT = /[\0\p{Surrogate}]/u;
+const ALL_BROKEN = new RegExp(BROKEN_TEXT, 'gu');
 
 /** Whether a value is plain data a page can hold: finite numbers, whole text, no `__proto__`, not too deep. */
 export function isJson(value: unknown, deep = 0): value is Json {
@@ -20,6 +21,18 @@ export function isJson(value: unknown, deep = 0): value is Json {
   return Object.entries(value).every(
     ([key, one]) => key !== '__proto__' && !BROKEN_TEXT.test(key) && isJson(one, deep + 1),
   );
+}
+
+/** At most so many letters of a text, without a zero character or half of a two-part one: a cut can fall through an emoji. */
+export const cut = (text: string, most: number): string =>
+  text.slice(0, most).replaceAll(ALL_BROKEN, '');
+
+/** A copy with every text in it mended the same way, for what a person typed or pasted. */
+export function mended<T>(value: T): T {
+  if (typeof value === 'string') return cut(value, value.length) as T;
+  if (Array.isArray(value)) return value.map(mended) as T;
+  if (!isObject(value)) return value;
+  return Object.fromEntries(Object.entries(value).map(([key, one]) => [key, mended(one)])) as T;
 }
 
 /**

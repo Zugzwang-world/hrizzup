@@ -1,3 +1,5 @@
+import { cut } from './json.ts';
+import { LIMITS } from './limits.ts';
 import type { Op, Step } from './types.ts';
 
 /** A step as far as taking back needs it. */
@@ -76,7 +78,7 @@ export function takeBack(step: Taken): { ops: Op[]; undoes: number; says: string
   const says = isBack
     ? `${REDID}${step.says.slice(UNDID.length)}`
     : `${UNDID}${step.says.replace(REDID, '')}`;
-  return { ops: step.back, undoes: step.n, says: says.slice(0, 80) };
+  return { ops: step.back, undoes: step.n, says: cut(says, LIMITS.says) };
 }
 const UNDID = 'Took back: ';
 const REDID = 'Brought back: ';

@@ -1,5 +1,6 @@
 import { type Band, bandsOf, type Page, resolve, type Thing, thingsOf } from '@hrizzup/page';
 import type { CSSProperties } from 'react';
+import { faceOf, fetchFace } from '@/components/remix/type.ts';
 import { Band as DrawnBand } from './band.tsx';
 import { busy, dressOf, pageStyle } from './ground.ts';
 import { read } from './read.ts';
@@ -42,6 +43,8 @@ export function Sheet({
   const letter = bands.every((band) => band.way === 'one' || band.way === 'list');
   const now = dressOf(look, hour);
   const drawn: Drawn = { page, files, stills, mode, awake, met, now };
+
+  if (!later) fetchFace(faceOf(look.text));
 
   return (
     <div

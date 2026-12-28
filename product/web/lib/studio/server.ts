@@ -1,24 +1,42 @@
 import { join } from 'node:path';
 import type { Records } from '@hrizzup/page';
 import { shelf } from '@hrizzup/shelf/all';
+import { database } from '@/lib/db.ts';
 import { currentEnvironment } from '@/lib/env.ts';
 import { type FileShelf, filesIn } from './files.ts';
+import { redisPresence } from './presence.ts';
 import type { Store } from './store.ts';
+import { databaseStore } from './store-database.ts';
 import { memoryStore } from './store-memory.ts';
 
-/** What the builder's server side works on. */
-export type Studio = { store: Store; files: FileShelf; shelf: Records; isStandIn: boolean };
+/** What the builder's server side works on. `files` is null where there is no place for them yet. */
+export type Studio = {
+  store: Store;
+  files: FileShelf | null;
+  shelf: Records;
+  isStandIn: boolean;
+};
 
 type Env = Readonly<Record<string, string | undefined>>;
 /** One for the whole process: Next.js loads a module more than once in development, and there must be one memory. */
 const held = globalThis as { hzStudio?: { at: string; studio: Studio } };
 
 /**
- * The store and the files, or null where nothing is set up yet. With `STUDIO_STORE=memory` (development only, never on Vercel) that is
- * the stand-in: pages in `STUDIO_DIR` (`/tmp/hz-studio`), files in `FILES_DIR` (its `files` folder).
+ * The store and the files, or null where there is no database. With `STUDIO_STORE=memory` (development only, never on Vercel) it is the
+ * stand-in: pages in `STUDIO_DIR` (`/tmp/hz-studio`), files in `FILES_DIR` (its `files` folder).
  */
 export function studio(env: Env = process.env): Studio | null {
-  if (env.STUDIO_STORE !== 'memory' || currentEnvironment(env) !== 'development') return null;
+  if (env.STUDIO_STORE !== 'memory' || currentEnvironment(env) !== 'development') {
+    const pool = database();
+    if (!pool) return null;
+    real ??= {
+      store: databaseStore(pool, redisPresence(env)),
+      files: null,
+      shelf,
+      isStandIn: false,
+    };
+    return real;
+  }
   const folder = env.STUDIO_DIR ?? '/tmp/hz-studio';
   const files = env.FILES_DIR ?? join(/* turbopackIgnore: true */ folder, 'files');
   const at = `${folder} ${files}`;
@@ -28,3 +46,4 @@ export function studio(env: Env = process.env): Studio | null {
   }
   return held.hzStudio.studio;
 }
+let real: Studio | undefined;
