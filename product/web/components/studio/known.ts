@@ -1,3 +1,4 @@
+import type { ShelfLike } from '@hrizzup/brain';
 import type { Thing } from '@hrizzup/page';
 import type { Rec } from './records.ts';
 
@@ -28,4 +29,21 @@ export async function fetchKnown(things: readonly Kind[]): Promise<boolean> {
     }),
   );
   return came.includes(true);
+}
+
+/**
+ * The shelf as whoever thinks of ideas asks it: the short card of every element, and the whole record of those on this page. Without a
+ * connection there may be none, and the ideas are then about the page alone.
+ */
+export async function shelfFor(things: readonly Kind[]): Promise<ShelfLike | undefined> {
+  const { loadCards } = await import('@hrizzup/shelf/load');
+  const [cards] = await Promise.all([loadCards().catch(() => undefined), fetchKnown(things)]);
+  if (!cards) return undefined;
+  return {
+    cards,
+    get: (is, ver) => {
+      const version = ver ?? cards.find((card) => card.key === is)?.version;
+      return version === undefined ? undefined : knownOf({ is, ver: version });
+    },
+  };
 }

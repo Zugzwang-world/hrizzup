@@ -5,5 +5,5 @@ export const studioAt = (
   more: Readonly<Record<string, string>> = {},
 ) => `/studio${screen}?${new URLSearchParams({ page, ...more })}`;
 
-/** Whether there is a screen to print from yet. Until then nothing leads to it. */
-export const PRINTS: boolean = false;
+/** Whether a gift's code and the one for people somebody meets can be printed: that comes with their own calls. */
+export const PRINTS_CODES: boolean = false;

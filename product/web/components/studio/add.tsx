@@ -17,6 +17,7 @@ import { linkWords } from '@/content/words/studio-links.ts';
 import { make, put } from './acts.ts';
 import { type Desk, useDesk } from './desk.ts';
 import styles from './drawers.module.css';
+import { FromShelf } from './from-shelf.tsx';
 import { linksOf } from './links/store.ts';
 import { comesDown, sheetOf } from './loose.ts';
 
@@ -180,6 +181,7 @@ export function Add({ at }: { at?: Landing }) {
       <button type="button" className={styles.room} onClick={() => setOpen({ what: 'room' })}>
         {says.add.room}
       </button>
+      <FromShelf {...(at ? { at } : {})} />
       <input
         ref={chooser}
         type="file"

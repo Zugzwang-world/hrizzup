@@ -64,9 +64,12 @@ export class Hands {
       case 'way':
         this.look(this.bandOf(act.of), act);
         break;
-      case 'own':
-        this.own(act.of, act);
+      case 'own': {
+        // Only how the new part looks: what the idea is called in the book doesn't belong on a page.
+        const { act: _, of, ...look } = act;
+        this.own(of, look);
         break;
+      }
       case 'up':
         this.up(act.of, act.to);
         break;

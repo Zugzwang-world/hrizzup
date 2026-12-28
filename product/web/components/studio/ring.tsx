@@ -25,6 +25,8 @@ const Edge = lazy(() => patient(() => import('./edge.tsx')).then((one) => ({ def
 /** Between its few words and what is chosen, or the edge of the screen. */
 const AIR = 16;
 const EDGE = 8;
+/** How far up from the lower edge a message for a moment reaches. */
+const MESSAGE = 96;
 /** The round plus between two parts stands at the page's right edge. */
 const PLUS = 44;
 
@@ -55,6 +57,7 @@ export function Ring({
     const node = ring.current;
     if (!root || !node || !chosen) return;
     let over = false;
+    const said = document.documentElement.style;
     // How much room its few words take, with some air: a first visit has a line under them.
     const words = node.querySelector<HTMLElement>('[data-words]');
     const room = (words?.offsetHeight ?? 50) + AIR;
@@ -113,6 +116,11 @@ export function Ring({
       const most = window.innerWidth - wide - EDGE;
       const free = most - PLUS >= EDGE ? most - PLUS : most;
       words.style.translate = `${Math.max(Math.min(left, free), EDGE) - left}px 0`;
+      // What is said for a moment comes up at the lower edge: above these words when they stand there.
+      const at = words.getBoundingClientRect();
+      const isLow = at.top < floor && at.bottom > floor - MESSAGE;
+      if (isLow) said.setProperty('--toast-up', `${window.innerHeight - at.top - EDGE}px`);
+      else said.removeProperty('--toast-up');
     };
     lay();
     window.addEventListener('scroll', side, { passive: true });
@@ -125,6 +133,7 @@ export function Ring({
       over = true;
       watch.disconnect();
       window.removeEventListener('scroll', side);
+      said.removeProperty('--toast-up');
     };
   });
 

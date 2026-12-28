@@ -12,7 +12,7 @@ import { says } from '@/content/words/studio.ts';
 import { goingWords } from '@/content/words/studio-going.ts';
 import { linkWords } from '@/content/words/studio-links.ts';
 import type { Act } from '../acts.ts';
-import { PRINTS, studioAt } from '../addresses.ts';
+import { studioAt } from '../addresses.ts';
 import { ask, type Finding } from '../calls.ts';
 import { Comes } from '../comes.tsx';
 import { useGo } from '../go.ts';
@@ -440,7 +440,7 @@ function Live({
         </div>
         <div className={styles.liveMore}>
           <Button href={studioAt(id, '/links')}>{says.share.choose}</Button>
-          {PRINTS && <Button href={studioAt(id, '/print')}>{says.share.print}</Button>}
+          <Button href={studioAt(id, '/print')}>{says.share.print}</Button>
           <Button kind="quiet" href={studioAt(id)}>
             {says.toPage}
           </Button>

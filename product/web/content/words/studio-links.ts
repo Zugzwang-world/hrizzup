@@ -35,6 +35,8 @@ export const linkWords = {
   openFor: (name: string) => `“${name}” is open`,
   opened: 'Open again.',
   codeShort: 'Code',
+  print: 'Print',
+  printFor: (name: string) => `Print “${name}”`,
   seeShort: 'See it',
   /** `lines`: what is off inside of what shows, such as a telephone number. */
   shows: (shown: number, all: number, lines = 0) => {

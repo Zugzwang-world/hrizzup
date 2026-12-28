@@ -12,7 +12,7 @@ import { people } from '@/content/words/people.ts';
 import { says } from '@/content/words/studio.ts';
 import { goingWords } from '@/content/words/studio-going.ts';
 import { linkWords } from '@/content/words/studio-links.ts';
-import { PRINTS, studioAt } from '../addresses.ts';
+import { PRINTS_CODES, studioAt } from '../addresses.ts';
 import { ask, type Mine } from '../calls.ts';
 import { useGo } from '../go.ts';
 import type { Start } from '../open.ts';
@@ -100,7 +100,9 @@ export function Give({
                   </Button>
                   <Button onClick={() => void copyText(link.address)}>{linkWords.copy}</Button>
                   <Button onClick={() => setCode(true)}>{linkWords.code}</Button>
-                  {PRINTS && <Button href={studioAt(id, '/print')}>{says.share.print}</Button>}
+                  {PRINTS_CODES && (
+                    <Button href={studioAt(id, '/print')}>{says.share.print}</Button>
+                  )}
                 </div>
                 <p className={styles.quiet}>
                   {link.state === 'made' ? words.states.made(gift.to) : words.late}

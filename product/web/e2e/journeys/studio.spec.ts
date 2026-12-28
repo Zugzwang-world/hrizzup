@@ -49,7 +49,11 @@ for (const [size, use] of Object.entries(SIZES)) {
       await expect(title(page)).toContainText('Radios with a second life');
 
       await press(tool(page, 'Add'), isPhone);
-      await press(page.getByRole('dialog').getByRole('button', { name: 'List' }), isPhone);
+      // Exact: the shelf in this drawer has elements whose names say "list" too.
+      await press(
+        page.getByRole('dialog').getByRole('button', { name: 'List', exact: true }),
+        isPhone,
+      );
       const names = page.getByRole('dialog').locator('[data-row] textarea, [data-row] input');
       await names.first().fill('A new cable');
       await expect(sheet(page).getByText('A new cable')).toBeVisible();

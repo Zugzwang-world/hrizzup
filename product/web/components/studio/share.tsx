@@ -63,6 +63,13 @@ export function Share() {
                     <Button kind="quiet" onClick={() => setCode(link.id)}>
                       {linkWords.codeShort}
                     </Button>
+                    <Button
+                      kind="quiet"
+                      href={studioAt(draft.id, '/print', { link: link.id })}
+                      aria-label={linkWords.printFor(nameOf(link))}
+                    >
+                      {linkWords.print}
+                    </Button>
                   </div>
                 </li>
               );

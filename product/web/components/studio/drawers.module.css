@@ -233,3 +233,9 @@
     }
   }
 }
+
+.shelf > h3 {
+  margin: 0 0 12px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}

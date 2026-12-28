@@ -12,6 +12,7 @@ import { type Places, places, slide } from '../slide.ts';
 import { Answer } from './answer.tsx';
 import './ghost.css';
 import styles from './ideas.module.css';
+import { broughtBy } from './ideas-of.ts';
 import { keptOf } from './kept.ts';
 import type { Guide, Standing } from './use-guide.ts';
 
@@ -109,6 +110,9 @@ export function OnPage({
     // The page already looks like this: the step only makes it true.
     step({ ops, says: standing.says }, { now: true, idea: true });
     const ref = draft.steps.at(-1)?.ref;
+    // What came from the library is held at once: its own words are the next thing to change.
+    const [brought] = broughtBy(standing.of, standing.page);
+    if (brought) desk.choose({ sort: 'thing', id: brought.id });
     toast({
       says: idea.asks ? words.tells(idea.asks.tells) : `${standing.says}.`,
       act: {

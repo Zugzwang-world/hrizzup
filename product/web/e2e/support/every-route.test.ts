@@ -85,6 +85,7 @@ const NEVER = {
       'studio/messages/page.tsx',
       'studio/page.tsx',
       'studio/pages/page.tsx',
+      'studio/print/page.tsx',
       'studio/publish/page.tsx',
     ],
   'Hrizzup’s own people only, and nothing of the studio in it': [

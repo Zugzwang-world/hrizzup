@@ -55,6 +55,13 @@ export const studioBPages: readonly Page[] = [
     absentOn: ['production'],
   },
   {
+    route: '/studio/print',
+    name: 'studio-print',
+    path: '/studio/print?page=p_trialradio00',
+    budget: 'standard',
+    absentOn: ['production'],
+  },
+  {
     route: '/studio/messages',
     name: 'studio-messages',
     path: '/studio/messages?page=p_trialradio00',
