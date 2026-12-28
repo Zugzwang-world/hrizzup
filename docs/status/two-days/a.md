@@ -5,7 +5,7 @@
 ## Done
 
 - **Database 1:** drafts, their steps, files, stills and trash ([studio-database.md](../../design/studio-database.md)), and four more words the site keeps for itself (gift, market, meet, messages).
-- **The purge test asks for three seconds instead of two** (the founder's decision, 28 December 2026; [pages-t19.md](../../design/pages-t19.md), section 8, set B).
+- **Its review found four races** (the daily tidy, and making room for a file, could each take something somebody was just using). All four are closed, each with a test that holds one side open until the other waits.
 
 ## Doing
 
@@ -21,7 +21,7 @@
 
 ## Decisions
 
-- The timing extras of pages-t19.md's set A (a log of every read, a late probe) aren't in: they only report, and nothing waits for them.
+- A draft kept by a sign-in is never refused for its size: what was made without an account always comes along.
 
 ## Open
 

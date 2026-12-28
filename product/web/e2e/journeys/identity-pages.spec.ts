@@ -27,10 +27,10 @@ import { type Engine, stagingKeys } from '../support/test-accounts.ts';
  * - **R1:** the first read showing the new content must have been sent within 1,500 ms of the write's answer and must say
  *   `x-vercel-cache: REVALIDATED` (what Vercel documents for the first request after a deletion by tag) or `MISS`: a render, not a
  *   kept copy (`HIT`) or one refreshed in the background (`STALE`);
- * - **R2:** on the edge, every read sent 3,000 ms or more after the answer, up to 6,000 ms (past the second purge, at 5 seconds),
+ * - **R2:** on the edge, every read sent 2,000 ms or more after the answer, up to 6,000 ms (past the second purge, at 5 seconds),
  *   shows the new content too (Vercel documents 300 ms for a purge to reach every cache, not an instant; the previews measured up to
  *   about 1.6 s). Off the edge (this Mac's `next start`) every read after the first new one does, the strict rule;
- * - **R3:** every read that shows the old content after a new one, and was sent before 3,000 ms, is reported (the console and a test
+ * - **R3:** every read that shows the old content after a new one, and was sent before 2,000 ms, is reported (the console and a test
  *   annotation: when it was sent, `x-vercel-cache`, `x-vercel-id`, `age`), never dropped. The reports show whether any flip-back is
  *   left, and whether it comes from another region or the same one, so a later milestone can tighten R2.
  *

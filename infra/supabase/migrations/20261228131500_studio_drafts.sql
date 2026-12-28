@@ -191,13 +191,15 @@ security definer
 set search_path = ''
 as $$
 begin
+  -- Hold the file before looking for other pages that have it: a page that is just taking it holds its row too (the foreign key),
+  -- so the look comes after that page has it, or that page finds the file gone.
+  perform 1 from studio.files f where f.id = old.file_id for update;
   delete from studio.files f
   where f.id = old.file_id and not exists (select 1 from studio.page_files pf where pf.file_id = old.file_id);
   return null;
 end;
 $$;
-comment on function studio._page_file_gone() is
-  'A file goes with the last page that held it. (Two pages that go at the same moment may leave it to the daily tidy.)';
+comment on function studio._page_file_gone() is 'A file goes with the last page that held it.';
 create trigger page_files_gone
   after delete on studio.page_files
   for each row execute function studio._page_file_gone();
@@ -411,16 +413,19 @@ $$;
 comment on function studio._files_held(uuid, bytea) is 'The files that count towards one person''s, or one browser''s, room.';
 
 -- Makes room: files that only the history still names go, oldest first, until `need` bytes are free or none is left. What a page
--- shows now is never touched, nor anything sent within the last hour.
-create function studio._free_files(who uuid, owner bytea, need bigint)
+-- shows now is never touched, nor what is just being brought back (`but`), nor anything sent within the last hour. A page somebody
+-- is writing to at this moment is passed over: its next step may bring back any of its files.
+create function studio._free_files(who uuid, owner bytea, need bigint, but text[])
 returns void
 language plpgsql
 set search_path = ''
 as $$
 declare
-  mine text[] := array(select p.id from studio.pages p where p.user_id = _free_files.who or p.owner_hash = _free_files.owner);
+  mine text[];
   named text[];
 begin
+  mine := array(select p.id from studio.pages p where p.user_id = _free_files.who or p.owner_hash = _free_files.owner
+                for no key update skip locked);
   select coalesce(array_agg(distinct i), '{}') into named
   from unnest(mine) as m(page) cross join lateral unnest(studio._files_named(m.page)) i;
   delete from studio.page_files pf
@@ -429,13 +434,47 @@ begin
       select f.id, sum(f.bytes) over (order by f.created_at, f.id) - f.bytes as before
       from studio.files f
       where f.id in (select g.file_id from studio.page_files g where g.page_id = any (mine))
-        and f.id <> all (named)
+        and f.id <> all (named) and f.id <> all (_free_files.but)
         and f.created_at < pg_catalog.clock_timestamp() - interval '1 hour') x
     where x.before < _free_files.need);
 end;
 $$;
-comment on function studio._free_files(uuid, bytea, bigint) is
-  'Makes room for a new file by letting go of files that only the history still names, oldest first. Taking such a step back later leaves the picture out.';
+comment on function studio._free_files(uuid, bytea, bigint, text[]) is
+  'Makes room for a new file by letting go of files that only the history still names, oldest first, but never those in `but`. Taking such a step back later leaves the picture out.';
+
+-- Room for the files of one person or browser: counted one at a time for each, so nobody passes the limit by asking twice at once.
+create function studio._hold_room(who uuid, owner bytea)
+returns void
+language sql
+set search_path = ''
+as $$
+  select pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(
+    'studio:files:' || coalesce(_hold_room.who::text, encode(_hold_room.owner, 'hex')), 0))
+$$;
+comment on function studio._hold_room(uuid, bytea) is 'Everybody else who wants to count this person''s, or this browser''s, files waits until the transaction ends.';
+
+create function studio._make_room(who uuid, owner bytea, more bigint, but text[])
+returns void
+language plpgsql
+set search_path = ''
+as $$
+declare
+  most bigint := (studio._settings()).person_bytes_max;
+  held bigint;
+begin
+  select coalesce(sum(h.bytes), 0) into held from studio._files_held(_make_room.who, _make_room.owner) h;
+  if held + _make_room.more <= most then
+    return;
+  end if;
+  perform studio._free_files(_make_room.who, _make_room.owner, held + _make_room.more - most, _make_room.but);
+  select coalesce(sum(h.bytes), 0) into held from studio._files_held(_make_room.who, _make_room.owner) h;
+  if held + _make_room.more > most then
+    raise exception 'Your pictures and sounds have no more room' using errcode = 'HZB01', detail = 'person_bytes', hint = most::text;
+  end if;
+end;
+$$;
+comment on function studio._make_room(uuid, bytea, bigint, text[]) is
+  'Makes sure `more` bytes fit beside what somebody holds, letting go of what only the history names if they must; the caller holds the room (_hold_room). Refused: HZB01 person_bytes.';
 
 create function studio._may_use(f studio.files, who uuid, owner bytea)
 returns boolean
@@ -450,26 +489,39 @@ $$;
 comment on function studio._may_use(studio.files, uuid, bytea) is
   'Whether somebody may put a file on their page: sent by this browser and on no page yet, on a page of theirs, or on an example.';
 
-create function studio._take_files(page text, files text[], who uuid, owner bytea)
+create function studio._take_files(p studio.pages, files text[], who uuid, owner bytea)
 returns void
 language plpgsql
 set search_path = ''
 as $$
+declare
+  fresh text[] := array(select distinct i from unnest(_take_files.files) i
+                        where not exists (select 1 from studio.page_files pf where pf.page_id = p.id and pf.file_id = i));
 begin
-  insert into studio.page_files (page_id, file_id)
-  select _take_files.page, f.id
-  from studio.files f
-  where f.id = any (_take_files.files) and studio._may_use(f, _take_files.who, _take_files.owner)
-  on conflict do nothing;
-  update studio.files f set sent_by = null where f.id = any (_take_files.files) and f.sent_by = _take_files.owner;
-  if exists (select 1 from unnest(_take_files.files) i
-             where not exists (select 1 from studio.page_files pf where pf.page_id = _take_files.page and pf.file_id = i)) then
+  if cardinality(fresh) = 0 then
+    return;
+  end if;
+  perform studio._hold_room(p.user_id, p.owner_hash);
+  begin
+    insert into studio.page_files (page_id, file_id)
+    select p.id, f.id
+    from studio.files f
+    where f.id = any (fresh) and studio._may_use(f, _take_files.who, _take_files.owner)
+    order by f.id
+    on conflict do nothing;
+  exception when foreign_key_violation then
+    raise exception 'No such file' using errcode = 'P0002', detail = 'file';
+  end;
+  update studio.files f set sent_by = null where f.id = any (fresh) and f.sent_by = _take_files.owner;
+  if exists (select 1 from unnest(fresh) i
+             where not exists (select 1 from studio.page_files pf where pf.page_id = p.id and pf.file_id = i)) then
     raise exception 'No such file' using errcode = 'P0002', detail = 'file';
   end if;
+  perform studio._make_room(p.user_id, p.owner_hash, 0, _take_files.files);
 end;
 $$;
-comment on function studio._take_files(text, text[], uuid, bytea) is
-  'Puts files on a page, those studio._may_use allows. Any other is P0002.';
+comment on function studio._take_files(studio.pages, text[], uuid, bytea) is
+  'Puts files on a page, those studio._may_use allows, if they fit beside what its owner holds. Refused: any other P0002 (detail `file`), no room HZB01 person_bytes.';
 
 
 -- 5. Pages ---------------------------------------------------------------------------------------------------------
@@ -529,7 +581,7 @@ begin
   exception when check_violation then
     raise exception 'The answers or what it was made from can''t be stored' using errcode = 'invalid_parameter_value';
   end;
-  perform studio._take_files(p.id, coalesce(page_start.files, '{}') || studio._file_ids(page_start.doc::text), who, page_start.owner);
+  perform studio._take_files(p, coalesce(page_start.files, '{}') || studio._file_ids(page_start.doc::text), who, page_start.owner);
   return jsonb_build_object('id', p.id, 'rev', p.rev);
 end;
 $$;
@@ -610,7 +662,7 @@ begin
 end;
 $$;
 comment on function studio.page_keep(bytea) is
-  'The signed-in person takes every unsigned draft of this browser; from then on the browser''s secret opens none of them, and none goes by itself: {kept: [ids]}. Refused: nobody signed in 42501.';
+  'The signed-in person takes every unsigned draft of this browser; from then on the browser''s secret opens none of them, and none goes by itself: {kept: [ids]}. Nothing is refused for being too much: somebody who then holds more than their room can''t add until they hold less. Refused: nobody signed in 42501.';
 
 create function studio.page_beside(page text, owner bytea, changes jsonb)
 returns jsonb
@@ -721,7 +773,7 @@ begin
   end if;
   named := studio._file_ids((select string_agg(s.ops::text, ' ') from studio.steps s where s.page_id = p.id and s.n > p.rev));
   if cardinality(named) > 0 then
-    perform studio._take_files(p.id, named, auth.uid(), steps_write.owner);
+    perform studio._take_files(p, named, auth.uid(), steps_write.owner);
   end if;
 
   -- Older steps are folded into the page: over the count, or over the weight (then down to three quarters of it). The steps of this
@@ -859,7 +911,6 @@ declare
   f studio.files;
   whose_user uuid;
   whose_hash bytea;
-  held bigint;
 begin
   if file_add.file is null or file_add.file !~ '^[fd]_[A-Za-z0-9]{16}$' or octet_length(file_add.owner) <> 32
      or file_add.sort is null or file_add.sort not in ('picture', 'cut', 'ink', 'sound', 'model', 'doc')
@@ -880,8 +931,7 @@ begin
     whose_hash := file_add.owner;
   end if;
 
-  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(
-    'studio:files:' || coalesce(whose_user::text, encode(whose_hash, 'hex')), 0));
+  perform studio._hold_room(whose_user, whose_hash);
   select x.* into f from studio.files x where x.id = file_add.file;
   if f.id is not null then
     if exists (select 1 from studio.page_files pf where pf.file_id = f.id and pf.page_id = p.id)
@@ -894,14 +944,7 @@ begin
   if p.id is null and (select count(*) from studio.files x where x.sent_by = file_add.owner) >= cfg.files_waiting_max then
     raise exception 'Too many files wait for a page' using errcode = 'HZB01', detail = 'files_waiting', hint = cfg.files_waiting_max::text;
   end if;
-  select coalesce(sum(h.bytes), 0) into held from studio._files_held(whose_user, whose_hash) h;
-  if held + file_add.bytes > cfg.person_bytes_max then
-    perform studio._free_files(whose_user, whose_hash, held + file_add.bytes - cfg.person_bytes_max);
-    select coalesce(sum(h.bytes), 0) into held from studio._files_held(whose_user, whose_hash) h;
-    if held + file_add.bytes > cfg.person_bytes_max then
-      raise exception 'Your pictures and sounds have no more room' using errcode = 'HZB01', detail = 'person_bytes', hint = cfg.person_bytes_max::text;
-    end if;
-  end if;
+  perform studio._make_room(whose_user, whose_hash, file_add.bytes, '{}');
 
   insert into studio.files (id, sort, bytes, sent_by)
   values (file_add.file, file_add.sort, file_add.bytes, case when p.id is null then file_add.owner end);
@@ -926,14 +969,25 @@ security definer
 set search_path = ''
 as $$
 declare
+  who uuid := studio._who();
+  most bigint := (studio._settings()).file_bytes_max;
   p studio.pages;
   f studio.files;
+  whose_user uuid;
+  whose_hash bytea;
+  more bigint;
 begin
   if file_here.page is not null then
     p := studio._page(file_here.page, file_here.owner, false);
+    whose_user := p.user_id;
+    whose_hash := p.owner_hash;
+  elsif file_here.owner is null then
+    raise exception 'No such file' using errcode = 'P0002';
   else
-    perform studio._who();
+    whose_user := who;
+    whose_hash := file_here.owner;
   end if;
+  perform studio._hold_room(whose_user, whose_hash);
   select x.* into f from studio.files x where x.id = file_here.file for no key update;
   if f.id is null
      or not (case when p.id is null then coalesce(f.sent_by = file_here.owner, false)
@@ -943,6 +997,15 @@ begin
   if f.state = 'coming' then
     if exists (select 1 from unnest(file_here.objects) o where o is null or o not like 'studio/' || f.id || '/%') then
       raise exception 'A file''s objects lie under its own ID' using errcode = 'invalid_parameter_value';
+    end if;
+    -- What was announced is never believed: what arrived counts.
+    if file_here.bytes > most then
+      raise exception 'That file is too big' using errcode = 'HZB01', detail = 'file_bytes', hint = most::text;
+    end if;
+    -- One announced more than an hour ago had stopped counting (_files_held).
+    more := file_here.bytes - case when f.created_at > pg_catalog.clock_timestamp() - interval '1 hour' then f.bytes else 0 end;
+    if more > 0 then
+      perform studio._make_room(whose_user, whose_hash, more, array[f.id]);
     end if;
     begin
       update studio.files x
@@ -958,7 +1021,7 @@ end;
 $$;
 comment on function studio.file_here(text, bytea, text, bigint, jsonb, text[]) is
   'A file is in storage: what its objects weigh, its facts and where they lie. Said twice, the first stands: {file, sort, state, bytes, facts}. '
-  'Refused: no such file, or it went in the meantime, P0002 (the caller then removes the objects it put there); 42501, 22023.';
+  'Refused: no such file, or it went in the meantime, P0002; bigger than a file may be, or than its owner has room for, HZB01 file_bytes | person_bytes (each time the caller removes the objects it put there); 42501, 22023.';
 
 
 -- 8. Stills --------------------------------------------------------------------------------------------------------
@@ -1086,17 +1149,26 @@ set search_path = ''
 as $$
 declare
   t timestamptz := pg_catalog.clock_timestamp();
+  long_ago timestamptz := t - (studio._settings()).draft_days * interval '1 day';
+  quiet text[];
+  lost text[];
   drafts_gone integer;
   files_gone integer;
 begin
-  delete from studio.pages p
-  where p.id in (select x.id from studio.pages x
-                 where x.owner_hash is not null and x.touched_at < t - (studio._settings()).draft_days * interval '1 day'
-                 order by x.touched_at limit 5000);
+  -- What somebody is just keeping, changing or placing is locked, so it is passed over and looked at again tomorrow. The second look,
+  -- once the rows are held, is the one that counts.
+  quiet := array(select x.id from studio.pages x
+                 where x.owner_hash is not null and x.touched_at < long_ago
+                 order by x.touched_at limit 5000
+                 for update skip locked);
+  delete from studio.pages p where p.id = any (quiet) and p.owner_hash is not null and p.touched_at < long_ago;
   get diagnostics drafts_gone = row_count;
+  lost := array(select f.id from studio.files f
+                where f.created_at < t - interval '1 day'
+                  and (f.state = 'coming' or not exists (select 1 from studio.page_files pf where pf.file_id = f.id))
+                for update skip locked);
   delete from studio.files f
-  where f.created_at < t - interval '1 day'
-    and (f.state = 'coming' or not exists (select 1 from studio.page_files pf where pf.file_id = f.id));
+  where f.id = any (lost) and (f.state = 'coming' or not exists (select 1 from studio.page_files pf where pf.file_id = f.id));
   get diagnostics files_gone = row_count;
   return jsonb_build_object('drafts', drafts_gone, 'files', files_gone);
 end;

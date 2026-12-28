@@ -284,3 +284,225 @@ describe('deleting a page while things arrive for it', () => {
     expect(rows).toEqual([{ pages: 0, files: 0, stills: 0 }]);
   });
 });
+
+/**
+ * Two things at the same moment, in an order no sleep decides: `first` runs its work and keeps its transaction open until a second
+ * connection waits on a lock (or, where the second must pass it by, until the second has finished), then commits.
+ */
+async function whileHeld<T>(
+  first: (client: pg.Client) => Promise<unknown>,
+  second: () => Promise<T>,
+): Promise<T> {
+  const holder = new pg.Client({
+    connectionString: address,
+    application_name: 'studio-races-hold',
+  });
+  await holder.connect();
+  try {
+    await holder.query('begin');
+    await first(holder);
+    let isDone = false;
+    const answer = second().finally(() => {
+      isDone = true;
+    });
+    answer.catch(() => {});
+    for (let waited = 0; waited < 500 && !isDone; waited++) {
+      const { rows } = await admin.query<{ n: number }>(
+        `select count(*)::int as n from pg_stat_activity
+         where wait_event_type = 'Lock' and application_name like 'studio-races%'`,
+      );
+      if ((rows[0]?.n ?? 0) > 0) break;
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    }
+    await holder.query('commit');
+    return await answer;
+  } finally {
+    await holder.end();
+  }
+}
+
+/** The same call as the app makes it, inside an open transaction. */
+async function asApp(client: pg.Client, who: string | null, text: string, values: unknown[]) {
+  await client.query(
+    `select set_config('role', 'hrizzup_app', true), set_config('request.jwt.claims', $1, true),
+            set_config('request.jwt.claim.sub', $2, true)`,
+    [JSON.stringify(who ? { sub: who, role: 'authenticated' } : { role: 'anon' }), who ?? ''],
+  );
+  return (await client.query(`select (${text}) as answer`, values)).rows[0].answer;
+}
+
+const picture = async (owner: Buffer, page: string | null, id: string) => {
+  await call(null, 'studio.file_add($1, $2, $3, $4, $5)', [page, owner, id, 'picture', 300_000]);
+  await call(null, 'studio.file_here($1, $2, $3, $4, $5, $6)', [
+    page,
+    owner,
+    id,
+    300_000,
+    { wide: 10 },
+    [`studio/${id}/320`],
+  ]);
+};
+const showing = (id: string) => ({ ...doc(), things: [id] });
+const placing = (id: string) =>
+  JSON.stringify([
+    {
+      ref: `place_${id}`,
+      who: 'hand',
+      says: 'Placed a picture',
+      ops: [{ do: 'set', at: 'things/0', to: id }],
+      back: [],
+    },
+  ]);
+const isThere = async (table: 'pages' | 'files', id: string) =>
+  ((await admin.query(`select 1 from studio.${table} where id = $1`, [id])).rowCount ?? 0) > 0;
+
+describe('what somebody is just using is never thrown away', () => {
+  const quiet = (id: string) =>
+    admin.query("update studio.pages set touched_at = now() - interval '40 days' where id = $1", [
+      id,
+    ]);
+  /** The daily tidy as the schedule runs it, on a connection of its own. */
+  const tidy = async () => {
+    const client = new pg.Client({
+      connectionString: address,
+      application_name: 'studio-races-tidy',
+    });
+    await client.connect();
+    try {
+      await client.query('select studio._tidy()');
+    } finally {
+      await client.end();
+    }
+  };
+
+  it('the tidy passes by a quiet draft that somebody keeps at that moment, and one that is being changed', async () => {
+    const [kept, changed] = [pageId(600), pageId(601)];
+    await start(null, browser(60), kept);
+    await quiet(kept);
+    await whileHeld(
+      (client) => asApp(client, person(2), 'studio.page_keep($1)', [browser(60)]),
+      tidy,
+    );
+    await start(null, browser(61), changed);
+    await quiet(changed);
+    await whileHeld(
+      (client) =>
+        asApp(client, null, 'studio.steps_write($1, $2, 0, $3, $4)', [
+          changed,
+          browser(61),
+          doc('B'),
+          added('late_x'),
+        ]),
+      tidy,
+    );
+    expect([await isThere('pages', kept), await isThere('pages', changed)]).toEqual([true, true]);
+  });
+
+  it('the tidy passes by a file from yesterday that a page is just taking', async () => {
+    const id = fileId(610);
+    await picture(browser(62), null, id);
+    await admin.query(
+      "update studio.files set created_at = now() - interval '2 days' where id = $1",
+      [id],
+    );
+    await whileHeld(
+      (client) =>
+        asApp(client, null, 'studio.page_start($1, $2, $3, $4, null, null, null)', [
+          pageId(610),
+          browser(62),
+          'mine',
+          showing(id),
+        ]),
+      tidy,
+    );
+    expect(await isThere('files', id)).toBe(true);
+  });
+
+  it('a picture that another page is just taking stays when the first page is deleted', async () => {
+    const [id, owner] = [fileId(620), browser(63)];
+    await start(null, owner, pageId(620));
+    await start(null, owner, pageId(621));
+    await picture(owner, pageId(620), id);
+    await whileHeld(
+      (client) =>
+        asApp(client, null, 'studio.steps_write($1, $2, 0, $3, $4)', [
+          pageId(621),
+          owner,
+          showing(id),
+          placing(id),
+        ]),
+      () => call(null, 'studio.page_delete($1, $2)', [pageId(620), owner]),
+    );
+    expect(await isThere('files', id)).toBe(true);
+  });
+
+  it('making room never takes the picture that a step is just bringing back', async () => {
+    const [page, owner, old] = [pageId(630), browser(64), fileId(630)];
+    await start(null, owner, page);
+    await picture(owner, page, old);
+    await admin.query(
+      "update studio.files set created_at = now() - interval '3 hours' where id = $1",
+      [old],
+    );
+    await withLimits({ person_bytes_max: 1_048_576 }, async () => {
+      const answer = await whileHeld(
+        (client) =>
+          asApp(client, null, 'studio.steps_write($1, $2, 0, $3, $4)', [
+            page,
+            owner,
+            showing(old),
+            placing(old),
+          ]),
+        () =>
+          Promise.allSettled([
+            call(null, 'studio.file_add($1, $2, $3, $4, $5)', [
+              page,
+              owner,
+              fileId(631),
+              'picture',
+              900_000,
+            ]),
+          ]),
+      );
+      expect(refusals(answer)).toEqual(['HZB01']);
+    });
+    expect(await isThere('files', old)).toBe(true);
+  });
+});
+
+describe('a sign-in deleted the way Supabase Auth deletes it', () => {
+  it('takes its pages, files and stills along, as the role that may do nothing here itself', async () => {
+    const id = fileId(700);
+    await start(person(6), null, pageId(700));
+    await call(person(6), 'studio.file_add($1, null, $2, $3, $4)', [
+      pageId(700),
+      id,
+      'picture',
+      10,
+    ]);
+    await call(person(6), 'studio.file_here($1, null, $2, $3, $4, $5)', [
+      pageId(700),
+      id,
+      10,
+      {},
+      [`studio/${id}/320`],
+    ]);
+    const url = new URL(address as string);
+    url.username = 'supabase_auth_admin';
+    const auth = new pg.Client({ connectionString: url.href });
+    await auth.connect();
+    try {
+      await auth.query('delete from auth.users where id = $1', [person(6)]);
+    } finally {
+      await auth.end();
+    }
+    expect([await isThere('pages', pageId(700)), await isThere('files', id)]).toEqual([
+      false,
+      false,
+    ]);
+    const { rows } = await admin.query('select path from studio.trash where path = $1', [
+      `studio/${id}/320`,
+    ]);
+    expect(rows).toHaveLength(1);
+  });
+});

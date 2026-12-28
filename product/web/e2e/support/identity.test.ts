@@ -57,9 +57,9 @@ describe('the robots rule of a page', () => {
 });
 
 describe('the reads that follow a write', () => {
-  it('state the rule in numbers: 1,500 ms for the first new read, 3,000 ms for the edge to settle', () => {
+  it('state the rule in numbers: 1,500 ms for the first new read, 2,000 ms for the edge to settle', () => {
     expect(FIRST_NEW_WITHIN_MS).toBe(1500);
-    expect(SETTLED_FROM_MS).toBe(3000);
+    expect(SETTLED_FROM_MS).toBe(2000);
   });
 
   it('pass when the first new read was sent in time and said MISS, and every later one is new', () => {
@@ -115,15 +115,15 @@ describe('the reads that follow a write', () => {
     });
   });
 
-  describe('R2: from 3,000 ms on, the edge shows the new content', () => {
-    it('passes old content at 2,999 ms (a flip-back) and fails it at 3,000 ms', () => {
-      const early = judgeReads([read(100, 'new', 'MISS'), read(2999, 'old', 'HIT')], isNew, true);
+  describe('R2: from 2,000 ms on, the edge shows the new content', () => {
+    it('passes old content at 1,999 ms (a flip-back) and fails it at 2,000 ms', () => {
+      const early = judgeReads([read(100, 'new', 'MISS'), read(1999, 'old', 'HIT')], isNew, true);
       expect(early.problems).toEqual([]);
       expect(early.flipBacks).toHaveLength(1);
-      const late = judgeReads([read(100, 'new', 'MISS'), read(3000, 'old', 'HIT')], isNew, true);
+      const late = judgeReads([read(100, 'new', 'MISS'), read(2000, 'old', 'HIT')], isNew, true);
       expect(late.problems).toHaveLength(1);
-      expect(late.problems[0]).toContain('3000 ms after the write');
-      expect(late.problems[0]).toContain('3000 ms or more after it');
+      expect(late.problems[0]).toContain('2000 ms after the write');
+      expect(late.problems[0]).toContain('2000 ms or more after it');
       expect(late.flipBacks).toEqual([]);
     });
 
@@ -141,7 +141,7 @@ describe('the reads that follow a write', () => {
 
     it('names the cache word, the machine and the age of the read that failed it', () => {
       const { problems } = judgeReads(
-        [read(100, 'new', 'MISS'), read(3500, 'old', 'STALE', 'fra1::iad1::zz9-7', '12')],
+        [read(100, 'new', 'MISS'), read(2500, 'old', 'STALE', 'fra1::iad1::zz9-7', '12')],
         isNew,
         true,
       );
@@ -158,13 +158,13 @@ describe('the reads that follow a write', () => {
   });
 
   describe('R3: every earlier flip-back is reported, never dropped', () => {
-    it('returns each read of the old content after a new one, before 3,000 ms, with its headers', () => {
+    it('returns each read of the old content after a new one, before 2,000 ms, with its headers', () => {
       const reads = [
         read(100, 'new', 'REVALIDATED', 'bom1::a-1', '0'),
         read(350, 'old', 'STALE', 'bom1::b-2', '41'),
         read(600, 'new', 'HIT', 'bom1::a-3', '0'),
-        read(2999, 'old', 'HIT', 'sin1::c-4', '57'),
-        read(3250, 'new', 'HIT'),
+        read(1999, 'old', 'HIT', 'sin1::c-4', '57'),
+        read(2250, 'new', 'HIT'),
       ];
       const { problems, flipBacks, firstNewMs } = judgeReads(reads, isNew, true);
       expect(problems).toEqual([]);

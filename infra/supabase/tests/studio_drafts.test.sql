@@ -1,4 +1,5 @@
--- Tests of database 1 (studio drafts), tried as they stand: 213 pass. For infra/supabase/tests/studio_drafts.test.sql.
+-- Tests for migrations/*_studio_drafts.sql (docs/design/studio-database.md): who may do what, whose a draft is, steps, files, stills, the
+-- trash and the daily tidy. Run by the Database check on every pull request.
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
@@ -52,7 +53,7 @@ create function pg_temp.step(ref text, says text default 'Changed the name', ops
   select jsonb_build_object('ref', ref, 'who', 'hand', 'says', says, 'ops', ops, 'back', '[{"do": "set", "at": "name", "to": "y"}]'::jsonb) || more $$;
 create function pg_temp.write_sql(browser integer, page integer, was bigint, doc jsonb, variadic steps jsonb[]) returns text language sql as $$
   select format('studio.steps_write(%L, %s, %s, %L::jsonb, %L::jsonb)', pg_temp.pid(page), pg_temp.hq(browser), was, doc::text, to_jsonb(steps)::text) $$;
-select plan(213);
+select plan(218);
 
 insert into auth.users (id, email, email_confirmed_at)
 select pg_temp.uid(n)::uuid, 'person' || n || '@studio.test', now() from generate_series(1, 9) n;
@@ -252,6 +253,19 @@ update studio.files set created_at = now() - interval '2 hours' where id in (pg_
 select is(pg_temp.add(null, 6, 30, pg_temp.fid(12), 500000), array['ok', null, null], 'later the oldest that the page doesn''t show makes way');
 select is((select array_agg(id order by id) from studio.files where id in (pg_temp.fid(1), pg_temp.fid(10), pg_temp.fid(11), pg_temp.fid(12))), array[pg_temp.fid(1), pg_temp.fid(11), pg_temp.fid(12)], 'only that one, and not the one on the page');
 select is((select array_agg(path) from studio.trash), array['studio/' || pg_temp.fid(10) || '/320'], 'its object is left to the trash');
+
+-- The room holds however a file comes: sent signed out under another secret each time and then placed, or announced as one byte.
+select pg_temp.start(4, null, 36);
+select pg_temp.add(null, 100 + n, null, pg_temp.fid(70 + n), 500000) from generate_series(1, 3) n;
+select pg_temp.here(null, 100 + n, null, pg_temp.fid(70 + n), 500000) from generate_series(1, 3) n;
+create function pg_temp.place(browser integer, was bigint, file integer) returns text[] language sql as $$
+  select (pg_temp.err(4, pg_temp.write_sql(browser, 36, was, pg_temp.doc('A page', jsonb_build_object('picture', pg_temp.fid(file))),
+    pg_temp.step('place_' || file, 'Placed a picture', jsonb_build_array(jsonb_build_object('do', 'set', 'at', 'picture', 'to', pg_temp.fid(file)))))))[1:2] $$;
+select is(array[(pg_temp.place(101, 0, 71))[1], (pg_temp.place(102, 1, 72))[1]], array['ok', 'ok'], 'two pictures from two browsers come onto one person''s page');
+select is(pg_temp.place(103, 2, 73), array['HZB01', 'person_bytes'], 'the third doesn''t fit: whoever sent it, it is the owner''s room');
+select is(pg_temp.add(4, null, 36, pg_temp.fid(74), 1), array['ok', null, null], 'one is announced as a single byte');
+select is((pg_temp.here(4, null, 36, pg_temp.fid(74), 500000))[1:2], array['HZB01', 'person_bytes'], 'what arrives counts, not what was said');
+select is((pg_temp.here(4, null, 36, pg_temp.fid(74), 20971521))[1:2], array['HZB01', 'file_bytes'], 'and nothing bigger than a file may be is ever here');
 update studio.settings set person_bytes_max = 104857600;
 
 -- A file goes with the last page that holds it; one owner's pages share, strangers' don't, an example lends to everybody.
