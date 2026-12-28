@@ -348,6 +348,15 @@ export const a = {
       sort: z.enum(['picture', 'cut', 'ink', 'sound', 'model']),
       bytes: z.number().int().min(1),
       type: z.string().max(100),
+      /** The browser's own name for it, so the page can hold it while it is still coming, and what it already knows about it. */
+      file: fileId.optional(),
+      wide: z.number().int().min(1).max(20_000).optional(),
+      tall: z.number().int().min(1).max(20_000).optional(),
+      small: z
+        .string()
+        .max(4000)
+        .regex(/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/)
+        .optional(),
     }),
     out: z.object({
       file: fileId,
@@ -362,8 +371,8 @@ export const a = {
       if (all > PERSON_BYTES) {
         throw new Refusal('full', 'Your files weigh 100 MB together. Take one off first.');
       }
-      const file = newId('file');
-      const { id: page, sort, bytes, type } = input;
+      // Said twice under one name, it is one: the first answer got lost on the way.
+      const { id: page, sort, bytes, type, file = newId('file') } = input;
       await store.files.add(me, { id: file, page, sort, bytes });
       return { file, put: { url: `/api/studio/put/${file}`, headers: { 'Content-Type': type } } };
     },

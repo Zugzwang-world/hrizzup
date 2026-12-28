@@ -1,0 +1,64 @@
+.all {
+  display: grid;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 48px var(--side) 64px;
+  gap: 32px;
+  justify-items: start;
+}
+
+.all h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.all p {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--soft);
+}
+
+.all ul {
+  display: grid;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  list-style: none;
+}
+
+.all li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+}
+
+.all li a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* All of it leads there, the picture too. */
+.all li a::after {
+  position: absolute;
+  z-index: 1;
+  content: "";
+  inset: 0;
+}
+
+.look {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 8px;
+  outline: 1px solid var(--line);
+}
+
+.all small {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}

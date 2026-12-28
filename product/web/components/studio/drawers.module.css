@@ -1,0 +1,216 @@
+/* Inside the studio's drawers: plain lines to tap, small pictures, what was done. */
+
+.lines {
+  display: grid;
+  margin-inline: -8px;
+  padding-bottom: 8px;
+}
+
+.lines button,
+.all button {
+  min-height: 52px;
+  padding: 8px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lines button:last-child {
+  border-bottom: 0;
+}
+
+@media (hover: hover) {
+  .lines button:hover,
+  .all button:hover {
+    background: var(--tray);
+  }
+}
+
+.same.same {
+  width: auto;
+  padding: 0 14px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+/* Seven small pictures of how a part can lie */
+
+.ways {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ways legend {
+  padding: 0 0 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.ways > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
+  gap: 12px 8px;
+}
+
+.ways label {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.ways input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  inset: 0;
+}
+
+.ways span {
+  color: var(--soft);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+}
+
+.ways input:checked ~ span {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.way {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  fill: var(--faint);
+  background: var(--floor);
+}
+
+.ways input:checked ~ .way {
+  border-color: var(--ink);
+  outline: 1px solid var(--ink);
+  fill: var(--ink);
+}
+
+.ways input:focus-visible ~ .way {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.steps,
+.all {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.steps span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.all button {
+  width: 100%;
+}
+
+/* Add */
+
+.kinds {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.kinds button {
+  display: grid;
+  width: 100%;
+  min-height: 92px;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--tray);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .kinds button:hover {
+    border-color: var(--edge);
+  }
+}
+
+.room {
+  width: 100%;
+  min-height: 52px;
+  margin-bottom: 24px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* On a laptop: beside the tools, below the bar, and the page gives way (studio.module.css). It comes out from behind the tools. */
+@media (min-width: 900px) {
+  .panels > dialog,
+  .panels > dialog[open] {
+    z-index: 29;
+    top: calc(var(--bar) + var(--guest) + env(safe-area-inset-top, 0px));
+    right: auto;
+    bottom: 0;
+    left: var(--tools);
+    width: var(--panel);
+    height: auto;
+    border-right: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .panels > dialog {
+    translate: calc(-100% - var(--tools)) 0;
+  }
+
+  .panels > dialog[open] {
+    translate: none;
+  }
+
+  @starting-style {
+    .panels > dialog[open] {
+      translate: calc(-100% - var(--tools)) 0;
+    }
+  }
+}

@@ -1,0 +1,347 @@
+/* The drawer "Your AI": few things at a time, one after the other. */
+
+.choose,
+.part,
+.talk {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+}
+
+.part > *,
+.talk > * {
+  min-width: 0;
+}
+
+.part > button,
+.part > a {
+  justify-self: start;
+}
+
+.one {
+  display: grid;
+  min-width: 0;
+  gap: 24px;
+}
+
+.choose h3,
+.part h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.choose ul,
+.wishes,
+.said,
+.lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.choose li button {
+  display: grid;
+  width: 100%;
+  min-height: 72px;
+  align-content: center;
+  gap: 2px;
+  padding: 10px 8px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.choose li:first-child button {
+  border-top: 1px solid var(--line);
+}
+
+.choose small {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+@media (hover: hover) {
+  .choose li button:hover,
+  .wishes a:hover,
+  .wishes button:hover:not(:disabled) {
+    background: var(--tray);
+  }
+}
+
+.part p,
+.talk p,
+.last {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.quiet.quiet {
+  margin: 0;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+.last {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.count.count {
+  color: var(--faint);
+  font-size: 0.8125rem;
+}
+
+.short {
+  display: grid;
+  margin: 0;
+  padding: 0 0 0 1.4em;
+  gap: 8px;
+  list-style: decimal;
+}
+
+.step {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
+.step > div {
+  width: 100%;
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* A wish: a line to tap, in the person's own voice */
+
+.wishes li > * {
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  padding: 8px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.wishes button[aria-pressed="true"] {
+  font-weight: 700;
+}
+
+.wishes button:disabled {
+  color: var(--faint);
+  cursor: default;
+}
+
+/* The button over there, drawn small */
+
+.press {
+  display: grid;
+  width: 13rem;
+  max-width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--floor);
+  gap: 8px;
+}
+
+.press i {
+  height: 6px;
+  background: var(--line);
+}
+
+.press i + i {
+  width: 60%;
+}
+
+.press b {
+  max-width: 100%;
+  justify-self: end;
+  padding: 6px 12px;
+  background: var(--paper);
+  color: var(--floor);
+  font-size: 0.8125rem;
+  outline: 2px solid var(--new);
+  outline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.different {
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+.different summary {
+  min-height: 48px;
+  padding-block: 12px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.different ul:not(.wishes) {
+  display: grid;
+  margin: 0 0 12px;
+  padding: 0 0 0 1.2em;
+  gap: 8px;
+  list-style: disc;
+}
+
+.different > p {
+  margin-bottom: 12px;
+}
+
+.toCopy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 8px 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--floor);
+}
+
+.toCopy code {
+  min-width: 0;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+.toCopy > button {
+  flex: none;
+}
+
+.waits.waits {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  color: var(--soft);
+}
+
+.waits::before {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--new);
+  animation: waits 1.4s ease-in-out infinite alternate;
+  content: "";
+}
+
+@keyframes waits {
+  to {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waits::before {
+    animation: none;
+  }
+}
+
+/* What was said */
+
+.said {
+  display: grid;
+  gap: 16px;
+}
+
+.said li {
+  display: grid;
+  min-width: 0;
+  justify-items: start;
+  gap: 8px;
+}
+
+.said li[data-who="me"] {
+  padding: 8px 12px;
+  border-left: 2px solid var(--ink);
+  background: var(--tray);
+}
+
+.lines {
+  width: 100%;
+}
+
+.said .lines li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.lines span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lines li[data-undone] span {
+  color: var(--faint);
+  text-decoration: line-through;
+}
+
+.write {
+  position: sticky;
+  z-index: 1;
+  bottom: -24px;
+  display: grid;
+  align-items: end;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin-inline: calc(var(--side) * -1);
+  padding: 12px var(--side) 16px;
+  border-top: 1px solid var(--line);
+  background: var(--bench);
+}
+
+.write textarea {
+  width: 100%;
+  min-height: 48px;
+  max-height: 8.5rem;
+  padding: 11px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+  background: var(--tray);
+  color: var(--ink);
+  field-sizing: content;
+  font: inherit;
+  resize: none;
+}
+
+.write textarea::placeholder {
+  color: var(--faint);
+  opacity: 1;
+}
+
+.write small {
+  grid-column: 1 / -1;
+}
+
+/* The newest line comes to stand above the writing field, not behind it. */
+.end {
+  height: 1px;
+  scroll-margin-bottom: 128px;
+}

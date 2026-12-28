@@ -145,6 +145,8 @@ export const people = {
     none: 'No page yet',
     noneSays: 'Bring one thing of your own: a photo, a list, a line.',
     make: 'Make a page',
+    /** What a page is called until it has a name. */
+    first: 'My page',
     live: 'Live',
     notLive: 'Not live yet',
     open: 'Open',

@@ -1,0 +1,136 @@
+/* The guide: one calm column, a number in front of every step. */
+
+.guide {
+  display: grid;
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: 32px var(--side) 112px;
+  gap: 72px;
+}
+
+.guide > * {
+  min-width: 0;
+}
+
+.guide h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.guide header p {
+  max-width: 36rem;
+  margin: 0;
+}
+
+.guide nav {
+  margin-top: -40px;
+}
+
+.guide nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  column-gap: 24px;
+  list-style: none;
+}
+
+.guide nav a {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+}
+
+.guide section {
+  scroll-margin-top: 24px;
+}
+
+.guide h2 {
+  margin: 0 0 4px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.guide section > h2 + button {
+  margin-top: 12px;
+}
+
+.guide section > p {
+  margin: 0 0 16px;
+  color: var(--soft);
+}
+
+.way {
+  margin-top: 24px;
+}
+
+.way h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.way ol {
+  margin: 0 0 8px;
+  padding: 0;
+  counter-reset: step;
+  list-style: none;
+}
+
+.way ol > li {
+  display: grid;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  counter-increment: step;
+  gap: 16px;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+}
+
+.way ol > li::before {
+  color: var(--faint);
+  content: counter(step);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.way ol > li:last-child {
+  border-bottom: 0;
+}
+
+.way li > div {
+  display: grid;
+  min-width: 0;
+  justify-items: start;
+  gap: 12px;
+}
+
+.way li p {
+  margin: 0;
+}
+
+.guide .checked {
+  margin: 16px 0 0;
+  color: var(--faint);
+  font-size: 0.9375rem;
+}
+
+.guide .checked a {
+  color: var(--soft);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.can {
+  display: grid;
+  margin: 12px 0 0;
+  padding: 0 0 0 1.2em;
+  gap: 8px;
+  list-style: disc;
+}
