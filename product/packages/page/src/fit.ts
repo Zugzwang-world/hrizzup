@@ -4,7 +4,7 @@ import { bytesOf, isObject, same } from './json.ts';
 import { isCore, isOwn, LIMITS } from './limits.ts';
 import { partsOf } from './path.ts';
 import { underShare } from './place/boxes.ts';
-import type { Field, Fields, Records } from './record.ts';
+import type { ElementRecord, Field, Fields, Records } from './record.ts';
 import { fromsIn, isFrom } from './resolve.ts';
 import { fileId, linkTo, pageSchema } from './schema.ts';
 import { filesOf } from './shown.ts';
@@ -216,7 +216,7 @@ function fields(thing: Thing, shelf: Records): Fit[] {
         );
         continue;
       }
-      const problem = wrong(field, one);
+      const problem = wrong(field, one, part === 'fill' ? broughtTo(record, name) : NOTHING, name);
       if (problem) {
         const asked = field.ask ?? field.label ?? name;
         out.push(stops(problem.code, `${record.name}, "${asked}": ${problem.says}`, thing.id));
@@ -229,7 +229,24 @@ function fields(thing: Thing, shelf: Records): Fit[] {
 type Wrong = { code: 'shape' | 'full'; says: string } | null;
 const not = (says: string): Wrong => ({ code: 'shape', says });
 
-function wrong(field: Field, value: Json): Wrong {
+/** What an element's own recipes write into the entries of a list besides what is the person's: where it lies ("in the list/name"). */
+type Brought = ReadonlySet<string>;
+const NOTHING: Brought = new Set();
+const mark = (at: string, name: string, value: unknown) => `${at}/${name} ${JSON.stringify(value)}`;
+function broughtTo({ recipes = [] }: ElementRecord, first: string): Brought {
+  return new Set(
+    recipes
+      .filter(({ to }) => partsOf(to)[0] === first)
+      .flatMap(({ to, set = {}, vary = {} }) => [
+        ...Object.entries(set).map(([name, value]) => mark(to, name, value)),
+        ...Object.entries(vary).flatMap(([name, some]) =>
+          some.map((value) => mark(to, name, value)),
+        ),
+      ]),
+  );
+}
+
+function wrong(field: Field, value: Json, brought: Brought, at: string): Wrong {
   if (value === null || isFrom(value)) return null;
   switch (field.kind) {
     case 'text':
@@ -270,19 +287,24 @@ function wrong(field: Field, value: Json): Wrong {
       if (field.max !== undefined && value.length > field.max) {
         return { code: 'full', says: `it can have ${field.max} lines.` };
       }
-      return value.map((one) => wrong(field.of, one)).find((one) => one !== null) ?? null;
+      return value.map((one) => wrong(field.of, one, brought, at)).find(Boolean) ?? null;
     case 'group':
-      return isObject(value) ? wrongIn(field.fields, value) : not('this is not whole.');
+      return isObject(value)
+        ? wrongIn(field.fields, value, brought, at)
+        : not('this is not whole.');
     default:
       return null;
   }
 }
 
-function wrongIn(of: Fields, value: { [key: string]: Json }): Wrong {
+function wrongIn(of: Fields, value: { [key: string]: Json }, brought: Brought, at: string): Wrong {
   for (const [name, one] of Object.entries(value)) {
     if (name === 'id' && typeof one === 'string') continue;
+    if (brought.has(mark(at, name, one))) continue;
     const field = Object.hasOwn(of, name) ? of[name] : undefined;
-    const problem = field ? wrong(field, one) : not(`there is no place for "${name}".`);
+    const problem = field
+      ? wrong(field, one, brought, `${at}/${name}`)
+      : not(`there is no place for "${name}".`);
     if (problem) return problem;
   }
   return null;

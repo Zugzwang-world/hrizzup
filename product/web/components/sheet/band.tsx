@@ -1,6 +1,7 @@
 import {
   type Band as BandType,
   cells,
+  fillsRows,
   isWordy,
   resolve,
   type Thing,
@@ -95,6 +96,7 @@ export function Band({ band, first, topTitle, ...drawn }: BandProps) {
       data-edge={band.edge ?? 'page'}
       data-ground={band.ground?.sort}
       data-busy={deep}
+      data-row={(band.way === 'strip' && inRows(band, things, files)) || undefined}
       data-hidden={band.hidden}
       style={style}
       aria-label={band.title}
@@ -115,13 +117,23 @@ export function Band({ band, first, topTitle, ...drawn }: BandProps) {
 
 /** In a strip the photographs of one row are as tall as each other, each as wide as it is. */
 function ratioStyle(thing: Thing, files: Drawn['files']) {
-  if (thing.is !== 'own/picture') return {};
+  const ratio = ratioOf(thing, files);
+  return ratio ? { '--ratio': ratio.toFixed(3) } : {};
+}
+
+/** The photographs of a strip fill their rows on a laptop, the last one too. */
+function inRows(band: BandType, things: readonly Thing[], files: Drawn['files']): boolean {
+  const ratios = things.flatMap((thing) => ratioOf(thing, files) ?? []);
+  return ratios.length === things.length && fillsRows(ratios, band.edge);
+}
+
+function ratioOf(thing: Thing, files: Drawn['files']): number | undefined {
+  if (thing.is !== 'own/picture') return undefined;
   const [fill, look] = [read(thing.fill, files), read(thing.look, files)];
   const file = fill.file('picture');
   const shape = look.one('shape', ['own', 'square', 'tall', 'wide', 'round'], 'own');
   const own = file?.wide && file.tall ? file.wide / file.tall : 1;
-  const ratio = { own, square: 1, round: 1, tall: 0.8, wide: 16 / 9 }[shape];
-  return { '--ratio': ratio.toFixed(3) };
+  return { own, square: 1, round: 1, tall: 0.8, wide: 16 / 9 }[shape];
 }
 
 type ThingProps = Drawn & {
