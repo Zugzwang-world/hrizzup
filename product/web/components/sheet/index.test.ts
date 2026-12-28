@@ -1,8 +1,11 @@
 import { clean, emptyPage, type Page } from '@hrizzup/page';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
-import { Sheet } from './index.tsx';
+import { describe, expect, it, vi } from 'vitest';
+
+// next/font is a compiler's job; outside of Next.js its name is enough
+vi.mock('next/font/local', () => ({ default: () => ({ style: { fontFamily: 'a' } }) }));
+const { Sheet } = await import('./index.tsx');
 
 const page: Page = clean({
   ...emptyPage('person', 'Mali'),

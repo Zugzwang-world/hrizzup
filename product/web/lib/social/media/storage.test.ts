@@ -253,7 +253,99 @@ describe('the storage', () => {
     };
     await expect(storage().removeUpload(KEY)).resolves.toBeUndefined();
     reply = () => new Response(null, { status: 500 });
-    await expect(storage().removeMedia(MEDIA_KEY)).resolves.toBeUndefined();
+    await expect(storage().removeMedia(MEDIA_KEY)).resolves.toBe(false);
+  });
+
+  it('says whether a file of the media bucket is gone', async () => {
+    for (const [status, isGone] of [
+      [204, true],
+      [404, true],
+      [403, false],
+    ] as const) {
+      reply = () => new Response(null, { status });
+      expect(await storage().removeMedia(MEDIA_KEY), String(status)).toBe(isGone);
+    }
+    reply = () => {
+      throw new TypeError('fetch failed');
+    };
+    expect(await storage().removeMedia(MEDIA_KEY)).toBe(false);
+  });
+
+  it('opens a file of the media bucket, whole or in a piece, and passes the bytes on unread', async () => {
+    let pulled = 0;
+    const film = () =>
+      new ReadableStream<Uint8Array>(
+        {
+          pull(controller) {
+            pulled += 1;
+            controller.enqueue(new Uint8Array(1024));
+          },
+        },
+        { highWaterMark: 0 },
+      );
+    reply = ({ headers }) =>
+      new Response(film(), {
+        status: headers.has('range') ? 206 : 200,
+        headers: {
+          'content-type': 'video/mp4',
+          'content-length': headers.has('range') ? '2' : String(20 * 1024 * 1024),
+          ...(headers.has('range') ? { 'content-range': 'bytes 0-1/20971520' } : {}),
+        },
+      });
+    const whole = await storage().openMedia(MEDIA_KEY);
+    expect(whole).toMatchObject({ status: 200, type: 'video/mp4', length: 20971520 });
+    expect(pulled).toBe(0);
+    await whole?.body?.cancel();
+    const piece = await storage().openMedia(MEDIA_KEY, { range: 'bytes=0-1' });
+    expect(sent.at(-1)?.headers.get('range')).toBe('bytes=0-1');
+    expect(piece).toMatchObject({ status: 206, length: 2, range: 'bytes 0-1/20971520' });
+    await piece?.body?.cancel();
+
+    reply = () =>
+      new Response('<Error/>', { status: 416, headers: { 'content-range': 'bytes */7' } });
+    expect(await storage().openMedia(MEDIA_KEY, { range: 'bytes=9-' })).toEqual({
+      status: 416,
+      type: '',
+      length: 0,
+      range: 'bytes */7',
+      body: null,
+    });
+    reply = () => new Response('<Error/>', { status: 404 });
+    expect(await storage().openMedia(MEDIA_KEY)).toBeNull();
+    reply = () => new Response('<Error/>', { status: 403 });
+    await expect(storage().openMedia(MEDIA_KEY)).rejects.toThrow(StorageUnavailable);
+  });
+
+  it('lists the media bucket to its end, page by page', async () => {
+    const page = (keys: string[], next?: string) =>
+      new Response(
+        `<?xml version="1.0"?><ListBucketResult><Name>media</Name>${keys
+          .map(
+            (key, at) =>
+              `<Contents><Key>${key}</Key><Size>${at + 1}</Size><ETag>&quot;a&quot;</ETag></Contents>`,
+          )
+          .join('')}<IsTruncated>${next !== undefined}</IsTruncated>${
+          next ? `<NextContinuationToken>${next}</NextContinuationToken>` : ''
+        }</ListBucketResult>`,
+      );
+    reply = ({ url }) =>
+      new URL(url).searchParams.has('continuation-token')
+        ? page(['shelf/c'])
+        : page(['shelf/a', 'shelf/b&amp;b'], 'a+b/c=');
+    expect(await storage().listMedia('shelf/')).toEqual(
+      new Map([
+        ['shelf/a', 1],
+        ['shelf/b&b', 2],
+        ['shelf/c', 1],
+      ]),
+    );
+    const [first, second] = sent.map(({ url }) => new URL(url).searchParams);
+    expect(first?.get('prefix')).toBe('shelf/');
+    expect(second?.get('continuation-token')).toBe('a+b/c=');
+
+    // A list that broke off would say that files are missing which are there.
+    reply = () => new Response('<ListBucketResult><Contents><Key>shelf/a</Key>');
+    await expect(storage().listMedia('shelf/')).rejects.toThrow(StorageUnavailable);
   });
 
   it('compares ETags without their quotes or a weak mark', () => {

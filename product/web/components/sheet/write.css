@@ -1,0 +1,184 @@
+/* The end of a page, and writing to whoever made it: in the page's own colours and letters. */
+
+.hz-foot {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  padding-block: 56px 32px;
+  padding-inline: max(clamp(1rem, 4cqi, 3rem), calc((100cqi - var(--wide)) / 2));
+  gap: 24px;
+}
+.hz-foot p {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.hz-foot p a {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  color: inherit;
+}
+
+.hz-write {
+  display: inline-flex;
+  max-width: 100%;
+  min-height: 52px;
+  align-items: center;
+  padding: 8px 20px;
+  border: 0;
+  background: var(--mark);
+  color: var(--mark-words);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.hz-write[aria-busy="true"] {
+  opacity: 0.6;
+}
+
+/* At the lower edge while somebody reads. A line of the page's ground round it keeps it apart from what is under it. */
+.hz-write-near {
+  position: fixed;
+  inset: auto 16px calc(16px + env(safe-area-inset-bottom, 0px)) auto;
+  margin: 0;
+  max-width: calc(100vw - 32px);
+  outline: 3px solid var(--on);
+  animation: hz-write-in 160ms ease-out;
+}
+@keyframes hz-write-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hz-write-near {
+    animation: none;
+  }
+}
+
+.hz-sheet-note {
+  width: min(30rem, 100%);
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  border: 0;
+  background: var(--on);
+  color: var(--words);
+  overscroll-behavior: contain;
+}
+.hz-sheet-note::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+@media (max-width: 599px) {
+  .hz-sheet-note {
+    margin-bottom: 0;
+  }
+}
+.hz-sheet-note > div {
+  display: grid;
+  padding: 16px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+  gap: 16px;
+}
+.hz-sheet-note header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.hz-sheet-note h2 {
+  padding-top: 10px;
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+.hz-sheet-note header button {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  margin-right: -12px;
+  padding: 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.hz-sheet-note header svg {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.75;
+}
+.hz-sheet-note form,
+.hz-note-sent {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+.hz-sheet-note label {
+  display: grid;
+  width: 100%;
+  gap: 6px;
+}
+.hz-sheet-note label span {
+  font-weight: 700;
+}
+.hz-sheet-note small {
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+.hz-sheet-note textarea,
+.hz-sheet-note input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--soft);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: max(1rem, 16px);
+}
+.hz-sheet-note textarea {
+  resize: vertical;
+}
+.hz-note-about {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+}
+.hz-note-about button {
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  font: inherit;
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.hz-sheet-note ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 12px;
+  list-style: none;
+}
+.hz-sheet-note li {
+  padding-left: 12px;
+  border-left: 2px solid var(--mark);
+}
+.hz-sheet-note li[data-mine] {
+  border-color: var(--hair);
+}
+.hz-sheet-note li p {
+  white-space: pre-line;
+}
+.hz-note-wrong {
+  font-weight: 700;
+}

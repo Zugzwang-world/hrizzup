@@ -113,10 +113,14 @@ export function land(page: Page, thing: Thing, where: Landing, ids: () => string
     return ops;
   }
 
+  // It has the room of one of two from now on, however wide it was.
+  const narrow: Op[] = target.span ? [{ do: 'cut', at: `things/${target.id}/span` }] : [];
+
   // Alone in its band: the band itself turns.
   if (order.length === 1) {
     ops.push({ do: 'set', at: `bands/${band.id}/way`, to: 'side' });
     if (band.wide) ops.push({ do: 'cut', at: `bands/${band.id}/wide` });
+    ops.push(...narrow);
     put(band.id, before);
     leaves(band.id);
     return ops;
@@ -141,7 +145,7 @@ export function land(page: Page, thing: Thing, where: Landing, ids: () => string
     one: { id: row, room: band.room, way: 'side', ...ground } as { id: string },
     after,
   });
-  ops.push({ do: 'set', at: `things/${target.id}/band`, to: row });
+  ops.push({ do: 'set', at: `things/${target.id}/band`, to: row }, ...narrow);
   if (above.length > 0 && below.length > 0) {
     const rest = ids();
     const { title: _title, ...same } = band;
