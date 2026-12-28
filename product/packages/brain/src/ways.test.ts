@@ -6,7 +6,8 @@ import { NEVER_SAID } from './learn/exam.ts';
 import { waysMadeBy } from './learn/rehearse.ts';
 import { PANEL } from './panel/panel.ts';
 import { SHELF } from './panel/shelf.ts';
-import { type Learnt, NOTHING_LEARNT } from './pattern.ts';
+import { type Learnt, NOTHING_LEARNT, type Pattern } from './pattern.ts';
+import { type Seen, see } from './see.ts';
 import { answerFor, ideasOn, open, take } from './suggest.ts';
 import type { Idea } from './types.ts';
 import { type LearntWay, MOST_WAYS, readKnowledge, toPattern, WAYS, wayId } from './ways.ts';
@@ -67,6 +68,11 @@ describe('a learnt way as an idea', () => {
     expect(new Set([...made.keys()].map((id) => byId.get(id)?.[0])).size).toBe(4);
   });
 
+  it('is offered as one from far away when the people who found it were, and not otherwise', () => {
+    expect(found.some(({ way }) => way[3] === 1)).toBe(true);
+    for (const { way, idea } of found) expect(idea.far, `${way}`).toBe(way[3] === 1);
+  });
+
   it('its lines have no gap, say nothing we never say, and fit under a finger', () => {
     for (const { idea } of found) {
       const text = lines(idea);
@@ -83,6 +89,84 @@ describe('a learnt way as an idea', () => {
       expect(taken?.ops, idea.says).toEqual(ops);
       expect(() => apply(page, ops)).not.toThrow();
     }
+  });
+
+  it('only says what is so about the page it is said to', () => {
+    const seen = new Map(PAGES.map(({ page, today }) => [page, see(page, SHELF, today)]));
+    const count = { alone: 0, opens: 0, lines: 0, laid: 0 };
+    for (const { page, idea } of found) {
+      const { found: all } = seen.get(page) as Seen;
+      const thing = (name: string) => page.things.find((one) => one.id === idea.bound[name]);
+      // “Nothing else is in the same part of the page as …” is said of things that are alone in theirs.
+      if (idea.why.includes('in the same part of the page as')) {
+        const named = ['one', 'a', 'b', 'afar', 'bfar'].flatMap((name) => thing(name) ?? []);
+        expect(named, idea.says).toHaveLength(1);
+        const [alone] = named;
+        const mates = page.things.filter((one) => one.band === alone?.band && !one.hidden);
+        expect(mates, idea.why).toHaveLength(1);
+        count.alone += 1;
+      }
+      // “Now the page opens with …” is the thing the page opens with, and nothing that is only in its first part.
+      if (idea.why.startsWith('Now the page opens with')) {
+        const [first] = all.filter((one) => one.thing && one.sort !== 'spot');
+        expect(idea.bound.now, idea.says).toBe(first?.id);
+        expect(idea.bound.one, idea.says).not.toBe(first?.id);
+        count.opens += 1;
+      }
+      // What the lines of a list have is what most of its lines do have.
+      const has = idea.why.match(/^The lines of “.*” have (\w+) on them\.$/)?.[1];
+      if (has) {
+        const trait = { days: 'dated', prices: 'priced', counts: 'counted', sounds: 'sounding' }[
+          has
+        ];
+        const name = trait ?? { pictures: 'pictured', links: 'linked', notes: 'noted' }[has];
+        const list = all.find((one) => one.sort === 'list' && one.id === idea.bound.list);
+        expect(list?.traits.has(name as never), idea.why).toBe(true);
+        count.lines += 1;
+      }
+      // Two named things laid out together lie in one part of the page.
+      if (/^(Lay|Put) .* and .* (out as|under each other)/.test(idea.says)) {
+        expect(thing('one')?.band, idea.says).toBe(thing('other')?.band);
+        expect(thing('one')?.id).not.toBe(thing('other')?.id);
+        count.laid += 1;
+      }
+    }
+    for (const times of Object.values(count)) expect(times).toBeGreaterThan(10);
+  });
+
+  it('says it in words of a person, not of a table: which thing, which part, what is on the lines', () => {
+    const forms = (way: LearntWay) => toPattern(way) as Pattern;
+    expect(forms(['band', 'words', 'full', 0, []]).says).toBe('Let {one} fill the whole screen.');
+    expect(forms(['band', 'picture', 'grid', 0, []])).toMatchObject({
+      says: 'Lay {one} and {other} out as a grid.',
+      done: 'Laid {one} and {other} out as a grid',
+    });
+    expect(forms(['band', 'picture', 'list', 0, []]).says).toBe(
+      'Put {one} and {other} under each other, with a line between.',
+    );
+    // A list is one thing: laid out with nothing, it would be as it was. Only a screen or a column is something.
+    for (const way of ['side', 'grid', 'strip', 'list'] as const)
+      expect(toPattern(['band', 'dated', way, 0, []]), way).toBeNull();
+    expect(toPattern(['band', 'dated', 'full', 0, []])?.says).toBe(
+      'Let {one} fill the whole screen.',
+    );
+    expect(forms(['pour', 'plain', 'paper', 0, []])).toMatchObject({
+      says: 'Show “{list}” on paper: {piece}.',
+      why: '“{list}” has one short line for each thing.',
+      done: 'Poured “{list}” into {piece}',
+    });
+    expect(forms(['pour', 'noted', 'wall or shelf', 0, []]).why).toBe(
+      'The lines of “{list}” have notes on them.',
+    );
+    const all = forms(['beside', 'picture', 'link', 0, []]);
+    const [alone] = (all.or ?? []).filter((one) => one.says.startsWith('Put a link next to'));
+    expect(alone).toMatchObject({
+      says: 'Put a link next to {a}.',
+      why: 'Nothing else is in the same part of the page as {a}.',
+      done: 'Put a link next to {a}',
+    });
+    expect(all.why).toBe('Nothing else is in the same part of the page as {one}.');
+    expect(forms(['first', 'picture', '', 0, []]).when[1]).toMatchObject({ is: ['starts'] });
   });
 
   it('isn’t one when nobody could be told how: a swap, a loose sheet, a whole page', () => {

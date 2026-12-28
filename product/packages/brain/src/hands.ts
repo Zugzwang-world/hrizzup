@@ -388,8 +388,14 @@ export class Hands {
 
   private put(thing: ThingLike, band: BandLike, after: string | null | undefined): void {
     if (thing.band !== band.id) {
+      const left = this.bands.find((one) => one.id === thing.band);
       this.ops.push({ do: 'set', at: `things/${thing.id}/band`, to: band.id });
       thing.band = band.id;
+      // A part nobody gave a title goes with its last thing, as it does when somebody drags it away.
+      if (left && !left.title && this.inside(left).length === 0) {
+        this.ops.push({ do: 'drop', in: 'bands', id: left.id });
+        this.bands.splice(this.bands.indexOf(left), 1);
+      }
     }
     if (after === undefined) return;
     this.ops.push({ do: 'move', in: 'things', id: thing.id, after });

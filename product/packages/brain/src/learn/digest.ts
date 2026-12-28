@@ -1,7 +1,8 @@
-import { isFar, toldLife } from '../card.ts';
-import type { BandLike, Json, ListLike, Op, PageLike, ShelfLike, ThingLike, Way } from '../page.ts';
-import { cardOfPage, cardOfThing, holdsList, listedOf, poursIn, textsIn } from '../see.ts';
+import { isFar, UNTOLD } from '../card.ts';
+import type { BandLike, ListLike, Op, PageLike, ShelfLike, ThingLike, Way } from '../page.ts';
+import { cardOfPage, cardOfThing, holdsList, listedOf, textsIn } from '../see.ts';
 import type { Goes, Kind, Listed } from '../words.ts';
+import { later, NOBODY, Story } from './story.ts';
 import type { BY } from './words.ts';
 
 /**
@@ -56,157 +57,6 @@ export type Digest = {
 };
 
 const MOST = { bands: 40, things: 120, number: 999 } as const;
-
-/** Who did something, and when: later beats earlier, and what no step tells was somebody else's. */
-type Mark = { at: number; by: By };
-const NOBODY: Mark = { at: -1, by: 'other' };
-const later = (a: Mark, b: Mark): Mark => (b.at > a.at ? b : a);
-
-type ThingStory = {
-  band?: unknown;
-  is?: string;
-  put: Mark;
-  placed: Mark;
-  made: Mark;
-  poured: Mark;
-  was?: Kind;
-  swap?: By;
-};
-type BandStory = { way?: unknown; given: Mark; placed: Mark };
-
-type Any = Readonly<Record<string, unknown>>;
-const isObject = (value: unknown): value is Any =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
-const objects = (value: unknown): Any[] => (Array.isArray(value) ? value.filter(isObject) : []);
-const partsOf = (path: string): string[] =>
-  path.split('/').map((part) => part.replaceAll('~1', '/').replaceAll('~0', '~'));
-
-/** What a page's steps tell about who did what. */
-class Story {
-  readonly things = new Map<string, ThingStory>();
-  readonly bands = new Map<string, BandStory>();
-  /** Everything a hand touched: things by id, lines of lists by id, facts by name. */
-  readonly touched = new Set<string>();
-  private readonly kindOf: (is: string) => Kind;
-
-  constructor(kindOf: (is: string) => Kind) {
-    this.kindOf = kindOf;
-  }
-
-  tell(op: Op, mark: Mark): void {
-    const parts = partsOf('at' in op ? op.at : op.in);
-    const [list = '', id, field] = parts;
-    if (mark.by === 'hand') for (const what of touchedBy(op, parts)) this.touched.add(what);
-    if (id === undefined) {
-      if (op.do === 'set') this.whole(list, op.to, mark.at);
-      else if (op.do === 'add' && list === 'things') this.arrives(op.one, mark);
-      else if (op.do === 'add' && list === 'bands') {
-        this.bands.set(op.one.id, { way: op.one.way, given: mark, placed: mark });
-      } else if (op.do === 'move' && list === 'things') this.thing(op.id).placed = mark;
-      else if (op.do === 'move' && list === 'bands') this.band(op.id).placed = mark;
-      return;
-    }
-    if (op.do !== 'set') return;
-    if (list === 'bands') {
-      const band = this.band(id);
-      const { way, room }: Any =
-        field === undefined ? (isObject(op.to) ? op.to : {}) : { [field]: op.to };
-      if (way !== undefined && way !== band.way) Object.assign(band, { way, given: mark });
-      if (room !== undefined) band.placed = mark;
-    } else if (list === 'things') {
-      if (field === undefined) this.becomes(id, op.to, mark);
-      else if (parts.length === 3) this.becomes(id, { [field]: op.to }, mark);
-      else if (field === 'fill' && holdsPour(op.to)) this.thing(id).poured = mark;
-    }
-  }
-
-  private thing(id: string): ThingStory {
-    const known = this.things.get(id);
-    if (known) return known;
-    const made: ThingStory = { put: NOBODY, placed: NOBODY, made: NOBODY, poured: NOBODY };
-    this.things.set(id, made);
-    return made;
-  }
-
-  private band(id: string): BandStory {
-    const known = this.bands.get(id);
-    if (known) return known;
-    const made: BandStory = { given: NOBODY, placed: NOBODY };
-    this.bands.set(id, made);
-    return made;
-  }
-
-  private arrives(one: Any, mark: Mark): void {
-    if (typeof one.id !== 'string') return;
-    const is = typeof one.is === 'string' ? { is: one.is } : {};
-    const all = { put: mark, placed: mark, made: mark, poured: mark };
-    this.things.set(one.id, { band: one.band, ...is, ...all });
-  }
-
-  /** Some of a thing's fields are set. One that stays as it was tells nothing. */
-  private becomes(id: string, to: unknown, mark: Mark): void {
-    if (!isObject(to)) return;
-    const thing = this.thing(id);
-    if (to.band !== undefined && to.band !== thing.band) {
-      thing.band = to.band;
-      thing.put = mark;
-      thing.placed = mark;
-    }
-    if (typeof to.is === 'string' && to.is !== thing.is) {
-      const was = thing.is === undefined ? undefined : this.kindOf(thing.is);
-      thing.is = to.is;
-      if (was !== this.kindOf(to.is)) {
-        thing.made = mark;
-        if (was) Object.assign(thing, { was, swap: mark.by });
-      }
-    }
-    if (holdsPour(to.fill)) thing.poured = mark;
-  }
-
-  /**
-   * A whole list at once is a page chosen, copied or brought back from before, whoever pressed the button:
-   * nobody put one thing beside another. What stands where it stood keeps its story.
-   */
-  private whole(list: string, to: unknown, at: number): void {
-    const mark: Mark = { at, by: 'other' };
-    if (list === 'things') {
-      for (const one of objects(to)) {
-        if (typeof one.id !== 'string') continue;
-        if (!this.things.has(one.id)) this.arrives(one, mark);
-        else this.becomes(one.id, { band: one.band, is: one.is }, mark);
-        this.thing(one.id).placed = mark;
-      }
-    } else if (list === 'bands') {
-      for (const one of objects(to)) {
-        if (typeof one.id !== 'string') continue;
-        const band = this.band(one.id);
-        if (one.way !== band.way) Object.assign(band, { way: one.way, given: mark });
-        band.placed = mark;
-      }
-    }
-  }
-}
-
-const idsOf = (list: unknown): string[] =>
-  objects(list).flatMap(({ id }) => (typeof id === 'string' ? [id] : []));
-
-/** What one change is about, as `own` counts it: a thing, a line of a list or a fact. */
-function touchedBy(op: Op, [list, id, field, line]: readonly string[]): string[] {
-  const to = op.do === 'set' ? op.to : undefined;
-  const one = op.do === 'add' ? op.one : undefined;
-  const target = one?.id ?? (op.do === 'move' || op.do === 'drop' ? op.id : undefined);
-  const named = target === undefined ? [] : [target];
-  if (list === 'things') return id === undefined ? named : [id];
-  if (list === 'facts') return id === undefined ? [] : [`facts/${id}`];
-  if (list !== 'lists') return [];
-  if (line !== undefined) return [line];
-  if (field === 'items') return [...named, ...idsOf(to)];
-  return idsOf(id === undefined ? one?.items : isObject(to) ? to.items : undefined);
-}
-
-function holdsPour(value: unknown): boolean {
-  return poursIn(value as Json | undefined).length > 0;
-}
 
 /** The steps that stand: one that was taken back never happened, nor did what took it back. */
 function standing(steps: readonly StepLike[]): StepLike[] {
@@ -273,25 +123,20 @@ function partsIn(page: PageLike, only: readonly string[] | undefined): [BandLike
     .slice(0, MOST.bands);
 }
 
-/** Every id inside a value: which lines of a list are still written in what a thing shows. */
-function idsInside(value: unknown, found = new Set<string>()): Set<string> {
-  if (Array.isArray(value)) for (const one of value) idsInside(one, found);
-  else if (isObject(value)) {
-    if (typeof value.id === 'string') found.add(value.id);
-    for (const one of Object.values(value)) idsInside(one, found);
-  }
-  return found;
-}
-
 /** `page` as its main link shows it, so what that link hides can't be in here either. */
 export function digest(
   page: PageLike,
   how: {
     /**
-     * The page as it is kept. A link writes most lists into the things that show them, so only here does it
+     * The page as it is kept. A link writes every list into the things that show it, so only here does it
      * still say which list a thing is filled from. Nothing else is read from it.
      */
     whole: PageLike;
+    /**
+     * The keys that link has switched off (`showsOf` of the page package), so a line somebody keeps back
+     * tells nothing here either: `l_…/i_…`, `t_…/i_…`, `prices`.
+     */
+    off: readonly string[];
     /** Oldest first. */
     steps: readonly StepLike[];
     /** The first step of whoever owns the page now: 0, or the one after it changed hands. */
@@ -302,6 +147,7 @@ export function digest(
   },
 ): Digest {
   const { whole, shelf, only, mine } = how;
+  const off = new Set(how.off);
   const kinds = new Map<string, Kind>();
   const kindOf = (is: string): Kind => {
     const known = kinds.get(is);
@@ -312,51 +158,50 @@ export function digest(
   };
   const story = new Story(kindOf);
   for (const [at, step] of standing(how.steps).entries()) {
-    const mark = { at, by: byOf(step, mine) };
-    for (const op of step.ops) story.tell(op, mark);
+    story.step(step.ops, byOf(step, mine), at);
   }
 
   const seen = page.things.filter((thing) => !thing.hidden);
   const cards = new Map(seen.map((thing) => [thing.id, cardOfThing(thing, shelf)]));
-  const card = cardOfPage({ ...page, facts: {} }, seen, cards, namesOn(page, seen));
+  const card = cardOfPage({ ...page, facts: {} }, seen, cards, namesOn(page, seen), UNTOLD);
   const parts = partsIn(page, only);
-  // A step speaks only for what the page still shows of it.
-  const placed = (thing: ThingLike): Mark => {
-    const told = story.things.get(thing.id);
-    return told && (told.band === undefined || told.band === thing.band) ? told.placed : NOBODY;
-  };
   const kept = new Map(whole.things.map((thing) => [thing.id, thing]));
   /** The list a thing shows, with the lines it shows of it and no others. */
   const listIn = (thing: ThingLike): ListLike | undefined => {
     const known = kept.get(thing.id);
     const list = holdsList(thing, page) ?? (known && holdsList(known, whole));
-    if (!list || page.lists.includes(list)) return list;
-    const inside = idsInside(thing.fill);
-    const items = list.items.filter((item) => inside.has(item.id));
+    if (!list || off.size === 0) return list;
+    const items = list.items
+      .filter(({ id }) => !off.has(`${list.id}/${id}`) && !off.has(`${thing.id}/${id}`))
+      .map(({ price, ...item }) => (price && !off.has('prices') ? { ...item, price } : item));
     return items.length > 0 ? { ...list, items } : undefined;
   };
   const lists = new Map(parts.flatMap(([, held]) => held).map((thing) => [thing, listIn(thing)]));
   const things = parts.flatMap(([band, held], at): DigestThing[] => {
-    const lies = story.bands.get(band.id);
+    const lies = story.band(band.id);
     const given = lies && lies.way === band.way ? lies.given : NOBODY;
     // In a remix, what stood between two things may have stayed behind: then nobody made them neighbours.
     const all = only ? page.things.filter((one) => one.band === band.id && !one.hidden) : held;
     return held.map((thing): DigestThing => {
       const told = story.things.get(thing.id);
-      const put = told && told.band === thing.band ? told.put : NOBODY;
+      const isHere = told?.band === thing.band;
+      const put = told && isHere ? told.put : NOBODY;
       const isTold = told?.is === thing.is;
       const { kind = 'object', goes = [] } = cards.get(thing.id) ?? {};
       const before = all[all.indexOf(thing) - 1];
       const list = lists.get(thing);
       const pour = told ? later(told.poured, isTold ? told.made : NOBODY) : NOBODY;
+      // The things of a loose sheet aren't neighbours, whatever order they are kept in. In any other part a
+      // pair is the work of whoever last changed who stands before the thing; when the steps don't know
+      // the one that stands before it now, the pair is nobody's.
+      const isNext = before && held.includes(before) && band.way !== 'free';
+      const pair = told && isHere && told.prev === before?.id ? told.pair : NOBODY;
       return {
         is: kind,
         band: at,
         far: isFar(goes, card.goes) ? 1 : 0,
         in: later(put, given).by,
-        ...(before && held.includes(before)
-          ? { next: later(placed(thing), placed(before)).by }
-          : {}),
+        ...(isNext ? { next: pair.by } : {}),
         ...(list ? { list: listedOf(list), pour: pour.by } : {}),
         ...(isTold && told.was && told.swap && told.was !== kind
           ? { was: told.was, swap: told.swap }
@@ -365,10 +210,7 @@ export function digest(
     });
   });
   const [[top, [first] = []] = []] = parts;
-  const opened =
-    top && first && !only
-      ? later(placed(first), story.bands.get(top.id)?.placed ?? NOBODY)
-      : NOBODY;
+  const opens = top && first && !only && story.opener.id === first.id ? story.opener.mark : NOBODY;
 
   const lines = [...page.lists, ...lists.values()].flatMap(
     (list) => list?.items.map((item) => item.id) ?? [],
@@ -380,7 +222,7 @@ export function digest(
   ];
   return {
     v: 1,
-    life: toldLife(card.goes).slice(0, 3),
+    life: card.goes.slice(0, 3),
     loud: inTens(card.loud),
     full: inTens(card.full),
     dark: inTens(card.dark),
@@ -389,7 +231,7 @@ export function digest(
     own: Math.min(MOST.number, theirs.filter((id) => story.touched.has(id)).length),
     minutes: minutesOf(how.steps, mine),
     bands: parts.map(([band]) => band.way),
-    opens: opened.by,
+    opens: opens.by,
     things: things.slice(0, MOST.things),
   };
 }

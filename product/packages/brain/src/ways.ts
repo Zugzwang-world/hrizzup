@@ -58,15 +58,37 @@ const NOUNS: Readonly<Record<Kind, string>> = {
   link: 'a link',
   people: 'the people you met',
 };
-const FULL_OF: Readonly<Record<Listed, string>> = {
+/** What each line of a list has on it, for the lists whose lines have something. */
+const ON_LINES: Readonly<Record<Exclude<Listed, 'plain'>, string>> = {
   dated: 'days',
   priced: 'prices',
-  counted: 'numbers',
+  counted: 'counts',
   sounding: 'sounds',
   pictured: 'pictures',
   linked: 'links',
   noted: 'notes',
-  plain: 'names',
+};
+/** Where a thing of each kind is shown: how the ideas that pour a list into one say it. */
+const ON: Readonly<Partial<Record<Kind, string>>> = {
+  object: 'on an object',
+  paper: 'on paper',
+  'box or drawer': 'in a box',
+  'machine or screen': 'on a machine',
+  player: 'on a player',
+  'sign or title': 'on a sign',
+  'wall or shelf': 'on a shelf',
+  room: 'in a room',
+  map: 'on a map',
+  'toy or game': 'on a game',
+  'clock or counter': 'on a clock',
+  'pet or companion': 'on a pet',
+};
+/** How a few things lie in one part of the page, for the ideas that lay them out. */
+const LAID: Readonly<Partial<Record<Way, string>>> = {
+  side: 'out as a row',
+  grid: 'out as a grid',
+  strip: 'out as a strip',
+  list: 'under each other, with a line between',
 };
 
 const isKind = (word: unknown): word is Kind => (KINDS as readonly unknown[]).includes(word);
@@ -132,7 +154,7 @@ function bring(word: Word, of: string, isFar: boolean): Pick<Form, 'do' | 'asks'
 
 /** Two things side by side: both are there, or one is and the other lies in a drawer or is still to come. */
 function beside(x: Word, y: Word, far: boolean): Form[] {
-  const why = (of: string) => `Nothing lies beside {${of}} yet.`;
+  const why = (of: string) => `Nothing else is in the same part of the page as {${of}}.`;
   const together: Form[] = [
     [a('one', x, 'alone', far && 'far'), a('other', y)],
     [a('one', y, 'alone', far && 'far'), a('other', x)],
@@ -159,8 +181,8 @@ function beside(x: Word, y: Word, far: boolean): Form[] {
           row(of),
         ],
         says: `Put “{list}” next to {${of}}.`,
-        why: `Nobody can see “{list}” yet, and nothing lies beside {${of}}.`,
-        done: `Put {list} next to {${of}}`,
+        why: `Nobody can see “{list}” yet, and nothing else is in the same part of the page as {${of}}.`,
+        done: `Put “{list}” next to {${of}}`,
       });
     }
     // A far way needs one thing from far away: what stands there already, or what comes.
@@ -172,9 +194,14 @@ function beside(x: Word, y: Word, far: boolean): Form[] {
       forms.push({
         when: [a(stands, here, 'alone', far && !comes && 'far'), ...none],
         ...how,
-        says: `Give {${stands}} company: ${noun}${ASKED[missing] ? '' : ', {piece}'}.`,
+        // What comes from the shelf is named once it is chosen; what the person brings, by what it is.
+        says: ASKED[missing]
+          ? `Put ${noun} next to {${stands}}.`
+          : `Put {piece} next to {${stands}}.`,
         why: why(stands),
-        done: `Gave {${stands}} company`,
+        done: ASKED[missing]
+          ? `Put ${noun} next to {${stands}}`
+          : `Put something next to {${stands}}`,
       });
     }
     return forms;
@@ -184,11 +211,10 @@ function beside(x: Word, y: Word, far: boolean): Form[] {
 
 /** A list poured into something of a kind it isn't in yet. */
 function pour(list: Listed, kind: Kind, far: boolean): Form | null {
-  const says = (into: string) => ({
-    says: `Pour “{list}” into ${into}.`,
-    why: `“{list}” is full of ${FULL_OF[list]}.`,
-    done: `Poured {list} into ${NOUNS[kind]}`,
-  });
+  const why =
+    list === 'plain'
+      ? '“{list}” has one short line for each thing.'
+      : `The lines of “{list}” have ${ON_LINES[list]} on them.`;
   const when = (is: Trait): Need[] => [{ a: 'list', word: [list], is: [is] }];
   const where = { at: 'after', of: 'list' } as const;
   if (kind === 'list' && !far) {
@@ -196,22 +222,32 @@ function pour(list: Listed, kind: Kind, far: boolean): Form | null {
     return {
       when: when('unseen'),
       do: [act],
-      ...says('a plain list'),
       says: 'Show “{list}” as a plain list.',
+      why,
+      done: 'Poured “{list}” into a plain list',
     };
   }
   if (kind === 'picture' && list === 'pictured' && !far) {
     const fill = { pictures: { $from: 'lists/{list#}', as: 'own' } };
     const act: Act = { act: 'add', is: 'own/pictures', fill, where: { at: 'end' } };
-    return { when: when('unseen'), do: [act], ...says('a wall of pictures') };
+    return {
+      when: when('unseen'),
+      do: [act],
+      says: 'Show “{list}” as a wall of pictures.',
+      why,
+      done: 'Poured “{list}” into a wall of pictures',
+    };
   }
-  if (['list', 'picture', 'words', 'link', 'people'].includes(kind)) return null;
+  const on = ON[kind];
+  if (!on || ['list', 'picture', 'words', 'link', 'people'].includes(kind)) return null;
   return {
     when: when('loose'),
     do: [
       { act: 'piece', wants: { kind: [kind] }, pour: 'list', where, ...(far ? { far: true } : {}) },
     ],
-    ...says(`${NOUNS[kind]}: {piece}`),
+    says: `Show “{list}” ${on}: {piece}.`,
+    why,
+    done: 'Poured “{list}” into {piece}',
   };
 }
 
@@ -226,7 +262,7 @@ function formsOf([verb, x, y, far]: LearntWay): Form[] {
   if (verb === 'first') {
     const when: Need[] = [
       { ...a('one', x, 'front', far === 1 && 'far'), not: ['first'] },
-      { a: 'thing', as: 'now', is: ['first'] },
+      { a: 'thing', as: 'now', is: ['starts'] },
     ];
     return [
       {
@@ -240,15 +276,33 @@ function formsOf([verb, x, y, far]: LearntWay): Form[] {
   }
   // Loose things need places of their own, which nobody can guess.
   if (verb === 'band' && isWay(y) && y !== 'free') {
-    // Several things in a row are a row; one thing alone is none, unless it is a list.
-    const isMany = !isListed(x) && ['side', 'grid', 'strip', 'list'].includes(y);
+    const not: Trait[] = [y === 'list' ? 'plain' : y];
+    const lies = 'That part of the page is {onelies} now.';
+    // Several things are laid out together, so the idea names two of them; a list is one thing, and alone.
+    const laid = LAID[y];
+    if (laid) {
+      if (isListed(x)) return [];
+      return [
+        {
+          when: [
+            { ...a('one', x), not },
+            { a: 'thing', as: 'other', sharing: 'one' },
+          ],
+          do: [{ act: 'way', of: 'one', way: y }],
+          says: `${y === 'list' ? 'Put' : 'Lay'} {one} and {other} ${laid}.`,
+          why: lies,
+          done: `${y === 'list' ? 'Put' : 'Laid'} {one} and {other} ${laid}`,
+        },
+      ];
+    }
+    const full = y === 'full';
     return [
       {
-        when: [{ ...a('one', x, isMany && 'together'), not: [y === 'list' ? 'plain' : y] }],
-        do: [isMany ? { act: 'way', of: 'one', way: y } : { act: 'own', of: 'one', way: y }],
-        says: `Show {one} as ${LIES[y]}.`,
-        why: 'That part of the page is {onelies} now.',
-        done: `Showed {one} as ${LIES[y]}`,
+        when: [{ ...a('one', x), not }],
+        do: [{ act: 'own', of: 'one', way: y }],
+        says: full ? 'Let {one} fill the whole screen.' : 'Show {one} as a plain column.',
+        why: lies,
+        done: full ? 'Let {one} fill the whole screen' : 'Showed {one} as a plain column',
       },
     ];
   }

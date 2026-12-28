@@ -13,18 +13,19 @@ The independent engine that knows how pages are put together and offers the next
 - **What fits whom:** a list pours into a finished element when enough of its lines have what the element shows; an element whose pictures show one subject is offered to nobody else without pictures of their own.
 
 - **The gate, in code** (`src/learn/digest.ts`): a published page becomes fixed words and small numbers, and nothing else of it goes on. Twenty invented pages full of names, faith, illness and love prove it.
-- **The learning** (`src/learn/`): what many people found by themselves becomes a way in our own words, after ten people, three parts of life and five days, and only when luck would do it less than once in a thousand times. Every version sits an exam on the invented pages. Nothing false among 3,000 random people; a real habit of four in ten shows at 100 to 400.
+- **The learning** (`src/learn/`): what many people found by themselves becomes a way in our own words, after ten people, three parts of life and five days, and only when luck would do it less than once in a thousand times. Every version sits an exam on the invented pages. A real habit of four in ten shows at 100 to 400 people; luck alone puts a false one into about one version in a hundred.
+- **Only what a hand really did counts:** every step is replayed, and only what is new after it is its maker's. One drag no longer makes a whole template somebody's own, nor does what an AI takes away or a link hides.
 - `suggest` looks ahead, so that of every four ideas two ask and one is from far away, wherever the page has them.
 
 - **The database's own schema `brain`:** one gate, one record a page under scrambled numbers, versions, strikes, and exact forgetting: after somebody leaves, the learner is handed the same bytes as if they had never been there. Attacked by a second reader and mended; 337 tests, seven of them with two sessions at once.
 
 ## Doing
 
-- The learning's counting, mended after its second reader; the site's side and the console page (built).
+- The site's side with the daily run and the console page (built), sorting something new (built): next pull requests.
 
 ## Next
 
-- Ideas read on thirty first pages, sorting compared with our written cards, the proof.
+- Ideas read on thirty first pages, the proof.
 
 ## Decisions
 
@@ -39,7 +40,8 @@ The independent engine that knows how pages are put together and offers the next
 - `digest` takes the page as its main link shows it, and the whole page beside it only to know which list a thing is filled from.
 - A step that sets a whole list at once (a page chosen, an earlier version brought back) is nobody's handwork.
 - The brake against sameness changes nothing in the written book today: its most frequent move comes up in 5 of 100 ideas, the limit is 8.
-- A version that finds one true habit can fail the exam narrowly. It stays that strict: the old version goes on, nothing is lost.
+- The exam asks whether a visitor finds what a page was missing, whatever the idea is called, over 64 draws. A version that loses more than a tenth of that beside the written book stays out.
+- The digest is told which keys the main link switches off, so a line somebody keeps back teaches nothing.
 - The brain learns from published pages alone, so "tried and thrown away" is not something it can know. A way that people take off again is offered less; a way they find by themselves is offered more.
 - One person's single idea is never handed on. A way needs ten people from three parts of life who found it on their own.
 - An idea of ours that somebody takes never counts as somebody finding it, so the brain can't learn from its own echo.
