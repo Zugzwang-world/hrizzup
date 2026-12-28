@@ -101,3 +101,13 @@ describe('the shelf', () => {
     expect(find(shelf.cards, { group: 'music', mood: 'no such mood' })).toEqual([]);
   });
 });
+
+describe('one record at a time, for a browser', () => {
+  it('is the same promise each time it is asked for', async () => {
+    const one = load('small/departures', 1);
+    expect(load('small/departures', 1)).toBe(one);
+    expect((await one)?.key).toBe('small/departures');
+    expect(load('small/nobody')).toBe(load('small/nobody-else'));
+    expect(await load('small/nobody')).toBeNull();
+  });
+});

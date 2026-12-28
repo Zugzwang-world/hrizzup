@@ -147,6 +147,36 @@ describe('the check on a page', () => {
     expect(codes({ ...page(), things: twice })).toEqual(['shape']);
   });
 
+  it("lets an entry keep what the element's own recipe wrote into it, and nothing else", () => {
+    const records: Records = {
+      get: () => ({
+        ...board,
+        recipes: [
+          {
+            as: 'board',
+            to: 'rows',
+            takes: 'list',
+            map: { what: 'name' },
+            set: { tilt: 2 },
+            vary: { cost: ['free', 'whatever you like'] },
+          },
+        ],
+      }),
+    };
+    const has = (row: { [name: string]: Json }) =>
+      check(
+        page({ things: [thing('t_aaaaaaaa', { is: 'test/board', fill: { rows: [row] } })] }),
+        records,
+      )
+        .filter((one) => one.stop)
+        .map((one) => one.says);
+    expect(has({ id: 'i_aaaaaaaa', what: 'Bread', tilt: 2, cost: 'whatever you like' })).toEqual(
+      [],
+    );
+    expect(has({ id: 'i_aaaaaaaa', tilt: 3 })).toHaveLength(1);
+    expect(has({ id: 'i_aaaaaaaa', cost: 'more than ten letters' })).toHaveLength(1);
+  });
+
   it('stops what is gone', () => {
     expect(codes(page({ things: [thing('t_aaaaaaaa', { is: 'test/board', ver: 9 })] }))).toEqual([
       'gone',

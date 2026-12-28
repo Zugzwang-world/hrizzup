@@ -183,7 +183,7 @@
    "as": "photos",
    "to": "frames",
    "takes": "pictures",
-   "least": 1,
+   "least": 4,
    "most": 72,
    "needs": [
     "picture"

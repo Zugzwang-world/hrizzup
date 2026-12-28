@@ -282,6 +282,7 @@ const records: { [is in Own]: Omit<ElementRecord, 'key' | 'plug' | 'remix'> } = 
       },
     },
     look: {
+      size: sizes(['small', 'Small'], ['normal', 'Normal'], ['big', 'Big']),
       as: {
         kind: 'choice',
         label: 'Looks like',
