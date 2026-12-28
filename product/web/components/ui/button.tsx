@@ -25,10 +25,12 @@ type AsButton = Shared & {
   wait?: boolean;
 } & Omit<React.ComponentPropsWithRef<'button'>, 'className' | 'children'>;
 
-type AsLink = Shared & { href: string; wait?: undefined } & Omit<
-    React.ComponentPropsWithRef<'a'>,
-    'className' | 'children' | 'href'
-  >;
+type AsLink = Shared & {
+  href: string;
+  wait?: undefined;
+  /** `false`: the page behind it isn't fetched before somebody reaches for it. */
+  prefetch?: false;
+} & Omit<React.ComponentPropsWithRef<'a'>, 'className' | 'children' | 'href'>;
 
 export function Button(props: AsButton | AsLink) {
   const { kind = 'plain', icon, full, className, children, wait, ...rest } = props;
@@ -42,13 +44,18 @@ export function Button(props: AsButton | AsLink) {
     </>
   );
   if (rest.href !== undefined) {
-    const { href, ...link } = rest;
+    const { href, prefetch, ...link } = rest;
     return /^(https?:|mailto:|tel:)/.test(href) ? (
       <a {...link} href={href} className={look}>
         {inside}
       </a>
     ) : (
-      <Link {...link} href={href as Route} className={look}>
+      <Link
+        {...link}
+        {...(prefetch === false ? { prefetch } : {})}
+        href={href as Route}
+        className={look}
+      >
         {inside}
       </Link>
     );
