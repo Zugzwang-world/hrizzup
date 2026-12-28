@@ -75,6 +75,15 @@ export function identityEnabled(env: Env = process.env): boolean {
 }
 
 /**
+ * The builder and everything round it (the studio, coming in, the marketplace, links, gifts, meeting, elements' and people's
+ * files) live on staging, its previews and in development, and not on production until launch: there every one of their
+ * addresses and calls answers "not found" before anything is read, and the holding page stays.
+ */
+export function studioEnabled(env: Env = process.env): boolean {
+  return currentEnvironment(env) !== 'production';
+}
+
+/**
  * The origin every address a page's forms write begins with (docs/design/identity-machine.md, section 11.3, rule 6): the text
  * version, the structured labels, the API's answers and the `<link>`s of a page name their own addresses absolutely, from here and
  * never from the request, so a page's copy is the same for everyone who asks and an `X-Forwarded-Host` can't change it.
