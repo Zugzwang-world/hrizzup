@@ -1,5 +1,13 @@
+export { applied } from './apply.ts';
+export { between } from './between.ts';
 export * from './colour.ts';
+export { No, type Why } from './desk.ts';
 export * from './dress.ts';
+export { type Week, weekIn } from './hours.ts';
 export * from './look.ts';
+export { type Answer, line, type MovesAs, moves, several } from './moves.ts';
+export { nameOfThing, whatIs } from './names.ts';
 export type * from './page.ts';
 export { type PaintAs, paint, roles, turnRound } from './paint.ts';
+export { linkIn, settle, settleAll } from './settle.ts';
+export * from './shelf.ts';

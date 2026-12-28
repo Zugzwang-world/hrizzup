@@ -5,14 +5,15 @@ The builder's two-day run, 28 to 30 December 2026. This lane makes anything on a
 ## Done
 
 - **D1, looks as layers** (`product/packages/letters`, `product/packages/remix`, `product/web/components/remix`; shown on `/sandbox/remix`): titles in eight ways (printed, painted, chrome, glitter, light bulbs, cut out, sticker, pixels) from twelve letterings; nineteen real papers, cloths, woods and walls that take any colour; eight typefaces and six handwritings; a page painted out of any five colours, always readable; one layer of a look lifted off a page and laid on another; the colour side of the four dials.
+- **D2, one vocabulary for changing a page** (`product/packages/remix`: `moves`, `several`, and `@hrizzup/remix/vocabulary` for whoever reads what an AI sends): fifteen words, `put, own, words, swap, pour, list, band, place, light, look, piece, draw, away, room, fact`, the same for a finger, our code and a person's AI. Each becomes small steps with a way back and one line in the past tense, and says what found no place. A thousand random chains of ten moves, and 53,000 odder moves in a trial run, leave no page that can't be shown.
 
 ## Doing
 
-- D2, the moves: one vocabulary for hands, code and a person's AI.
+- D3, the rest of the dials, and what ties things to a page.
 
 ## Next
 
-- D3, the rest of the dials. D4, pouring and taking one thing. D5, four varied concepts. D6, what a person's AI is told. D7, the words of `/connect`.
+- D4, pouring and taking one thing. D5, four varied concepts. D6, what a person's AI is told. D7, the words of `/connect`.
 
 ## Decisions
 
@@ -21,6 +22,10 @@ The builder's two-day run, 28 to 30 December 2026. This lane makes anything on a
 - **Colours are moved in OKLCH, and only in lightness, until words reach 4.5 to 1.** Tested over 400 random fives and every position of the dials.
 - **The dials stay numbers on the page;** `dress()` works out how the page looks with them whenever it is drawn. The middle is where the maker left it, so turning a dial back brings back the same page.
 - **Typefaces are never preloaded:** a browser fetches one only when a page is set in it.
+- **A move is worked out on a copy of the page, and only the difference is sent.** Nothing that a move tried on the way ends up in the history.
+- **What a person said about themselves is never made up:** names, prices, hours and entries from an AI need the person's own words with them (`said`), and hours that could mean two things are asked again instead of guessed.
+- **A core element's working part is closed to an AI:** it may dress it and move it, not rebuild it, fill it or put it out of sight.
+- **What fills something from a list or a fact stays joined to it.** If the fact goes, nothing is left behind that leads nowhere, and the person is told.
 
 ## Open
 

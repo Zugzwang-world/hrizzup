@@ -4,7 +4,8 @@
   "description": "Remixing a page with plain code: colours that always stay readable, looks taken apart into layers, the moves, the dials, pouring, four ideas, the deck. Every function gives steps, never a changed page.",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./vocabulary": "./src/vocabulary.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
