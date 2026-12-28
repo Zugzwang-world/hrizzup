@@ -8,9 +8,11 @@
 - **Its review found four races** (the daily tidy, and making room for a file, could each take something somebody was just using). All four are closed, each with a test that holds one side open until the other waits.
 - **The store on the database:** starting a page, opening it, changing it, taking back and the list of one's pages work on staging and on every preview; signing in keeps what a browser began. Published versions, addresses and links answer "not here yet" until Database 2, files until their place is joined.
 
+- **Database 2:** published versions, what stands at each address, the main link and private ones (same design note, and [studio-links.md](../../design/studio-links.md)).
+
 ## Doing
 
-- Database 2: published versions, live pages, links.
+- The store on the database behind every call of the builder.
 
 ## Next
 
