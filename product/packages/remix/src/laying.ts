@@ -1,8 +1,11 @@
 import { SET_NAMES, WAY_NAMES } from '@hrizzup/letters';
+import type { ElementRecord } from '@hrizzup/page';
 import { isPlainObject } from './apply.ts';
 import { colourIn } from './colour.ts';
 import { type Desk, No } from './desk.ts';
 import { DIALS, dialSays, MIDDLE } from './dials.ts';
+import { nightOf } from './dress.ts';
+import { withValue } from './fill.ts';
 import { GROUNDS, HANDS, isGround, isHand, ownInk, TEXT_FACES, TIES } from './look.ts';
 import { bandOf, type Done, type MovesAs, orSay, short, theirs, thingOf } from './means.ts';
 import { nameOfThing, whatIs } from './names.ts';
@@ -128,9 +131,14 @@ export function band(desk: Desk, one: MoveOf<'band'>, as: MovesAs): Done {
     desk.set(`${path}/edge`, one.edge);
     did.push(one.edge === 'window' ? 'Took it out to the edge' : 'Took it in from the edge');
   }
-  if (one.ground !== undefined) {
+  if (one.ground === 'none') {
+    if (desk.band(id).ground) desk.cut(`${path}/ground`);
+    did.push('Let the page’s ground come through');
+  } else if (one.ground !== undefined) {
     desk.set(`${path}/ground`, groundOf(one.ground, as) as unknown as Json);
-    did.push('Laid a ground of its own under it');
+    did.push(
+      desk.band(id).ground?.file ? 'Put a photo behind it' : 'Laid a ground of its own under it',
+    );
   }
   if (one.title !== undefined) {
     const title = orSay(settle({ kind: 'text', max: 120 }, one.title, 'title'));
@@ -223,6 +231,7 @@ export function light(desk: Desk, one: MoveOf<'light'>): Done {
   const did: string[] = [];
   if (one.to && !thing) {
     desk.set('look/light', one.to);
+    if (one.night === undefined) desk.set('look/dials/night', nightOf(desk.page.look, one.to));
     did.push(
       {
         day: 'Made it day',
@@ -259,10 +268,21 @@ export function light(desk: Desk, one: MoveOf<'light'>): Done {
   };
 }
 
+/** What it had, with what is new: inside a group only what was named changes. */
+export const within = (had: Json, got: Json): Json =>
+  isPlainObject(had) && isPlainObject(got)
+    ? {
+        ...had,
+        ...Object.fromEntries(
+          Object.entries(got).map(([name, one]) => [name, within(had[name] ?? null, one)]),
+        ),
+      }
+    : got;
+
 export function settings(desk: Desk, thing: Thing, set: Record<string, unknown>): Done {
   const record = desk.record(thing);
   const got = orSay(settleAll(record.look, set)) as Record<string, Json>;
-  desk.set(`things/${thing.id}/look`, { ...(isPlainObject(thing.look) ? thing.look : {}), ...got });
+  desk.set(`things/${thing.id}/look`, within(thing.look, got));
   return { says: `Changed the look of ${nameOfThing(thing, desk.shelf)}`, on: thing.id };
 }
 
@@ -316,7 +336,11 @@ export function look(desk: Desk, one: MoveOf<'look'>, as: MovesAs): Done {
   }
   if (one.ground !== undefined) {
     desk.set('look/ground', groundOf(one.ground, as) as unknown as Json);
-    did.push('Laid another ground under the page');
+    did.push(
+      desk.page.look.ground.file
+        ? 'Put a photo behind the page'
+        : 'Laid another ground under the page',
+    );
   }
   if (one.letters || one.cut) {
     if (one.letters)
@@ -344,22 +368,43 @@ export function look(desk: Desk, one: MoveOf<'look'>, as: MovesAs): Done {
 }
 
 /** Gives a thing's own colours new ones, in the order it has them. */
+/** Every colour of an element that can be changed, as deep as it stands. */
+function colourFields(
+  fields: ElementRecord['look'],
+  before = '',
+): { path: string; role: number }[] {
+  return Object.entries(fields).flatMap(([name, field], n) => {
+    if (field.kind === 'group') return colourFields(field.fields, `${before}${name}/`);
+    if (field.kind !== 'colour') return [];
+    return [{ path: before + name, role: roleOf(field.as ?? name, n) }];
+  });
+}
+/** Which of five colours it is: what something is written on, what it is written with, or what stands out. */
+const roleOf = (name: string, n: number): number =>
+  /ground/.test(name)
+    ? 0
+    : /paper|sheet|card|copy|wall/.test(name)
+      ? 1
+      : /ink|print|pen|words|paint|chalk/.test(name)
+        ? 2
+        : 3 + (n % 2);
+
 function dye(desk: Desk, thing: Thing, colours: readonly string[]): string {
   const record = desk.record(thing);
-  const names = Object.entries(record.look)
-    .filter(([, field]) => field.kind === 'colour')
-    .map(([name]) => name);
+  const fields = colourFields(record.look);
   const good = colours.flatMap((c) => colourIn(c) ?? []);
-  if (!names.length)
+  if (!fields.length)
     throw new No(
       'shape',
       `“${record.name}” takes the page’s colours. Change those: leave "on" out.`,
     );
   if (!good.length) throw new No('shape', 'Colours look like "#c8402a".');
-  const set = Object.fromEntries(
-    names.slice(0, good.length).map((name, n) => [name, good[n] as string]),
-  );
-  settings(desk, thing, set);
+  // one colour said for one place is that colour; several are shared out by what each is for
+  const five = good.length > 1 ? roles(good) : undefined;
+  let { look } = thing;
+  for (const { path, role } of five ? fields : fields.slice(0, 1))
+    look = withValue(record.look, look, path, five?.[role] ?? (good[0] as string));
+  desk.set(`things/${thing.id}/look`, look);
   return `Gave ${nameOfThing(thing, desk.shelf)} other colours`;
 }
 
@@ -375,10 +420,10 @@ function opens(desk: Desk, said: string): string {
     const found = whatIs(desk.page, desk.shelf, like, ['room']);
     if (found && 'room' in found) return found.room.id;
   }
-  if (!link)
+  if (!link?.startsWith('https:'))
     throw new No(
       'shape',
-      'It leads to a further page (r_…), an address with https://, "talk" or "back".',
+      'It leads to a further page (r_…), an address with https://, "talk" or "back". For a mail address or a phone number put a link on the page.',
     );
   return link;
 }

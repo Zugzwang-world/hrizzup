@@ -1,8 +1,9 @@
 import { chance, nameOf } from '@hrizzup/letters';
-import { carryOut } from './apply.ts';
+import { apply, type ElementRecord, isWordy, same } from '@hrizzup/page';
 import { between } from './between.ts';
-import type { Band, Json, Op, Page, Thing } from './page.ts';
-import type { Made, Shelf } from './shelf.ts';
+import type { Band, Box, Json, Op, Page, Thing } from './page.ts';
+import { recordAt, type Shelf } from './record.ts';
+import { makeRoom, putDownAgain } from './strew.ts';
 
 /** Why something wasn't done, in the words of the site's calls, and what to do instead, in plain ones. */
 export type Why = 'shape' | 'gone' | 'locked' | 'full';
@@ -30,18 +31,29 @@ export function namer(seed?: string): (kind: 't' | 'b' | 'l' | 'r' | 'i' | 'k') 
 
 export const MOST = { bands: 40, things: 120, rooms: 8, lists: 12, items: 60 } as const;
 
-/** Where changes are worked out: a copy of the page that can be tried on, and that says at the end what became different. */
+/** Where changes are worked out: the page as it would be, step after step, and at the end what became different. */
 export class Desk {
   readonly was: Page;
-  readonly page: Page;
+  page: Page;
   readonly shelf: Shelf;
   readonly name: ReturnType<typeof namer>;
 
   constructor(page: Page, shelf: Shelf, name: ReturnType<typeof namer> = namer()) {
     this.was = page;
-    this.page = structuredClone(page) as Page;
+    this.page = page;
     this.shelf = shelf;
-    this.name = name;
+    // the same seed twice must not name two things alike
+    this.name = (kind) => {
+      for (;;) {
+        const id = name(kind);
+        if (!this.named(id)) return id;
+      }
+    };
+  }
+
+  private named(id: string): boolean {
+    const { bands, things, lists, rooms } = this.page;
+    return [bands, things, lists, rooms].some((all) => all.some((one) => one.id === id));
   }
 
   /** What became of it, as steps. */
@@ -49,7 +61,7 @@ export class Desk {
     return between(this.was, this.page);
   }
   do(...ops: Op[]): void {
-    carryOut(this.page, ops);
+    this.page = apply(this.page, ops).page;
   }
   set(at: string, to: Json): void {
     this.do({ do: 'set', at, to });
@@ -75,8 +87,8 @@ export class Desk {
   bandsOf(room: string): Band[] {
     return this.page.bands.filter((one) => one.room === room);
   }
-  record(thing: Pick<Thing, 'is' | 'ver'>): Made {
-    const record = this.shelf.get(thing.is, thing.ver) ?? this.shelf.get(thing.is);
+  record(thing: Pick<Thing, 'is' | 'ver'>): ElementRecord {
+    const record = recordAt(this.shelf, thing.is, thing.ver);
     if (!record) throw new No('gone', `“${thing.is}” isn’t on the shelf.`);
     return record;
   }
@@ -121,6 +133,9 @@ export class Desk {
     return next;
   }
 
+  /** The loose parts this put things down on, and where. */
+  readonly putDown = new Map<string, ReadonlyMap<string, { phone: Box; wide: Box }>>();
+
   /** What went without anybody asking for it, to be told. */
   readonly notes: string[] = [];
 
@@ -139,18 +154,36 @@ export class Desk {
     this.do({ do: 'drop', in: 'bands', id });
   }
 
+  /** Is anything about this part, or in it, not as it was? */
+  private touched(band: Band): boolean {
+    const was = this.was.bands.find((one) => one.id === band.id);
+    const before = this.was.things.filter((one) => one.band === band.id);
+    return !same([was, before], [band, this.within(band.id)]);
+  }
+
+  /** One thing fills a screen, with its words over it. A second one gets a screen of its own, and the words after it go along. */
+  private oneFills(): void {
+    for (const band of [...this.page.bands]) {
+      if (band.way !== 'full' || !this.touched(band)) continue;
+      const [, ...more] = this.within(band.id).filter((one) => !isWordy(one));
+      // from the end, so that each cut leaves what comes before it as it was
+      for (const one of more.reverse()) this.split(band.id, one.id);
+    }
+  }
+
   /**
    * What only makes sense in one way of lying goes when a band lies another way: columns, how many of them a thing takes, how
    * tall a loose sheet is. A band that lost something doesn't keep an empty column for it, a loose one holds all that lies in
    * it, and one with neither things nor words goes. Only bands this touched.
    */
   tidy(): void {
+    this.oneFills();
+    putDownAgain(this);
+    makeRoom(this);
     for (const band of [...this.page.bands]) {
-      const was = this.was.bands.find((one) => one.id === band.id);
+      if (!this.touched(band)) continue;
       const now = this.within(band.id);
-      const before = this.was.things.filter((one) => one.band === band.id);
-      const had = before.length;
-      if (JSON.stringify([was, before]) === JSON.stringify([band, now])) continue;
+      const had = this.was.things.filter((one) => one.band === band.id).length;
       if (!now.length && !band.title) {
         this.do({ do: 'drop', in: 'bands', id: band.id });
         continue;

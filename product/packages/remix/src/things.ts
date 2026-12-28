@@ -1,7 +1,9 @@
+import type { ElementRecord, Field } from '@hrizzup/page';
 import { at, isPlainObject } from './apply.ts';
-import { carry, holds, sayLost } from './carry.ts';
+import { carry } from './carry.ts';
 import { type Desk, MOST, No } from './desk.ts';
 import { pouredFrom, without, withValue } from './fill.ts';
+import { holds, leftOut, sayLost, standsIn } from './holds.ts';
 import { settings } from './laying.ts';
 import {
   type Done,
@@ -21,8 +23,8 @@ import {
 } from './means.ts';
 import { nameOfThing, whatIs } from './names.ts';
 import type { Json, Page, Thing } from './page.ts';
+import { isOwn } from './record.ts';
 import { fieldAt, firstWords, isFrom, settle, settleAll, sourcesOf } from './settle.ts';
-import { isOwn, type Made } from './shelf.ts';
 import type { MoveOf } from './vocabulary.ts';
 import { KNOWN_PLACES, toPlace, whereIn } from './where.ts';
 
@@ -35,20 +37,22 @@ type Putting = {
   fill?: Record<string, unknown> | undefined;
   look?: Record<string, unknown> | undefined;
   from?: string | undefined;
+  said?: string | undefined;
 };
 
 export function put(desk: Desk, one: Putting, as: MovesAs): Done {
   const record = recordFor(desk, one.is);
   if (one.from || one.text || (one.fill && Object.keys(one.fill).length)) mayRebuild(record, as);
-  let fill = settledFill(desk, record, one.fill ?? {}, as);
+  let fill = settledFill(desk, record, one.fill ?? {}, as, one.said);
   if (one.text) {
     const path = firstWords(record.fill, record.about);
+    if (path) madeUp(desk.page, record, path, one.text, as, one.said);
     if (path)
       fill = withValue(
         record.fill,
         fill,
         path,
-        orSay(settle(fieldAt(record.fill, path) as Made['fill'][string], one.text, path)),
+        orSay(settle(fieldAt(record.fill, path) as ElementRecord['fill'][string], one.text, path)),
       );
   }
   if (one.from) fill = pourInto(desk, record, fill, sourceOf(desk, one.from, as));
@@ -67,15 +71,30 @@ export function put(desk: Desk, one: Putting, as: MovesAs): Done {
     says: `Put ${nameOfThing(thing, desk.shelf, true)} ${placed}`,
     made: [id],
     on: id,
-    ...noted(stillEmpty(record, thing.fill)),
+    ...noted(
+      claimed(desk, [one.text ?? '', one.fill ?? {}] as Json, as, one.said),
+      leaves(desk, record, thing.fill),
+      stillEmpty(record, thing.fill),
+    ),
   };
 }
+/** An element shows so many entries, and of each what it has a place for. */
+const leaves = (desk: Desk, record: ElementRecord, fill: Json): string | undefined => {
+  const all = leftOut(desk.page, record, fill);
+  return all.length ? `It leaves out: ${all.join(', ')}.` : undefined;
+};
 export const noted = (...all: (string | undefined)[]) => {
   const note = all.filter(Boolean).join(' ');
   return note ? { note } : {};
 };
 
-function settledFill(desk: Desk, record: Made, fill: Record<string, unknown>, as: MovesAs): Json {
+function settledFill(
+  desk: Desk,
+  record: ElementRecord,
+  fill: Record<string, unknown>,
+  as: MovesAs,
+  said?: string,
+): Json {
   if (isFrom(fill)) {
     if (fill.$from === 'facts/song' && isOwn(record, 'player') && desk.page.facts.song)
       return { $from: 'facts/song' };
@@ -84,41 +103,123 @@ function settledFill(desk: Desk, record: Made, fill: Record<string, unknown>, as
   const settled = orSay(settleAll(record.fill, fill, '', sourcesOf(desk.page, record)));
   onlyTheirs(settled, as);
   for (const [name, value] of Object.entries(settled as Record<string, Json>))
-    madeUp(record, name, value, as);
+    madeUp(desk.page, record, name, value, as, said);
   return settled;
 }
 
+/** Our own things in which an AI may write: a line under a photo, a drawing. The rest of what they hold is known here. */
+const FREE = new Set(['own/pictures', 'own/ink', 'own/sound']);
+const KNOWN: Readonly<Record<string, readonly string[]>> = { 'own/day': ['place', 'people'] };
+/** Fields whose words are facts by themselves: where, when, how to reach somebody, what they are called. */
+const TRUE =
+  /^(place|town|city|address|phone|bookings|flight|hours|when|since|until|valid|names?|mon|tue|wed|thu|fri|sat|sun)$/;
+/** What stands in words and can only be known by somebody who was told: a number, a price, an hour, a day, a mail address. */
+const TELLS =
+  /\d+(?:[.,:]\d+)*|\S+@\S+|\b(?:mon|tues|wednes|thurs|fri|satur|sun)days?\b|\b(?:january|february|april|june|july|august|september|october|november|december)\b/gi;
+
+const onPage = (page: Page): string =>
+  JSON.stringify([
+    ...[page.name, page.line, page.facts, page.lists],
+    ...[page.rooms, page.bands, page.things],
+  ]).toLowerCase();
+
 /**
- * What stands in a list of theirs isn't written into one thing by somebody else: it would be made up, and stand only there. One
- * entry that the person typed there may be put right with their own words for it.
+ * What an AI's own words claim that wasn't on the page: "since 1962", "on Saturday". They may be written, since the person reads them
+ * first, but they are asked whether it is right.
  */
-function madeUp(record: Made, path: string, value: Json, as: MovesAs, said?: string): void {
-  if (!isAi(as) || isFrom(value)) return;
-  const lists = [
-    ...(isOwn(record, 'list') ? ['items'] : []),
-    ...(isOwn(record, 'links') ? ['links'] : []),
-    ...(record.recipes ?? []).filter((one) => one.takes === 'list').map((one) => one.to),
-  ];
-  if (lists.some((to) => path.startsWith(`${to}/`)) && !isPlainObject(value)) {
-    if (told(said, as)) return;
-    throw new No(
-      'shape',
-      'What stands in an entry is theirs. Add "said" with the words they told you.',
-    );
+function claimed(desk: Desk, value: Json, as: MovesAs, said?: string): string | undefined {
+  if (!isAi(as) || told(said, as)) return undefined;
+  const there = onPage(desk.was);
+  const texts = (one: Json): string[] =>
+    typeof one === 'string'
+      ? /^(f_|https?:|mailto:|tel:)/.test(one)
+        ? []
+        : [one]
+      : one && typeof one === 'object' && !isFrom(one)
+        ? Object.entries(one).flatMap(([name, it]) => (name === 'id' ? [] : texts(it as Json)))
+        : [];
+  const all = texts(value).flatMap((text) => text.match(TELLS) ?? []);
+  const fresh = [...new Set(all)].filter((one) => !standsIn(there, one.toLowerCase(), 1));
+  return fresh.length
+    ? `Is ${fresh
+        .slice(0, 3)
+        .map((one) => `“${short(one, 30)}”`)
+        .join(', ')} right? It wasn’t on the page before.`
+    : undefined;
+}
+
+const onlyFiles = (of: Field): boolean =>
+  of.kind === 'file' ||
+  (of.kind === 'group' && Object.values(of.fields).every((one) => one.kind === 'file'));
+
+/** Where in this only they can know what is true: a day, a number, what stands in a list, who was there. */
+function factIn(
+  page: Page,
+  record: ElementRecord,
+  field: Field,
+  value: Json,
+  path: string,
+): string | undefined {
+  if (value === '' || isFrom(value) || field.kind === 'file' || record.key === 'own/ink')
+    return undefined;
+  if (typeof value === 'string' && (field.kind === 'text' || field.kind === 'long_text')) {
+    const name = path.slice(path.lastIndexOf('/') + 1);
+    const says = value.trim().toLowerCase();
+    if (TRUE.test(name) && says && !standsIn(onPage(page), says, 1)) return path;
   }
-  const listed = lists.some((to) => `${path}/`.startsWith(`${to}/`) || to.startsWith(`${path}/`));
-  // a group beside the list may be written, as long as no entries come with it
-  if (
-    listed &&
-    !(
-      isPlainObject(value) &&
-      !/\[/.test(JSON.stringify(value)) &&
-      !lists.some((to) => path.startsWith(`${to}/`))
-    )
-  ) {
+  if (FREE.has(record.key)) return undefined;
+  if (field.kind === 'date' || field.kind === 'number') return path;
+  if (field.kind === 'list') return onlyFiles(field.of) ? undefined : path;
+  if (field.kind === 'group' && isPlainObject(value)) {
+    for (const [name, one] of Object.entries(value)) {
+      const of = Object.hasOwn(field.fields, name) ? field.fields[name] : undefined;
+      const found = of && factIn(page, record, of, one, `${path}/${name}`);
+      if (found) return found;
+    }
+  }
+  return KNOWN[record.key]?.includes(path) ? path : undefined;
+}
+
+/**
+ * What only the person can know isn't written by somebody else without the words they said it in. And whole entries belong in a list
+ * of theirs, where the thing takes one: written into it they would stand only there.
+ */
+function madeUp(
+  page: Page,
+  record: ElementRecord,
+  path: string,
+  value: Json,
+  as: MovesAs,
+  said?: string,
+): void {
+  if (!isAi(as)) return;
+  const names = path.split('/');
+  const above = names
+    .map((_, n) => names.slice(0, n + 1).join('/'))
+    .find((one) => fieldAt(record.fill, one)?.kind === 'list');
+  const field = fieldAt(record.fill, path);
+  const within = above !== undefined && above !== path && field?.kind !== 'file';
+  const fact =
+    within && !FREE.has(record.key)
+      ? isPlainObject(value)
+        ? above
+        : path
+      : field && factIn(page, record, field, value, path);
+  if (!fact) return;
+  const joins =
+    (isOwn(record, 'list') && fact === 'items') ||
+    (isOwn(record, 'links') && fact === 'links') ||
+    record.recipes?.some((one) => one.takes === 'list' && one.to === fact);
+  if (joins) {
     throw new No(
       'shape',
       'Entries come from a list of theirs. Make it with {"do":"list","name":…,"add":[…],"said":"their words"}, then pour it in with "from".',
+    );
+  }
+  if (!told(said, as)) {
+    throw new No(
+      'shape',
+      `“${short(fact)}” says something only they know. Add "said" with the words they told you, or leave it out.`,
     );
   }
 }
@@ -137,7 +238,7 @@ export function whereOf(said: string | undefined) {
 /** Something new stands at the end of the front page, in a band of its own, until it is placed. */
 export function newThing(
   desk: Desk,
-  record: Made,
+  record: ElementRecord,
   fill: Json,
   settings: Json,
   more: Partial<Thing> = {},
@@ -181,6 +282,7 @@ export function words(desk: Desk, one: MoveOf<'words'>, as: MovesAs): Done {
   if (/^(the )?(page|site|website)$/i.test(one.on.trim())) {
     const field = one.field === 'line' ? 'line' : 'name';
     if (field === 'name') theirName(as);
+    else theirLine(one.said, as);
     return pageWords(desk, field, one.to);
   }
   const found = whatIs(desk.page, desk.shelf, one.on, ['thing', 'band', 'list']);
@@ -193,6 +295,7 @@ export function words(desk: Desk, one: MoveOf<'words'>, as: MovesAs): Done {
         ? `Wrote “${short(String(title))}” above that part`
         : 'Took the words above it away',
       on: found.band.id,
+      ...noted(claimed(desk, title, as, one.said)),
     };
   }
   const thing = thingOf(desk, one.on);
@@ -202,7 +305,11 @@ export function words(desk: Desk, one: MoveOf<'words'>, as: MovesAs): Done {
     const text = orSay(settle({ kind: 'long_text', max: 600 }, one.to, 'back'));
     if (text === '') desk.cut(`things/${thing.id}/back`);
     else desk.set(`things/${thing.id}/back`, { ...thing.back, words: text });
-    return { says: `Wrote something on the back of ${called}`, on: thing.id };
+    return {
+      says: `Wrote something on the back of ${called}`,
+      on: thing.id,
+      ...noted(claimed(desk, text, as, one.said)),
+    };
   }
   const field =
     one.field?.replace(/^fill[/.]/, '').replaceAll('.', '/') ??
@@ -223,6 +330,7 @@ export function words(desk: Desk, one: MoveOf<'words'>, as: MovesAs): Done {
     const { from, below } = above;
     if (from === 'name' || from === 'line') {
       if (from === 'name') theirName(as);
+      else theirLine(one.said, as);
       return {
         ...pageWords(desk, from, one.to),
         on: thing.id,
@@ -246,7 +354,7 @@ export function words(desk: Desk, one: MoveOf<'words'>, as: MovesAs): Done {
     }
     desk.set(`things/${thing.id}/fill`, songApart(desk.page));
   }
-  madeUp(record, field, value, as, one.said);
+  madeUp(desk.page, record, field, value, as, one.said);
   const base = desk.thing(thing.id).fill;
   desk.set(
     `things/${thing.id}/fill`,
@@ -262,7 +370,7 @@ export function words(desk: Desk, one: MoveOf<'words'>, as: MovesAs): Done {
             ? `Gave ${called} another ${kind.of === 'sound' ? 'recording' : 'photo'}`
             : `Changed ${called}`,
     on: thing.id,
-    ...noted(stillEmpty(record, desk.thing(thing.id).fill)),
+    ...noted(claimed(desk, value, as, one.said), stillEmpty(record, desk.thing(thing.id).fill)),
   };
 }
 
@@ -272,6 +380,15 @@ function theirName(as: MovesAs): void {
   throw new No(
     'shape',
     'The name is theirs: {"do":"fact","fact":"name","to":…,"said":"their words"}.',
+  );
+}
+
+/** The line under the name says who they are. */
+function theirLine(said: string | undefined, as: MovesAs): void {
+  if (told(said, as)) return;
+  throw new No(
+    'shape',
+    'The line under the name says who they are. Add "said" with the words they told you.',
   );
 }
 
@@ -313,7 +430,7 @@ export function swap(desk: Desk, one: MoveOf<'swap'>, as: MovesAs): Done {
   }
   const carried = carry(desk.page, old, song ? songApart(desk.page) : thing.fill, next);
   const lost = [...carried.lost];
-  const given = settledFill(desk, next, one.fill ?? {}, as) as Record<string, Json>;
+  const given = settledFill(desk, next, one.fill ?? {}, as, one.said) as Record<string, Json>;
   let fill: Json = carried.fill;
   for (const [name, value] of Object.entries(given)) {
     const had = at(fill, name) as Json | undefined;
@@ -338,8 +455,12 @@ export function swap(desk: Desk, one: MoveOf<'swap'>, as: MovesAs): Done {
     says: old.key === next.key ? `Made ${was} anew` : `Turned ${was} into ${now}`,
     on: thing.id,
     ...noted(
+      claimed(desk, given, as, one.said),
       lost.length
         ? `This found no place in it: ${lost.slice(0, 5).join(', ')}${lost.length > 5 ? `, and ${lost.length - 5} more` : ''}.`
+        : undefined,
+      carried.unread
+        ? 'What the photo shows, for people who can’t see it, isn’t read out there.'
         : undefined,
       stillEmpty(next, fill),
     ),
@@ -347,6 +468,14 @@ export function swap(desk: Desk, one: MoveOf<'swap'>, as: MovesAs): Done {
 }
 const merged = (a: Json | undefined, b: Json): Json =>
   isPlainObject(a) && isPlainObject(b) && !('$from' in a) && !('$from' in b) ? { ...a, ...b } : b;
+
+const HELD = {
+  picture: 'a photo',
+  cut: 'a cut-out',
+  ink: 'a drawing',
+  sound: 'a recording',
+  model: 'a model',
+} as const;
 
 export function pour(desk: Desk, one: MoveOf<'pour'>, as: MovesAs): Done {
   const thing = thingOf(desk, one.on);
@@ -356,11 +485,15 @@ export function pour(desk: Desk, one: MoveOf<'pour'>, as: MovesAs): Done {
   const whole = 'path' in source && source.path === 'facts/song';
   const base = isFrom(thing.fill) && !whole ? songApart(desk.page) : thing.fill;
   desk.set(`things/${thing.id}/fill`, pourInto(desk, record, base, source, one.as));
+  // a way out shows its picture only as a card
+  const { as: is } = (thing.look ?? {}) as { as?: string };
+  if (thing.is === 'own/link' && 'file' in source && is !== 'card')
+    desk.set(`things/${thing.id}/look/as`, 'card');
   const what =
     'list' in source
       ? `“${short(source.list.name)}”`
       : 'file' in source
-        ? 'a photo'
+        ? HELD[source.sort ?? 'picture']
         : `the ${source.path.split('/')[1] ?? source.path}`;
   return {
     says: `Poured ${what} into ${nameOfThing(thing, desk.shelf)}`,

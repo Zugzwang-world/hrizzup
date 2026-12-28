@@ -31,7 +31,7 @@ describe('turning a dial', () => {
   });
 
   it('gives one thing dials of its own, and takes them away again in the middle', () => {
-    const on = 't_photo';
+    const on = 't_photo000';
     const one = applied(bakery, dials(bakery, { worn: 90, loud: 20 }, on).ops);
     expect(one.things.find((thing) => thing.id === on)?.tone).toEqual({ worn: 90, loud: 20 });
     expect(one.look).toEqual(bakery.look);
@@ -44,7 +44,7 @@ describe('turning a dial', () => {
     expect(dials(bakery, { night: 1e9 }).ops).toEqual([
       { do: 'set', at: 'look/dials/night', to: 100 },
     ]);
-    expect(dials(bakery, { night: 80 }, 't_nobody').ops).toEqual([]);
+    expect(dials(bakery, { night: 80 }, 't_nobody00').ops).toEqual([]);
   });
 
   it('never touches the facts, the words or the order', () => {
@@ -68,11 +68,11 @@ describe('turning a dial', () => {
     expect(dialsOf(musician)).toEqual([...DIALS]);
     // words aren't held by the page's tape
     const taped = { ...bakery, look: { ...bakery.look, tie: 'tape' as const } };
-    expect(dialsOf(taped, 't_photo')).toEqual([...DIALS]);
-    expect(dialsOf(taped, 't_words')).toEqual([]);
-    expect(dialsOf(taped, 't_title')).toEqual(['loud', 'worn']);
-    expect(dialsOf(taped, 't_menu')).toEqual(['night', 'loud', 'worn']);
-    expect(dialsOf(taped, 't_nobody')).toEqual([]);
+    expect(dialsOf(taped, 't_photo000')).toEqual([...DIALS]);
+    expect(dialsOf(taped, 't_words000')).toEqual([]);
+    expect(dialsOf(taped, 't_title000')).toEqual(['loud', 'worn']);
+    expect(dialsOf(taped, 't_menu0000')).toEqual(['night', 'loud', 'worn']);
+    expect(dialsOf(taped, 't_nobody00')).toEqual([]);
   });
 });
 

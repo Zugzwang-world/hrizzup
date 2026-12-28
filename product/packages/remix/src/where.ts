@@ -1,6 +1,8 @@
+import { isWordy, keepIn, LAPTOP, PHONE, wideBox } from '@hrizzup/page';
 import { type Desk, No } from './desk.ts';
 import { nameOfThing, whatIs, whatThere } from './names.ts';
 import type { Box, Thing } from './page.ts';
+import { putDown, tallIn } from './strew.ts';
 
 /**
  * Where something goes, as people say it: "above the menu", "beside the photo", "first", "full width", "half", and in a
@@ -99,41 +101,110 @@ export function whereIn(said: string): Where | undefined {
 export const KNOWN_PLACES =
   '“first”, “last”, “above t_…”, “below t_…”, “beside t_…”, “in b_…”, “on t_…” (half lying on it), “full width”, “half”, “a third”, “full screen”, “bigger”, “smaller”, “turned a little”, “straight”';
 
-const SHEET = { phone: 390, wide: 1280 } as const;
-const least = (n: number) => Math.round(n * 10) / 10;
-
-/** A turned box never leaves the sheet sideways. */
-function kept(box: Box, wide: number): Box {
-  const w = Math.min(box.w, wide);
-  const h = box.h * (w / box.w);
-  const turn = (Math.abs(box.r) * Math.PI) / 180;
-  const out = (w * Math.cos(turn) + h * Math.sin(turn) - w) / 2;
-  const x = Math.min(
-    Math.max(box.x, Math.min(out, (wide - w) / 2)),
-    Math.max(wide - w - out, (wide - w) / 2),
+type At = NonNullable<Thing['at']>;
+type Sheet = 'phone' | 'wide';
+const SHEETS = { phone: PHONE, wide: LAPTOP } as const;
+const boxOn = (at: At, sheet: Sheet): Box => (sheet === 'phone' ? at.phone : wideBox(at));
+/** From its highest corner to its lowest, turned as it is, and from its leftmost to its rightmost. */
+function reaches({ x, y, w, h, r }: Box): {
+  top: number;
+  low: number;
+  left: number;
+  right: number;
+} {
+  const [sin, cos] = [Math.sin, Math.cos].map((of) => Math.abs(of((r * Math.PI) / 180))) as [
+    number,
+    number,
+  ];
+  const [wide, tall] = [(w * cos + h * sin) / 2, (w * sin + h * cos) / 2];
+  const [mx, my] = [x + w / 2, y + h / 2];
+  return { top: my - tall, low: my + tall, left: mx - wide, right: mx + wide };
+}
+const AIR = 12;
+/** So little over an edge covers no word. */
+const EDGE = 3;
+function meets(one: Box, other: Box): boolean {
+  const [a, b] = [reaches(one), reaches(other)];
+  return (
+    a.left + EDGE < b.right &&
+    b.left + EDGE < a.right &&
+    a.top + EDGE < b.low &&
+    b.top + EDGE < a.low
   );
-  return { x: least(x), y: least(Math.max(0, box.y)), w: least(w), h: least(h), r: least(box.r) };
+}
+/** Words may need more room than the box they were given. */
+const drawn = (desk: Desk, one: Thing, box: Box): Box =>
+  isWordy(one) ? { ...box, h: Math.max(box.h, tallIn(desk, one, box.w)) } : box;
+
+type Laying = {
+  /** What it may lie on. */
+  readonly on?: string;
+  /** Nothing at all may lie under it, not only no words. */
+  readonly clear?: boolean;
+};
+
+/**
+ * Lays something somewhere in its loose band, on the phone's sheet and the laptop's. What would then cover words, or be covered with
+ * its own, goes down with everything below it: what somebody arranged stays as they arranged it.
+ */
+function lay(
+  desk: Desk,
+  id: string,
+  to: (own: Box, sheet: Sheet, others: ReadonlyMap<string, Box>) => Box,
+  { on, clear = false }: Laying = {},
+): void {
+  const thing = desk.thing(id);
+  if (!thing.at) return;
+  const others = desk.within(thing.band).filter((one) => one.id !== id && one.at);
+  const now = {} as Record<Sheet, Map<string, Box>>;
+  const moved = new Set([id]);
+  for (const sheet of ['phone', 'wide'] as const) {
+    const boxes = new Map(others.map((one) => [one.id, boxOn(one.at as At, sheet)]));
+    const seen = new Map(others.map((one) => [one.id, drawn(desk, one, boxes.get(one.id) as Box)]));
+    const box = keepIn(to(boxOn(thing.at, sheet), sheet, seen), SHEETS[sheet]);
+    const own = drawn(desk, thing, box);
+    const inTheWay = others.filter(
+      (one) =>
+        one.id !== on &&
+        (clear || isWordy(one) || isWordy(thing)) &&
+        meets(own, seen.get(one.id) as Box),
+    );
+    if (inTheWay.length) {
+      const from = Math.min(...inTheWay.map((one) => (boxes.get(one.id) as Box).y));
+      const tops = inTheWay.map((one) => reaches(seen.get(one.id) as Box).top);
+      const by = Math.ceil(reaches(own).low + AIR - Math.min(...tops));
+      for (const [other, had] of boxes) {
+        if (other === on || had.y < from) continue;
+        boxes.set(other, { ...had, y: had.y + by });
+        moved.add(other);
+      }
+    }
+    now[sheet] = boxes.set(id, box);
+  }
+  for (const one of moved)
+    desk.set(`things/${one}/at`, {
+      phone: now.phone.get(one) as Box,
+      wide: now.wide.get(one) as Box,
+    });
 }
 
-/** Width by height, as its record says it stands on a phone. */
-function shapeOf(desk: Desk, thing: Thing): number {
-  const { size } = desk.record(thing);
-  if (size?.narrow) return size.narrow;
-  if (thing.is === 'own/title' || thing.is === 'own/link') return 3.4;
-  if (thing.is === 'own/words') return 1.6;
-  return 1;
-}
-
-/** A box for something in a loose band that has none yet: under what lies there, a little to one side. */
-function boxFor(desk: Desk, thing: Thing, band: string): Box {
+/** A place for something in a loose band that has none yet: under what lies there, a little to one side. */
+function placeFor(desk: Desk, thing: Thing, band: string): At {
   const there = desk.within(band).filter((one) => one.id !== thing.id && one.at);
-  const low = Math.max(
-    24,
-    ...there.map((one) => (one.at?.phone.y ?? 0) + (one.at?.phone.h ?? 0) + 16),
-  );
-  const w = thing.is.startsWith('own/title') ? 330 : 260;
-  const left = there.length % 2 ? SHEET.phone - w - 24 : 24;
-  return kept({ x: left, y: low, w, h: w / shapeOf(desk, thing), r: 0 }, SHEET.phone);
+  const box = (sheet: Sheet): Box => {
+    const all = SHEETS[sheet];
+    const low = Math.max(
+      24,
+      ...there.map(
+        (one) =>
+          reaches(drawn(desk, one, boxOn(one.at as At, sheet))).low + (sheet === 'phone' ? 16 : 30),
+      ),
+    );
+    const w = (thing.is.startsWith('own/title') ? 330 : 260) * (sheet === 'phone' ? 1 : 1.6);
+    const x = there.length % 2 ? all - w - 24 : 24;
+    return keepIn({ x, y: low, w, h: tallIn(desk, thing, w), r: 0 }, all);
+  };
+  return { phone: box('phone'), wide: box('wide') };
 }
 
 /** Puts a thing into a band, right after another thing (null: before all of them), and leaves the old band tidy. */
@@ -160,7 +231,7 @@ function into(desk: Desk, id: string, band: string, after: string | null | undef
   }
   if (was !== band) desk.set(`things/${id}/band`, band);
   if (way === 'free' && !desk.thing(id).at) {
-    desk.set(`things/${id}/at`, { phone: boxFor(desk, desk.thing(id), band) });
+    desk.set(`things/${id}/at`, placeFor(desk, desk.thing(id), band));
   }
   if (way !== 'free' && desk.thing(id).at) desk.cut(`things/${id}/at`);
   if (was !== band) desk.leave(was, band);
@@ -206,12 +277,20 @@ export function toPlace(desk: Desk, id: string, where: Where): string {
         const all = desk.within(thing.band).filter((one) => one.id !== id);
         const n = all.findIndex((one) => one.id === thing.id);
         into(desk, id, thing.band, above ? (all[n - 1]?.id ?? null) : thing.id);
-        const box = desk.thing(thing.id).at?.phone;
-        const own = desk.thing(id).at?.phone;
-        if (desk.band(thing.band).way === 'free' && box && own) {
-          const y = above ? box.y - own.h - 12 : box.y + box.h + 12;
-          desk.set(`things/${id}/at`, { phone: kept({ ...own, x: box.x, y }, SHEET.phone) });
-        }
+        lay(
+          desk,
+          id,
+          (own, _, others) => {
+            const box = others.get(thing.id);
+            if (!box) return own;
+            const { top, low } = reaches(box);
+            const over = { ...own, x: box.x, y: top - own.h - AIR };
+            // where there is no room above it, it takes its place, and that one goes down
+            const free = over.y >= 0 && ![...others.values()].some((one) => meets(over, one));
+            return above ? { ...over, y: free ? over.y : top } : { ...over, y: low + AIR };
+          },
+          { clear: true },
+        );
       } else {
         into(desk, id, desk.bandBy(thing.band, above ? 'before' : 'after'), undefined);
       }
@@ -294,13 +373,8 @@ function toSide(desk: Desk, id: string, side: 'left' | 'right'): string {
   if (way === 'side' || way === 'grid' || way === 'strip') {
     into(desk, id, thing.band, side === 'left' ? null : undefined);
   } else if (thing.at) {
-    const { phone, wide } = thing.at;
-    const to = (box: Box, all: number) =>
-      kept({ ...box, x: side === 'left' ? 16 : all - box.w - 16 }, all);
-    desk.set(`things/${id}/at`, {
-      phone: to(phone, SHEET.phone),
-      ...(wide ? { wide: to(wide, SHEET.wide) } : {}),
-    });
+    const to = (box: Box, all: number) => ({ ...box, x: side === 'left' ? 16 : all - box.w - 16 });
+    lay(desk, id, (own, sheet) => to(own, SHEETS[sheet]));
   } else if (desk.record(thing).look.align?.kind === 'choice') {
     desk.set(`things/${id}/look/align`, side);
   } else {
@@ -314,16 +388,32 @@ function beside(desk: Desk, id: string, by: string, side?: 'left' | 'right'): vo
   const band = desk.band(near.band);
   if (band.way === 'free') {
     into(desk, id, band.id, by);
-    const box = desk.thing(by).at?.phone;
-    const own = desk.thing(id).at?.phone;
-    if (box && own) {
-      const w = Math.min(own.w, 170);
-      const left = side ? side === 'left' : box.x + box.w / 2 > SHEET.phone / 2;
-      const x = left ? box.x - w - 10 : box.x + box.w + 10;
-      desk.set(`things/${id}/at`, {
-        phone: kept({ ...own, w, h: own.h * (w / own.w), x, y: box.y }, SHEET.phone),
-      });
-    }
+    lay(
+      desk,
+      id,
+      (own, sheet, others) => {
+        const box = others.get(by);
+        if (!box) return own;
+        const all = SHEETS[sheet];
+        const w = Math.min(own.w, sheet === 'phone' ? 170 : 480);
+        const next = {
+          ...own,
+          w,
+          h: isWordy(desk.thing(id)) ? tallIn(desk, desk.thing(id), w) : own.h * (w / own.w),
+        };
+        const at = { left: box.x - w - 10, right: box.x + box.w + 10 };
+        const fits = (one: 'left' | 'right') => at[one] >= 0 && at[one] + w <= all;
+        const wants = side ?? (box.x + box.w / 2 > all / 2 ? 'left' : 'right');
+        const here = [wants, wants === 'left' ? 'right' : 'left'].find((one) =>
+          fits(one as 'left'),
+        ) as 'left' | undefined;
+        // on a phone there is often no room beside something: then it lies right under it
+        return here
+          ? { ...next, x: at[here], y: box.y }
+          : { ...next, x: box.x, y: reaches(box).low + AIR };
+      },
+      { clear: true },
+    );
     return;
   }
   if (band.way === 'side' || band.way === 'grid' || band.way === 'strip') {
@@ -370,7 +460,7 @@ function onTop(desk: Desk, id: string, under: string): void {
     const thing = desk.thing(under);
     const w = 320;
     desk.set(`things/${under}/at`, {
-      phone: { x: 20, y: 24, w, h: least(w / shapeOf(desk, thing)), r: 0 },
+      phone: { x: 20, y: 24, w, h: Math.round(tallIn(desk, thing, w)), r: 0 },
     });
     band = desk.band(free);
   }
@@ -383,19 +473,36 @@ function onTop(desk: Desk, id: string, under: string): void {
       .filter((one) => one.id !== id)
       .at(-1)?.id,
   );
-  const box = desk.thing(under).at?.phone as Box;
-  const own = desk.thing(id).at?.phone as Box;
-  const w = Math.min(own.w, box.w * 0.62);
-  const h = own.h * (w / own.w);
-  const right = box.x + box.w / 2 <= SHEET.phone / 2 + 20;
-  const x = right ? box.x + box.w - w * 0.8 : box.x - w * 0.2;
-  desk.set(`things/${id}/at`, {
-    phone: kept({ x, y: box.y + box.h - h * 0.55, w, h, r: right ? 3 : -3 }, SHEET.phone),
-  });
+  for (const one of [under, id])
+    if (!desk.thing(one).at) desk.set(`things/${one}/at`, placeFor(desk, desk.thing(one), band.id));
+  lay(
+    desk,
+    id,
+    (own, sheet, others) => {
+      const box = others.get(under) as Box;
+      const w = Math.min(own.w, box.w * 0.62);
+      const h = own.h * (w / own.w);
+      // on a photo it lies half; of words it touches the last corner, so that they can be read
+      const over = isWordy(desk.thing(under)) ? Math.min(h * 0.55, box.h * 0.2) : h * 0.55;
+      const right = box.x + box.w / 2 <= SHEETS[sheet] / 2 + 20;
+      const x = right ? box.x + box.w - w * 0.8 : box.x - w * 0.2;
+      return { x, y: box.y + box.h - over, w, h, r: right ? 3 : -3 };
+    },
+    { on: under },
+  );
   const low = desk.thing(id).at?.phone as Box;
   if ((band.tall ?? 0) < low.y + low.h + 24)
     desk.set(`bands/${band.id}/tall`, Math.ceil(low.y + low.h + 24));
 }
+
+/** As wide as that, on both sheets, and as tall as it is then. */
+const spread = (desk: Desk, id: string, width: (all: number) => number, x?: number) =>
+  lay(desk, id, (own, sheet) => {
+    const w = width(SHEETS[sheet]);
+    const thing = desk.thing(id);
+    const h = isWordy(thing) ? tallIn(desk, thing, w) : own.h * (w / own.w);
+    return { ...own, w, h, ...(x === undefined ? {} : { x, r: 0 }) };
+  });
 
 function widen(desk: Desk, id: string, width: NonNullable<Where['width']>): string {
   const thing = desk.thing(id);
@@ -415,14 +522,7 @@ function widen(desk: Desk, id: string, width: NonNullable<Where['width']>): stri
   };
   if (width === 'full' || width === 'screen') {
     if (band.way === 'free' && width === 'full') {
-      const box = thing.at?.phone;
-      if (box)
-        desk.set(`things/${id}/at`, {
-          phone: kept(
-            { x: 0, y: box.y, w: SHEET.phone, h: box.h * (SHEET.phone / box.w), r: 0 },
-            SHEET.phone,
-          ),
-        });
+      spread(desk, id, (all) => all, 0);
       return 'from edge to edge';
     }
     const mine = own();
@@ -441,12 +541,7 @@ function widen(desk: Desk, id: string, width: NonNullable<Where['width']>): stri
     'two thirds': 'two thirds as wide',
   }[width];
   if (band.way === 'free') {
-    const box = thing.at?.phone;
-    const w = (SHEET.phone * span) / wide - 16;
-    if (box)
-      desk.set(`things/${id}/at`, {
-        phone: kept({ ...box, w, h: box.h * (w / box.w) }, SHEET.phone),
-      });
+    spread(desk, id, (all) => (all * span) / wide - 16);
     return says;
   }
   if (band.way === 'strip') {
@@ -482,12 +577,8 @@ function grow(desk: Desk, id: string, way: 'bigger' | 'smaller'): string {
   const up = way === 'bigger';
   if (thing.at) {
     const by = up ? 1.25 : 0.8;
-    const { w } = thing.at.phone;
-    if (up ? w >= SHEET.phone - 1 : w * by < 24) {
-      throw new No('shape', `It is already as ${up ? 'large' : 'small'} as it gets.`);
-    }
     const one = (box: Box, wide: number) =>
-      kept(
+      keepIn(
         {
           ...box,
           w: box.w * by,
@@ -497,10 +588,12 @@ function grow(desk: Desk, id: string, way: 'bigger' | 'smaller'): string {
         },
         wide,
       );
-    desk.set(`things/${id}/at`, {
-      phone: one(thing.at.phone, SHEET.phone),
-      ...(thing.at.wide ? { wide: one(thing.at.wide, SHEET.wide) } : {}),
-    });
+    const phone = one(thing.at.phone, PHONE);
+    // turned as it is, its corners reach the edges of the sheet before it is as wide as the sheet
+    if (Math.abs(phone.w - thing.at.phone.w) < 1) {
+      throw new No('shape', `It is already as ${up ? 'large' : 'small'} as it gets.`);
+    }
+    lay(desk, id, (own, sheet) => one(own, SHEETS[sheet]));
     return way;
   }
   const size = desk.record(thing).look.size;
@@ -533,7 +626,7 @@ function turn(desk: Desk, id: string, by: number | 'straight'): string {
   // a cut-out can be turned wherever it stands
   const own = desk.record(desk.thing(id)).look.turn;
   if (!at && own?.kind === 'number') {
-    const now = Number((desk.thing(id).look as { turn?: number }).turn ?? own.default ?? 0);
+    const now = Number((desk.thing(id).look as { turn?: number } | null)?.turn ?? own.default ?? 0);
     const { min = -45, max = 45 } = own;
     desk.set(
       `things/${id}/look/turn`,
@@ -547,26 +640,26 @@ function turn(desk: Desk, id: string, by: number | 'straight'): string {
       'Only things in a loose band can be turned. Say “on t_…” first, or make its band way “free”.',
     );
   }
-  const one = (box: Box, wide: number) =>
-    kept({ ...box, r: by === 'straight' ? 0 : Math.max(-45, Math.min(45, box.r + by)) }, wide);
-  desk.set(`things/${id}/at`, {
-    phone: one(at.phone, SHEET.phone),
-    ...(at.wide ? { wide: one(at.wide, SHEET.wide) } : {}),
-  });
+  lay(desk, id, (own) => ({
+    ...own,
+    r: by === 'straight' ? 0 : Math.max(-45, Math.min(45, own.r + by)),
+  }));
   return by === 'straight' ? 'straight' : 'turned a little';
 }
 
 /** Turns a band into a loose one or back, and gives or takes the places of what lies in it. */
 export function loosen(desk: Desk, band: string, free: boolean): void {
-  for (const one of desk.within(band)) {
-    if (free && !one.at) desk.set(`things/${one.id}/at`, { phone: boxFor(desk, one, band) });
-    if (!free && one.at) desk.cut(`things/${one.id}/at`);
+  const all = desk.within(band);
+  if (!free) {
+    for (const one of all) if (one.at) desk.cut(`things/${one.id}/at`);
+    return;
   }
-  if (free) {
-    const low = Math.max(
-      200,
-      ...desk.within(band).map((one) => (one.at?.phone.y ?? 0) + (one.at?.phone.h ?? 0)),
-    );
-    desk.set(`bands/${band}/tall`, Math.ceil(low + 24));
-  }
+  if (all.every((one) => !one.at)) putDown(desk, band);
+  for (const one of desk.within(band))
+    if (!one.at) desk.set(`things/${one.id}/at`, placeFor(desk, one, band));
+  const low = Math.max(
+    200,
+    ...desk.within(band).map((one) => (one.at?.phone.y ?? 0) + (one.at?.phone.h ?? 0)),
+  );
+  desk.set(`bands/${band}/tall`, Math.ceil(low + 24));
 }
