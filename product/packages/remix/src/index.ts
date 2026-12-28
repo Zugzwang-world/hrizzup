@@ -1,5 +1,5 @@
 export { applied } from './apply.ts';
-export { between } from './between.ts';
+export { between as stepsBetween } from './between.ts';
 export * from './colour.ts';
 export { No, type Why } from './desk.ts';
 export * from './dress.ts';
