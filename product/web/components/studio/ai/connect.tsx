@@ -1,4 +1,5 @@
-import { guide, ai as says } from '@/content/words/studio-ai.ts';
+import { guide } from '@/content/words/connect-guide.ts';
+import { ai as says } from '@/content/words/studio-ai.ts';
 import { dayOf } from '../days.ts';
 import styles from './connect.module.css';
 import type { GuidePart } from './guide.ts';
@@ -62,6 +63,7 @@ function Part({ part }: { part: GuidePart }) {
                 <div>
                   <p>{step.do}</p>
                   <StepParts step={step} />
+                  {step.sees && <p className={styles.sees}>{step.sees}</p>}
                 </div>
               </li>
             ))}

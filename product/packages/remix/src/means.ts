@@ -1,7 +1,7 @@
 import { type ElementRecord, fileId } from '@hrizzup/page';
 import { at } from './apply.ts';
 import { type FileSort, fileWays, linksInto, listWays, missing } from './carry.ts';
-import { type Desk, No } from './desk.ts';
+import { type Desk, No, type Shapes } from './desk.ts';
 import { pouredFrom, without, withValue } from './fill.ts';
 import { whatIs, whatThere } from './names.ts';
 import type { Band, Json, List, Page, Thing } from './page.ts';
@@ -19,6 +19,8 @@ export type MovesAs = {
   readonly files?: readonly string[];
   /** What those files are. Unknown ones are taken for photos. */
   readonly sorts?: { readonly [file: string]: FileSort };
+  /** How tall each photo is for its width. An unknown one is taken for a square. */
+  readonly shapes?: Shapes;
   /** What "it" is: the last thing made or changed. */
   readonly it?: string;
 };

@@ -8,10 +8,11 @@ import {
   tallOf,
   thingsOf,
 } from '@hrizzup/page';
-import type { Dressed } from '@hrizzup/remix';
+import { busy, type Dressed, dress } from '@hrizzup/remix';
 import type { CSSProperties } from 'react';
+import { placeDials, thingDials } from '@/components/remix/hold.ts';
 import { Element } from './element.tsx';
-import { busy, dressedOn, looseStyle, under } from './ground.ts';
+import { dressedOn, looseStyle, under } from './ground.ts';
 import { Large } from './large.tsx';
 import { own } from './own.tsx';
 import { read } from './read.ts';
@@ -33,8 +34,9 @@ export function Band({ band, first, topTitle, ...drawn }: BandProps) {
   const columns = (ways[band.way] ?? ways.one).columns(groups.length, band.wide);
   const loose = band.way === 'free';
   const on = dressedOn(band.ground, now);
-  // Where one thing fills the screen its words have their own ground already.
-  const deep = band.way === 'full' ? undefined : busy(band.ground ?? page.look.ground);
+  // Where a picture fills the screen its words have their own ground already.
+  const filled = band.way === 'full' && !things.every(isWordy);
+  const deep = filled ? undefined : busy(band.ground ?? page.look.ground);
   const tall = loose ? tallOf(band, things) : null;
   const style = {
     ...(band.ground ? under(band.ground, now, files) : {}),
@@ -64,7 +66,7 @@ export function Band({ band, first, topTitle, ...drawn }: BandProps) {
             ...(lead.span
               ? { '--span': band.way === 'side' || band.way === 'grid' ? span : wide }
               : {}),
-            ...(loose && lead.at ? looseStyle(lead.at) : {}),
+            ...(loose && lead.at ? { ...looseStyle(lead.at), ...placeDials(lead, page.look) } : {}),
             ...(band.way === 'strip' ? ratioStyle(lead, files) : {}),
           } as CSSProperties
         }
@@ -79,6 +81,7 @@ export function Band({ band, first, topTitle, ...drawn }: BandProps) {
             share={share}
             phone={(band.way === 'grid' && half) || band.way === 'strip' ? 0.5 : 1}
             fills={band.way === 'full'}
+            loose={loose}
             dressed={on}
           />
         ))}
@@ -143,35 +146,66 @@ type ThingProps = Drawn & {
   share: number;
   phone: number;
   fills: boolean;
+  loose: boolean;
   dressed: Dressed;
 };
 
-function OneThing({ thing, first, top, share, phone, fills, dressed, ...drawn }: ThingProps) {
-  const { page, files, mode, met, stills } = drawn;
+function OneThing({
+  thing,
+  first,
+  top,
+  share,
+  phone,
+  fills,
+  loose,
+  dressed,
+  ...drawn
+}: ThingProps) {
+  const { page, files, mode, met, stills, now } = drawn;
   const Own = Object.hasOwn(own, thing.is) ? own[thing.is] : undefined;
+  const held = thingDials(thing, page.look, now.dressed, loose, now.hour);
+  // Its own dials turn its colours; what it stands on stays what it is.
+  const alone = thing.tone
+    ? {
+        ...dress(page.look, {
+          tone: thing.tone,
+          ...(now.hour === undefined ? {} : { hour: now.hour }),
+        }),
+        ground: dressed.ground,
+      }
+    : dressed;
+  const drawnOwn = Own ? (
+    <Own
+      thing={thing}
+      page={page}
+      fill={read(resolve(page, thing), files)}
+      look={read(thing.look, files)}
+      mode={mode}
+      top={top}
+      first={first}
+      share={share}
+      phone={phone}
+      fills={fills}
+      met={met}
+      dressed={alone}
+      torn={held.torn}
+    />
+  ) : null;
   return (
     <div
       className={`hz-thing hz-is-${Own ? thing.is.slice(4) : 'element'}`}
       data-thing={thing.id}
-      data-tie={thing.tie ?? page.look.tie}
-      data-wordy={(isWordy(thing) && !ALONE.has(thing.is)) || undefined}
+      {...held.data}
+      data-wordy={(isWordy(thing) && !ALONE.has(thing.is) && !held.note) || undefined}
       data-hidden={thing.hidden}
+      style={held.style}
     >
-      {Own ? (
-        <Own
-          thing={thing}
-          page={page}
-          fill={read(resolve(page, thing), files)}
-          look={read(thing.look, files)}
-          mode={mode}
-          top={top}
-          first={first}
-          share={share}
-          phone={phone}
-          fills={fills}
-          met={met}
-          dressed={dressed}
-        />
+      {drawnOwn ? (
+        held.note ? (
+          <div className="hz-slip">{drawnOwn}</div>
+        ) : (
+          drawnOwn
+        )
       ) : (
         <Element
           {...{ thing, page, files, mode, first, fills }}

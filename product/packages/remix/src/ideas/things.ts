@@ -192,8 +192,8 @@ const PICTURES: readonly Idea<At>[] = [
   },
   {
     id: 'pictures/strip',
-    label: 'A strip that runs past',
-    why: 'People meet them one after the other.',
+    label: 'In tall rows',
+    why: 'Large enough to look at, close enough to compare.',
     like: 'row',
     to: (at) =>
       at.thing.is === 'own/pictures'

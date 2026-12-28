@@ -1,6 +1,6 @@
 'use client';
 
-import { type By, bandsOf } from '@hrizzup/page';
+import { type By, bandsOf, type Page } from '@hrizzup/page';
 import {
   lazy,
   useCallback,
@@ -18,7 +18,7 @@ import { toast } from '@/components/ui/toast.ts';
 import { says } from '@/content/words/studio.ts';
 import { useGuest } from './ai/use-guest.ts';
 import { Bars } from './bars.tsx';
-import { type Chosen, type Desk, DeskContext, type Open } from './desk.ts';
+import { type Chosen, type Desk, DeskContext, goesOn, type Open } from './desk.ts';
 import { fetchGrip, grip, liftWithGrip, withGrip } from './grip.ts';
 import { hand, type Target } from './hand.ts';
 import type { Guide, Standing as Shown } from './ideas/use-guide.ts';
@@ -121,6 +121,9 @@ function AtWork({ draft, isOpen, openAt, at }: StudioProps & { draft: Standing; 
   const setOpen = useCallback(
     (next: Open) => {
       looked.current = lookedAt(stage.current, chosen);
+      // What the last one was only trying on goes with it at once, and an idea of ours makes room for what the next one shows.
+      show(null);
+      if (next) guiding.current?.leave('later');
       setOpenNow(next);
     },
     [chosen],
@@ -162,6 +165,8 @@ function AtWork({ draft, isOpen, openAt, at }: StudioProps & { draft: Standing; 
   // An element stands still under the hand, like everything here, until somebody tries it.
   const [trying, setTrying] = useState(false);
   const elements = useRef(new Map<string, Holds>());
+  // The page as a drawer shows it before anything is kept.
+  const [shown, show] = useState<Page | null>(null);
   const around = useMemo<Around>(
     () => ({
       touch: trying,
@@ -185,7 +190,7 @@ function AtWork({ draft, isOpen, openAt, at }: StudioProps & { draft: Standing; 
         if (how.now) more.now = how.now;
         // What was our idea is never taken for theirs, whoever pressed the button.
         if (how.idea) more.by = { who: 'code', name: 'idea' };
-        ref = draft.do(act.ops, act.says, more);
+        ref = draft.do([...act.ops], act.says, more);
       };
       if (at && before) {
         flushSync(does);
@@ -241,6 +246,7 @@ function AtWork({ draft, isOpen, openAt, at }: StudioProps & { draft: Standing; 
       sheet,
       trying,
       setTrying,
+      show,
       tryOn: async (idea) => (await guiding.current?.stand(idea, true)) ?? false,
     }),
     [draft, page, room, files, now, open, setOpen, step, bring, sheet, trying],
@@ -293,7 +299,7 @@ function AtWork({ draft, isOpen, openAt, at }: StudioProps & { draft: Standing; 
     () => (
       <AroundElements value={around}>
         <Sheet
-          page={standing?.page ?? page}
+          page={standing?.page ?? shown ?? page}
           room={room}
           files={files}
           mode="edit"
@@ -302,7 +308,7 @@ function AtWork({ draft, isOpen, openAt, at }: StudioProps & { draft: Standing; 
         />
       </AroundElements>
     ),
-    [standing, page, room, files, empty, setOpen, isOpen, around],
+    [standing, shown, page, room, files, empty, setOpen, isOpen, around],
   );
 
   return (
@@ -423,6 +429,11 @@ function useHand(
       }
       const id = target.thing?.dataset.thing;
       const thing = id ? thingOf(page, id) : undefined;
+      const band = target.band?.dataset.band;
+      if (goesOn(desk.open?.what)) {
+        desk.choose(thing && id ? { sort: 'thing', id } : band ? { sort: 'band', id: band } : null);
+        return;
+      }
       if (thing && id) {
         const again = chosen?.sort === 'thing' && chosen.id === id;
         if (!again) {
@@ -442,7 +453,6 @@ function useHand(
       }
       const { field } = target;
       if (field) return withGrip((one) => one.writeName(desk, typing, field, x, y));
-      const band = target.band?.dataset.band;
       desk.setOpen(null);
       desk.choose(band ? { sort: 'band', id: band } : null);
     };
@@ -450,7 +460,8 @@ function useHand(
     const lifted = (target: Target, x: number, y: number) => {
       if (!target.thing || !line.current || !off.current) return null;
       typing.current?.end(true);
-      live.current.setOpen(null);
+      // Where it may land is measured on the page as it is, never on one that was only tried on.
+      flushSync(() => live.current.setOpen(null));
       const around = { live, line: line.current, off: off.current };
       return liftWithGrip((one) => one.lift(around, target, x, y));
     };

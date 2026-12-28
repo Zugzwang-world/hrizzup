@@ -1,5 +1,17 @@
 import { same } from '@hrizzup/page';
-import type { Five, GroundSort, Json, Light, Look, Move, Op, Page, TextFace, Tie } from './page.ts';
+import type {
+  Five,
+  Ground,
+  GroundSort,
+  Json,
+  Light,
+  Look,
+  Move,
+  Op,
+  Page,
+  TextFace,
+  Tie,
+} from './page.ts';
 
 type Named = {
   readonly label: string;

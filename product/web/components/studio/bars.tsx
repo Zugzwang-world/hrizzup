@@ -7,7 +7,7 @@ import { Tabs } from '@/components/ui/tabs.tsx';
 import { says } from '@/content/words/studio.ts';
 import { studioAt } from './addresses.ts';
 import { ask } from './calls.ts';
-import { type Open, useDesk } from './desk.ts';
+import { isWondering, type Open, useDesk } from './desk.ts';
 import { useGo } from './go.ts';
 import styles from './studio.module.css';
 import { isTrial } from './try/ids.ts';
@@ -19,6 +19,10 @@ const TOOLS: readonly { what: 'add' | 'look' | 'ideas' | 'ai' | 'share'; icon: I
   { what: 'ai', icon: 'ai' },
   { what: 'share', icon: 'share' },
 ];
+
+/** Cards and pouring lie in the drawer of ideas. */
+const isOn = (tool: string, open: string | undefined): boolean =>
+  tool === open || (tool === 'ideas' && isWondering(open));
 
 export function Bars({
   view,
@@ -45,8 +49,6 @@ export function Bars({
     () => draft.undo(),
     () => setOpen({ what: 'steps' }),
   );
-  const toggle = (what: NonNullable<Open>['what']) =>
-    setOpen(open?.what === what ? null : ({ what } as Open));
 
   return (
     <>
@@ -104,8 +106,8 @@ export function Bars({
             word
             label={says.bar[what]}
             icon={<Icon name={icon} />}
-            pressed={open?.what === what}
-            onClick={() => toggle(what)}
+            pressed={isOn(what, open?.what)}
+            onClick={() => setOpen(isOn(what, open?.what) ? null : ({ what } as Open))}
           />
         ))}
       </nav>

@@ -1,0 +1,92 @@
+.deck {
+  display: grid;
+  gap: 16px;
+}
+.deck h3 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+/* The top card lies on the others, whose edges still show. */
+.pile {
+  position: relative;
+  margin-bottom: 8px;
+  touch-action: pan-y;
+  user-select: none;
+}
+.pile::before,
+.pile::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bench);
+  content: "";
+}
+.pile::before {
+  transform: translateY(8px) scaleX(0.96);
+}
+.pile::after {
+  transform: translateY(4px) scaleX(0.98);
+}
+.card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: 11rem;
+  padding: 24px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--tray);
+  align-content: center;
+  gap: 12px;
+  transform: translateX(var(--aside, 0));
+  transition: transform var(--quick) var(--ease);
+  animation: drawn var(--slide) var(--ease);
+}
+.pile[data-held] .card {
+  transition: none;
+}
+.card p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.card small {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.card[data-back] p {
+  color: var(--soft);
+  font-size: 1.0625rem;
+  font-weight: 400;
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.write {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+.write > :first-child {
+  width: 100%;
+}
+@keyframes drawn {
+  from {
+    transform: translate(24px, 4px) rotate(1.5deg);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+    animation: none;
+  }
+}

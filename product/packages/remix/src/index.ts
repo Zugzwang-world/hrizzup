@@ -1,11 +1,14 @@
 export { applied } from './apply.ts';
 export { between as stepsBetween } from './between.ts';
 export * from './colour.ts';
+export { answered, type Dealt, type DeckAs, deal, play } from './deck.ts';
 export { No, type Why } from './desk.ts';
 export * from './dials.ts';
 export * from './dress.ts';
 export { type Concept, difference, type FourAs, four, wants } from './four.ts';
+export { busy } from './ground.ts';
 export { type Week, weekIn } from './hours.ts';
+export { type Asks, DECK, type DeckCard } from './ideas/cards.ts';
 export { SITES, type Site } from './ideas/sites.ts';
 export * from './look.ts';
 export { type MixAs, type MixWay, mix, takers } from './mix.ts';

@@ -2,6 +2,7 @@ import { apart, type Card, cardFor, cardOfThing, isAbout, see, stepsApart } from
 import { chance, nameOf } from '@hrizzup/letters';
 import { type FileFacts, isEmpty, isWordy } from '@hrizzup/page';
 import { type Card as ShelfCard, sortOf, takes } from '@hrizzup/shelf';
+import { shapesOf } from './desk.ts';
 import { holds, theirs, worth } from './holds.ts';
 import type { At, Holds, Idea } from './ideas/idea.ts';
 import { FOR_ONE_LINE, LINES } from './ideas/lines.ts';
@@ -247,7 +248,7 @@ function thingWays(
     for (;;) {
       const one = elements.shift();
       if (!one) return false;
-      const concept = become(page, shelf, thing, one.card, seed);
+      const concept = become(page, shelf, thing, one.card, seed, as.files);
       if (concept && !found.some((other) => alike({ ...concept, about: one.about }, other)))
         return found.push({ ...concept, about: one.about }) > 0;
     }
@@ -275,11 +276,13 @@ function become(
   thing: Thing,
   card: ShelfCard,
   seed: string,
+  files: FourAs['files'],
 ): Concept | undefined {
   if (!recordAt(shelf, card.key, card.version)) return undefined;
   const answer = together(page, shelf, [{ do: 'swap', on: thing.id, what: card.key }], {
     by: 'code',
     seed: SEED(seed, card.key),
+    shapes: shapesOf(files),
   });
   const after = answer.ok ? worth(page, shelf, answer.ops) : undefined;
   const now = after?.page.things.find((one) => one.id === thing.id);
@@ -298,7 +301,7 @@ function become(
   };
 }
 
-function made<Where>(
+function made<Where extends Pick<At, 'files'>>(
   page: Page,
   shelf: Shelf,
   idea: Idea<Where>,
@@ -310,6 +313,7 @@ function made<Where>(
   const answer = together(page, shelf, all, {
     by: 'code',
     seed: SEED(seed, idea.id),
+    shapes: shapesOf(at.files),
     says: `Tried it: ${idea.label.charAt(0).toLowerCase()}${idea.label.slice(1)}`,
   });
   const after = answer.ok ? worth(page, shelf, answer.ops) : undefined;
@@ -344,6 +348,7 @@ function partWays(
     band,
     things,
     photos: photosOf(page, shelf, as.files).filter((id) => !here.includes(id)),
+    files: as.files ?? {},
   };
   const found: Concept[] = [];
   const left = drawn(
@@ -403,6 +408,7 @@ function sites(page: Page, shelf: Shelf, seed: string, n: number, as: FourAs): C
     const how = {
       by: 'code' as const,
       seed: SEED(seed, site.id),
+      shapes: shapesOf(as.files),
       says: `Made it ${site.label.charAt(0).toLowerCase()}${site.label.slice(1)}`,
     };
     let answer = together(page, shelf, all, how);

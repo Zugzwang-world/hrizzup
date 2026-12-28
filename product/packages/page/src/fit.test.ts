@@ -337,6 +337,13 @@ describe('taking back', () => {
     expect(numbers(lastGesture(steps))).toEqual([7, 6]);
     steps.push(step(8, { undoes: 7 }), step(9, { undoes: 6 }), step(10));
     expect(numbers(lastUndo(steps))).toEqual([]);
+    // an idea of ours that somebody took is something new as well; what an AI does beside them isn't
+    const undone = [step(1), step(2, { undoes: 1 })];
+    const idea = { by: { who: 'code' as const, name: 'idea' } };
+    expect(numbers(lastUndo([...undone, step(3, idea)]))).toEqual([]);
+    expect(numbers(lastUndo([...undone, step(3, { by: { who: 'ai', name: 'Claude' } })]))).toEqual([
+      2,
+    ]);
   });
 
   it('chooses one step, one turn, or everything an AI did', () => {

@@ -6,7 +6,7 @@ import { says } from '@/content/words/studio.ts';
 import { keyWords } from '@/content/words/studio-keys.ts';
 import { type Act, copy, nudge, takeOff } from './acts.ts';
 import { called } from './called.ts';
-import { useDesk } from './desk.ts';
+import { goesOn, useDesk } from './desk.ts';
 import { withGrip } from './grip.ts';
 import styles from './keys.module.css';
 import { type Named, named } from './links/names.ts';
@@ -135,6 +135,8 @@ export function Keys({
       // A button or a link has its own use for a key.
       if (on?.closest(OWN_KEYS)) return;
       const desk = live.current;
+      // What stands there now may only be tried on: words written into it would go with it.
+      if (event.key === 'Enter' && goesOn(desk.open?.what)) return;
       const { chosen, page, step } = desk;
 
       const field = on?.dataset.field;

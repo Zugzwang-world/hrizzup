@@ -32,7 +32,10 @@ export function piece(desk: Desk, one: MoveOf<'piece'>): Done {
   const place = (id: string) => {
     const where =
       whereOf(one.where) ?? (thing ? { by: 'below' as const, what: thing.id } : undefined);
-    if (where) toPlace(desk, id, where);
+    // "first" and "last" are said about the page it is taken from, not about the front
+    const room = thing && desk.band(thing.band).room;
+    const isBare = where && 'by' in where && !where.what && /^(first|last)$/.test(where.by ?? '');
+    if (where) toPlace(desk, id, isBare && room ? { ...where, what: room } : where);
     return id;
   };
   const own = (is: string, fill: Json, from?: Thing) => {

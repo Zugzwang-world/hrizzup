@@ -58,6 +58,7 @@
   width: 1px;
   height: 1px;
   overflow: hidden;
+  opacity: 0;
   clip-path: inset(50%);
   white-space: nowrap;
 }
@@ -145,8 +146,16 @@
 }
 /* Pictures go to the edge of the window, words never do. */
 .hz-band[data-edge="window"] > .hz-band-title,
-.hz-band[data-edge="window"]:is(.hz-way-one, .hz-way-side, .hz-way-grid, .hz-way-list)
-  .hz-cell[data-wordy] {
+.hz-way-full > .hz-band-title,
+.hz-band[data-edge="window"]:not(.hz-way-full, .hz-way-free)
+  :is(
+    .hz-cell[data-wordy],
+    figcaption,
+    .hz-pictures p,
+    .hz-song-words,
+    .hz-play-says,
+    .hz-song > p
+  ) {
   padding-inline: clamp(1rem, 4cqi, 3rem);
 }
 
@@ -456,14 +465,18 @@ html:has(.hz-large[open]) {
     min-height: 0;
     rotate: none;
   }
+  .hz-sheet:not([data-mode="edit"]) .hz-way-free .hz-thing[style*="--lean"] {
+    rotate: none;
+  }
 }
 
 /* On a photograph, a wall or a floor small words bring their own paper to stand on; a title in made letters is fixed straight to it */
 
 .hz-sheet[data-busy] .hz-rooms,
 .hz-band[data-busy] .hz-thing[data-wordy],
-.hz-band[data-busy] :is(.hz-title p, figcaption, .hz-band-title),
-.hz-band[data-busy="photo"] .hz-title:not([data-made]) :is(h1, h2) {
+.hz-band[data-busy] :is(.hz-title p, figcaption, .hz-pictures p, .hz-song, .hz-band-title),
+.hz-band[data-busy="photo"] .hz-title:not([data-made]) :is(h1, h2),
+.hz-band[data-busy] .hz-title:is(.hz-size-small, .hz-size-normal):not([data-made]) :is(h1, h2) {
   --words: var(--card-words);
   --soft: var(--card-soft);
   --link: var(--card-link);
@@ -479,10 +492,19 @@ html:has(.hz-large[open]) {
   max-width: 100%;
   padding: clamp(1rem, 3cqi, 1.75rem);
 }
-.hz-band[data-busy] :is(.hz-title p, figcaption, .hz-band-title),
-.hz-band[data-busy="photo"] .hz-title:not([data-made]) :is(h1, h2) {
+.hz-band[data-busy] :is(.hz-title p, figcaption, .hz-pictures p, .hz-band-title),
+.hz-band[data-busy="photo"] .hz-title:not([data-made]) :is(h1, h2),
+.hz-band[data-busy] .hz-title:is(.hz-size-small, .hz-size-normal):not([data-made]) :is(h1, h2) {
   width: fit-content;
   padding: 0.35em 0.6em;
+}
+.hz-band[data-busy] :is(.hz-song-words, .hz-song > p) {
+  padding: 0 0.75rem 0.75rem;
+}
+/* Made letters bring their colours for the page's own ground, so on a photograph a breath of that ground lies behind them. */
+.hz-band[data-busy="photo"] .hz-title[data-made] svg {
+  filter: drop-shadow(0 0 2px var(--on)) drop-shadow(0 0 2px var(--on))
+    drop-shadow(0 0 14px var(--on));
 }
 
 /* Titles */
@@ -692,14 +714,6 @@ html:has(.hz-large[open]) {
   font-size: 0.875rem;
   line-height: 1.4;
 }
-.hz-thing[data-tie="frame"] .hz-crop {
-  padding: clamp(0.4rem, 2.4cqi, 0.9rem);
-  background: var(--card);
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / 25%),
-    0 6px 18px rgb(0 0 0 / 14%);
-}
-
 .hz-pictures {
   display: flex;
   flex-wrap: wrap;

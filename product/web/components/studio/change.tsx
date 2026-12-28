@@ -2,7 +2,7 @@
 
 import { type Band, type Json, type Thing, thingsOf } from '@hrizzup/page';
 import { embedAt } from '@hrizzup/shelf';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, useEffect, useRef, useState } from 'react';
 import { ways } from '@/components/sheet/ways.ts';
 import { Pick } from '@/components/ui/pick.tsx';
 import { Empty, Wait } from '@/components/ui/states.tsx';
@@ -17,10 +17,16 @@ import fieldStyles from './fields.module.css';
 import { FieldEdit, ItsFolder, ThingFields } from './fields.tsx';
 import { fetchFirst, grounded, isStillThere } from './first-words.ts';
 import { fetchKnown } from './known.ts';
+import { patient } from './patient.ts';
+import { Quietly } from './quietly.tsx';
 import { type Fields, type Rec, recordOf } from './records.ts';
 import { StandsOn } from './stands-on.tsx';
 import { useWide } from './use-wide.ts';
 import { WayPicture } from './way-picture.tsx';
+
+const OwnLook = lazy(() =>
+  patient(() => import('./own-look.tsx')).then((one) => ({ default: one.OwnLook })),
+);
 
 /** Everything a thing holds, to write and to pick. `field` is what was tapped: a place in the thing, as its element says it. */
 export function ChangeThing({ thing, field }: { thing: Thing; field: string | undefined }) {
@@ -78,6 +84,9 @@ export function ChangeThing({ thing, field }: { thing: Thing; field: string | un
           <ThingFields thing={thing} side="look" fields={pieces} open={field} />
         </details>
       )}
+      <Quietly>
+        <OwnLook thing={thing} />
+      </Quietly>
     </div>
   );
 }
@@ -221,6 +230,9 @@ export function ChangeBand({ band }: { band: Band }) {
         line="Changed the words above a part"
       />
       <div className={styles.lines}>
+        <button type="button" onClick={() => setOpen({ what: 'four' })}>
+          {says.four}
+        </button>
         <button
           type="button"
           onClick={() => {
