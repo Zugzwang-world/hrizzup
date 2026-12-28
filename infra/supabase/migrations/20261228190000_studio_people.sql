@@ -88,14 +88,15 @@ create table studio.talks (
   writer_blocked integer,
   opened_at timestamptz not null default clock_timestamp(),
   last_at timestamptz not null default clock_timestamp(),
-  constraint talks_one_writer check (num_nonnulls(from_user, from_hash) = 1)
+  constraint talks_one_writer check (num_nonnulls(from_user, from_hash) = 1),
+  constraint talks_known_as_one check (num_nonnulls(from_account, guest) = 1)
 );
 comment on table studio.talks is
   'Somebody who wrote to an account''s page, and what each side has seen, thrown away or blocked. `owner` is whoever runs the account, `writer` the other one.';
 comment on column studio.talks.from_account is
-  'The page they write as; null while they have none, or wrote before they had one. Once there is one it stays: whoever goes by another page begins another talk.';
+  'The page they write as; null when they began without one. A talk stays with whoever began it: whoever makes a page, or goes by another one, begins another talk with it.';
 comment on column studio.talks.guest is
-  'What whoever began it without a page is known by: their browser''s hash, or a digest of their sign-in. It stays when they sign in or go on as a page, so whom the other side blocked stays blocked; null when they began as a page.';
+  'What whoever began it without a page is known by: their browser''s hash, or a digest of their sign-in. It stays when they sign in; null for a page. When that page goes, whoever is left is known in this talk alone.';
 comment on column studio.talks.name is 'What the writer called themselves, for the owner while they have no page.';
 comment on column studio.talks.reach is 'A mail or a phone the writer left. Only the owner reads it.';
 comment on column studio.talks.to_name is 'The name of the page as the writer read it, on the link they came by.';
@@ -107,10 +108,10 @@ comment on column studio.talks.owner_from is 'What the owner has thrown away: ev
 comment on column studio.talks.owner_blocked is
   'The last message the owner heard before blocking the writer; null when nothing is held back. Whether they are blocked is in studio.blocks: a message written meanwhile sets this, and the end of the block clears it.';
 create index talks_by_account on studio.talks (account_id, last_at desc);
-create index talks_by_user on studio.talks (from_user, opened_at desc) where from_user is not null;
-create index talks_by_browser on studio.talks (from_hash, opened_at desc) where from_hash is not null;
+create index talks_by_user on studio.talks (from_user, last_at desc) where from_user is not null;
+create index talks_by_browser on studio.talks (from_hash, last_at desc) where from_hash is not null;
 create index talks_by_writer_account on studio.talks (from_account) where from_account is not null;
-create index talks_by_known_guest on studio.talks (guest) where guest is not null and from_account is not null;
+create index talks_by_known_guest on studio.talks (guest) where guest is not null;
 
 create table studio.messages (
   talk_id uuid not null references studio.talks (id) on delete cascade,
@@ -347,10 +348,10 @@ language sql
 stable
 set search_path = ''
 as $$
-  select coalesce(studio._side(t, _goes_on.who, _goes_on.owner) = 'writer' and (t.from_account is null or _goes_on.me is null or t.from_account = _goes_on.me), false)
+  select coalesce(studio._side(t, _goes_on.who, _goes_on.owner) = 'writer' and (_goes_on.me is null or t.from_account = _goes_on.me), false)
 $$;
 comment on function studio._goes_on(studio.talks, uuid, bytea, uuid) is
-  'Whether what somebody sends goes into this talk: they began it, and under no other page than the one they go by now.';
+  'Whether what somebody sends goes into this talk: they began it as the page they go by now, or go by none.';
 
 create function studio._talk(talk uuid, owner bytea, out t studio.talks, out side text)
 language plpgsql
@@ -374,35 +375,27 @@ set search_path = ''
 as $$ select coalesce(pg_catalog.sha256(convert_to('studio:guest:' || _guest.who::text, 'UTF8')), _guest.owner) $$;
 comment on function studio._guest(uuid, bytea) is 'What somebody without a page is known by to whoever they write to: a digest of their sign-in, or their browser''s hash.';
 
--- What each side of a talk is, and what it knows the other one by: every question about blocking is asked of this. A page is known as that
--- page, whoever writes for it, and somebody without one as that guest. The two are one only when a guest went on as that page in the same
--- talk, where whoever reads it saw it happen. Nothing else that we know may show: not that somebody signed in, nor who writes for a business.
+-- What each side of a talk is, and what it knows the other one by: every question about blocking is asked of this. Whoever writes is one
+-- thing for as long as the talk is there, what they showed themselves to be when they began it: that page, whoever writes for it, or that
+-- guest. Nothing else that we know may show: not that somebody signed in or made a page, nor who writes for a business.
 create function studio._known(t studio.talks, side text)
-returns table (my_user uuid, my_hash bytea, my_business uuid, inbox uuid, guests bytea[], pages uuid[], link text)
+returns table (my_user uuid, my_hash bytea, my_business uuid, guest bytea, page uuid, link text)
 language plpgsql
 stable
 rows 1
 set search_path = ''
 as $$
 begin
-  return query
-    select o.user_id, null::bytea, case when a.kind <> 'person' then a.id end, a.id,
-           array[coalesce(t.guest, case when t.from_account is null then studio._guest(t.from_user, t.from_hash) end)] || array(
-             select x.guest from studio.talks x where x.account_id = a.id and x.from_account = t.from_account and x.guest is not null),
-           array[t.from_account] || array(
-             select x.from_account from studio.talks x where x.account_id = a.id and x.guest = t.guest and x.from_account is not null),
-           null::text
-    from identity.accounts a
-    left join identity.account_members o on o.account_id = a.id and o.account_kind = 'person'
-    where _known.side = 'owner' and a.id = t.account_id
-    union all
-    select t.from_user, t.from_hash, null, i.account_id,
-           case when t.link_id is null then array(
-             select x.guest from studio.talks x where x.account_id = i.account_id and x.from_account = t.account_id and x.guest is not null) end,
-           case when t.link_id is null then array[t.account_id] end, t.link_id
-    from (select 1) one
-    left join identity.account_members i on i.user_id = t.from_user and i.account_kind = 'person'
-    where _known.side = 'writer';
+  if _known.side = 'owner' then
+    return query
+      select o.user_id, null::bytea, case when a.kind <> 'person' then a.id end, t.guest, t.from_account, null::text
+      from identity.accounts a
+      left join identity.account_members o on o.account_id = a.id and o.account_kind = 'person'
+      where a.id = t.account_id;
+  else
+    return query
+      select t.from_user, t.from_hash, null::uuid, null::bytea, case when t.link_id is null then t.account_id end, t.link_id;
+  end if;
 end;
 $$;
 comment on function studio._known(studio.talks, text) is
@@ -413,18 +406,25 @@ returns setof studio.blocks
 language plpgsql
 stable
 rows 1
+cost 1000
+set plan_cache_mode = force_generic_plan
 set search_path = ''
 as $$
+declare
+  w record;
 begin
+  select * into w from studio._known(t, _blocks.side);
   return query
-    select b.* from studio._known(t, _blocks.side) w
-    join studio.blocks b on b.by_user = w.my_user or b.by_hash = w.my_hash or b.by_account = w.my_business
-    where b.of_guest = any (w.guests) or b.of_account = any (w.pages) or b.of_link = w.link;
+    select b.* from studio.blocks b
+    where (b.by_user = w.my_user or b.by_hash = w.my_hash or b.by_account = w.my_business)
+      and (b.of_guest = w.guest or b.of_account = w.page or b.of_link = w.link)
+      -- Whoever runs a shop now hears it, whatever they thought of it before.
+      and not studio._runs(b.of_account, b.by_user);
 end;
 $$;
 comment on function studio._blocks(studio.talks, text) is 'The blocks by which this side of a talk hears nothing more of the other one; none when it does.';
 
--- What one side can read: after what it threw away, and up to where it blocked the other.
+-- What one side can read: after what it threw away, and up to where it blocked the other, as long as it does.
 create function studio._heard(t studio.talks, side text)
 returns setof studio.messages
 language plpgsql
@@ -438,10 +438,48 @@ begin
     from studio.messages m
     where m.talk_id = t.id
       and m.n > case _heard.side when 'owner' then t.owner_from else t.writer_from end
-      and (m.side = _heard.side or m.n <= coalesce(case _heard.side when 'owner' then t.owner_blocked else t.writer_blocked end, t.last_n));
+      and (m.side = _heard.side or m.n <= coalesce(case _heard.side when 'owner' then t.owner_blocked else t.writer_blocked end, t.last_n)
+           or not exists (select 1 from studio._blocks(t, _heard.side)));
 end;
 $$;
 comment on function studio._heard(studio.talks, text) is 'The messages of a talk that one side reads: not those it threw away, nor what came after it blocked the other.';
+
+-- Every talk of the two in which somebody's block holds.
+create function studio._stands_in(b studio.blocks)
+returns table (t studio.talks, side text)
+language plpgsql
+stable
+rows 1
+set search_path = ''
+as $$
+begin
+  return query
+    select x, 'owner' from studio.talks x
+    where x.account_id = coalesce(b.by_account, (select i.account_id from identity.account_members i where i.user_id = b.by_user and i.account_kind = 'person'))
+      and (x.guest = b.of_guest or x.from_account = b.of_account)
+    union all
+    select x, 'writer' from studio.talks x
+    where (x.from_user = b.by_user or x.from_hash = b.by_hash)
+      and case when x.link_id is null then x.account_id = b.of_account else x.link_id = b.of_link end;
+end;
+$$;
+comment on function studio._stands_in(studio.blocks) is 'The talks in which this block holds, and on which side of them whoever made it is.';
+
+-- Whoever wrote as a page that is gone is somebody in this talk alone: which guest they are elsewhere, or were before, isn't told by it.
+create function studio._left_alone()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  new.guest := pg_catalog.sha256(convert_to('studio:talk:' || new.id::text, 'UTF8'));
+  return new;
+end;
+$$;
+comment on function studio._left_alone() is 'Gives a talk whose page is gone somebody to be known as.';
+create trigger talks_left_alone before insert or update of from_account on studio.talks
+  for each row when (new.from_account is null and new.guest is null) execute function studio._left_alone();
 
 -- Somebody's talks go with their sign-in. A block that no other talk shows goes too: nobody could see it any more, or take it back.
 create function studio._blocks_outlived()
@@ -454,13 +492,8 @@ begin
   delete from studio.blocks b
   using gone g
   where (b.of_guest = g.guest or b.of_account in (g.from_account, g.account_id) or b.of_link = g.link_id)
-    and not exists (
-      select 1 from studio.talks x
-      left join identity.account_members o on o.account_id = x.account_id and o.account_kind = 'person'
-      where ((x.from_user = b.by_user or x.from_hash = b.by_hash)
-             and case when x.link_id is null then x.account_id = b.of_account else x.link_id = b.of_link end)
-         or ((x.account_id = b.by_account or o.user_id = b.by_user) and x.owner_blocked is distinct from 0
-             and (x.guest = b.of_guest or x.from_account = b.of_account)));
+    -- One that was only ever held back shows nobody anything.
+    and not exists (select 1 from studio._stands_in(b) x where x.side = 'writer' or (x.t).owner_blocked is distinct from 0);
   return null;
 end;
 $$;
@@ -564,10 +597,24 @@ end;
 $$;
 comment on function studio._last_heard(studio.talks, text) is 'When something last came or went for this side: what is held back shows nowhere, not even as a newer time.';
 
+-- `private.utc`, prepared once for a whole list: a list of a hundred talks asks for it hundreds of times.
+create function studio._when(moment timestamptz)
+returns text
+language plpgsql
+stable
+set search_path = ''
+as $$
+begin
+  return private.utc(_when.moment);
+end;
+$$;
+comment on function studio._when(timestamptz) is 'A moment as every answer writes it.';
+
 create function studio._talk_view(t studio.talks, side text)
 returns jsonb
 language plpgsql
 stable
+set plan_cache_mode = force_generic_plan
 set search_path = ''
 as $$
 begin
@@ -581,9 +628,9 @@ begin
       'turn', case when t.turn = _talk_view.side and not held.blocked then 'mine' else 'theirs' end,
       'fresh', studio._is_fresh(t, _talk_view.side),
       'blocked', held.blocked,
-      'last_at', private.utc(studio._last_heard(t, _talk_view.side)),
+      'last_at', studio._when(studio._last_heard(t, _talk_view.side)),
       'notes', coalesce((
-        select jsonb_agg(jsonb_build_object('n', x.n, 'mine', x.side = _talk_view.side, 'says', x.says, 'about', x.about, 'at', private.utc(x.at)) order by x.n)
+        select jsonb_agg(jsonb_build_object('n', x.n, 'mine', x.side = _talk_view.side, 'says', x.says, 'about', x.about, 'at', studio._when(x.at)) order by x.n)
         from (select m.* from studio._heard(t, _talk_view.side) m order by m.n desc limit 50) x), '[]'::jsonb))
     from (select exists (select 1 from studio._blocks(t, _talk_view.side)) as blocked) held
     left join lateral studio._face(t.from_account) theirs on true
@@ -818,7 +865,7 @@ begin
   select x.* into t from studio.talks x
   where x.account_id = at.account and x.link_id is not distinct from at.link and (x.from_user = who or x.from_hash = talk_mine.owner)
     and studio._goes_on(x, who, talk_mine.owner, studio._me(who))
-  order by (x.from_account is not distinct from studio._me(who)) desc, x.last_at desc, x.id limit 1;
+  order by x.last_at desc, x.id limit 1;
   return jsonb_build_object(
     'me', (select jsonb_build_object('name', f.name, 'username', f.username) from studio._face(studio._me(who)) f),
     'own', studio._runs(at.account, who),
@@ -868,7 +915,7 @@ begin
   select x.* into t from studio.talks x
   where x.account_id = at.account and x.link_id is not distinct from at.link and (x.from_user = who or x.from_hash = talk_send.owner)
     and studio._goes_on(x, who, talk_send.owner, me)
-  order by (x.from_account is not distinct from me) desc, x.last_at desc, x.id limit 1
+  order by x.last_at desc, x.id limit 1
   for no key update;
   if t.id is not null then
     if exists (select 1 from studio._blocks(t, 'writer')) then
@@ -880,17 +927,9 @@ begin
       end if;
       raise exception 'It is the other one''s turn' using errcode = 'HZB05', detail = 'turn';
     end if;
-    -- A guest is a page from now on, unless either is blocked: then nobody is told that the two are one, and it is the guest who writes.
-    if t.from_account is null then
-      begun := t;
-      begun.from_account := me;
-      if not exists (select 1 from studio._blocks(begun, 'owner')) then
-        t := begun;
-      end if;
-    end if;
     begin
       update studio.talks x
-      set from_account = t.from_account, to_name = talk_send.to_name,
+      set to_name = talk_send.to_name,
           -- How they can be reached is something they say too: it isn't heard from somebody who is blocked.
           reach = case when exists (select 1 from studio._blocks(t, 'owner')) then x.reach else coalesce(talk_send.reach, x.reach) end
       where x.id = t.id
@@ -907,14 +946,15 @@ begin
   end if;
   select count(*) filter (where x.opened_at > t0 - interval '1 hour'), count(*) into this_hour, this_day
   from studio.talks x
-  where (x.from_user = who or x.from_hash = talk_send.owner) and not x.met and x.opened_at > t0 - interval '1 day';
+  where (x.from_user = who or x.from_hash = talk_send.owner) and not x.met and x.last_at > t0 - interval '1 day' and x.opened_at > t0 - interval '1 day';
   if this_hour >= cfg.talks_new_per_hour or this_day >= cfg.talks_new_per_day then
     raise exception 'So many new people at once' using errcode = 'HZB02', detail = 'talks_new';
   end if;
   if me is null then
     perform studio._hold_guests(at.account);
     if (select count(*) from studio.talks x
-        where x.account_id = at.account and x.link_id is not distinct from at.link and x.from_account is null and not x.met and x.opened_at > t0 - interval '1 hour')
+        where x.account_id = at.account and x.link_id is not distinct from at.link and x.from_account is null and not x.met
+          and x.last_at > t0 - interval '1 hour' and x.opened_at > t0 - interval '1 hour')
        >= cfg.talks_to_one_per_hour then
       raise exception 'This page has as many new messages as it may' using errcode = 'HZB02', detail = 'talks_to_one';
     end if;
@@ -937,7 +977,7 @@ comment on function studio.talk_send(bytea, text, text, text, text, text, text) 
 
 -- Everybody who wrote to an account this person runs, everybody they (or this browser) wrote to, and who they met. A meeting they
 -- were offered back is here only while the other one shows it; without a page of their own there is nothing to decide, only to take off.
-create function studio.talk_pile(owner bytea)
+create function studio.talk_pile(owner bytea, before timestamptz default null)
 returns jsonb
 language plpgsql
 stable
@@ -948,24 +988,54 @@ declare
   who uuid := studio._who();
   me uuid := studio._me(who);
   runs uuid[] := array(select m.account_id from identity.account_members m where m.user_id = who and m.role in ('owner', 'admin'));
+  held uuid[];
+  talks jsonb;
+  older timestamptz;
 begin
+  -- Every talk with somebody they block, looked up once from their blocks.
+  held := array(
+    select (x.t).id from studio.blocks b cross join lateral studio._stands_in(b) x
+    where (b.by_user = who or b.by_hash = talk_pile.owner or b.by_account = any (runs)) and not studio._runs(b.of_account, b.by_user));
+  -- The newest first, from each of the three ways a talk can be somebody's. While nobody is blocked, the last message is the last one heard.
+  with ours as (
+    select l.t, 'owner' as side from unnest(runs) r (id) cross join lateral (
+      select t from studio.talks t
+      where t.account_id = r.id and t.last_n > t.owner_from and (talk_pile.before is null or t.last_at < talk_pile.before)
+        and t.id <> all (held)
+      order by t.last_at desc limit 100) l
+    union all
+    select l.t, 'writer' from (
+      select t from studio.talks t
+      where t.from_user = who and not t.account_id = any (runs) and (t.from_account is null or t.from_account = any (runs))
+        and t.last_n > t.writer_from and (talk_pile.before is null or t.last_at < talk_pile.before)
+        and t.id <> all (held)
+      order by t.last_at desc limit 100) l
+    union all
+    select l.t, 'writer' from (
+      select t from studio.talks t
+      where t.from_hash = talk_pile.owner and not t.account_id = any (runs)
+        and t.last_n > t.writer_from and (talk_pile.before is null or t.last_at < talk_pile.before)
+        and t.id <> all (held)
+      order by t.last_at desc limit 100) l
+  ), open as (
+    select o.t, o.side, true as part, false as blocked, (o.t).last_at as at from ours o order by (o.t).last_at desc, (o.t).id limit 100
+  ), blocked as (
+    -- Whom they block stays in sight, thrown away or written to for a business they left, so that it can be taken back.
+    -- Nobody who is blocked comes into sight by beginning something new.
+    select t, s.side, s.side = 'owner' or t.from_account is null or t.from_account = any (runs) as part, true as blocked,
+           studio._last_heard(t, s.side) as at
+    from studio.talks t cross join lateral (select case when t.account_id = any (runs) then 'owner' else 'writer' end as side) s
+    where talk_pile.before is null and t.id = any (held) and (s.side = 'writer' or t.owner_blocked is distinct from 0)
+    order by at desc limit 500
+  )
+  select jsonb_agg(studio._talk_view(x.t, x.side) || case when x.part then '{}'::jsonb else '{"notes": [], "fresh": false}'::jsonb end
+                   order by x.at desc, (x.t).id),
+         case when count(*) filter (where not x.blocked) = 100 then min(x.at) filter (where not x.blocked) end
+  into talks, older
+  from (select * from open union all select * from blocked) x;
   return jsonb_build_object(
-    'talks', coalesce((
-      select jsonb_agg(studio._talk_view(x.t, x.side) || case when x.part then '{}'::jsonb else '{"notes": [], "fresh": false}'::jsonb end
-                       order by x.at desc, (x.t).id)
-      from (
-        select y.* from (
-        select t, s.side, s.part, w.at, row_number() over (partition by w.blocked order by w.at desc, t.id) as nth
-        from studio.talks t
-        cross join lateral (select case when t.account_id = any (runs) then 'owner' else 'writer' end as side,
-                                   t.account_id = any (runs) or t.from_user is null or t.from_account is null or t.from_account = any (runs) as part) s
-        cross join lateral (select studio._last_heard(t, s.side) as at, exists (select 1 from studio._blocks(t, s.side)) as blocked) w
-        where (t.account_id = any (runs) or t.from_user = who or t.from_hash = talk_pile.owner)
-          and ((s.part and exists (select 1 from studio._heard(t, s.side)))
-               -- Whom they block stays in sight, thrown away or written to for a business they left, so that it can be taken back;
-               -- but nobody who is blocked comes into sight by beginning something new.
-               or (w.blocked and (s.side = 'writer' or t.owner_blocked is distinct from 0)))) y
-        where y.nth <= 100) x), '[]'::jsonb),
+    'talks', coalesce(talks, '[]'::jsonb),
+    'older', private.utc(older),
     'meetings', coalesce((
       select jsonb_agg(x.one order by x.day desc, x.made_at desc, x.id)
       from (
@@ -986,8 +1056,8 @@ begin
         limit 200) x), '[]'::jsonb));
 end;
 $$;
-comment on function studio.talk_pile(bytea) is
-  'Everything between this person (or browser) and others, newest first: {talks: up to 100, and as many whom they blocked, each as talk_mine''s, meetings: up to 200 of [{id, name, username, reach, line, day, place, state: waits | shown | kept, both: the other one has a page, back: it is the line they left themselves, offered for their own page}]}.';
+comment on function studio.talk_pile(bytea, timestamptz) is
+  'Everything between this person (or browser) and others, newest first: {talks: up to 100, each as talk_mine''s, and besides whom they blocked (up to 500); older: what to ask with as `before` for the next hundred, null when there are none; meetings: up to 200 of [{id, name, username, reach, line, day, place, state: waits | shown | kept, both: the other one has a page, back: it is the line they left themselves, offered for their own page}]}.';
 
 create function studio.talk_new(owner bytea)
 returns jsonb
@@ -1002,9 +1072,9 @@ declare
 begin
   return jsonb_build_object('fresh',
     exists (select 1 from studio.meetings m where m.account_id = any (runs) and m.state = 'waits')
-    or exists (select 1 from studio.talks t where t.account_id = any (runs) and studio._is_fresh(t, 'owner'))
+    or exists (select 1 from studio.talks t where t.account_id = any (runs) and t.turn = 'owner' and t.last_n > t.owner_seen and studio._is_fresh(t, 'owner'))
     or exists (select 1 from studio.talks t where (t.from_user = who or t.from_hash = talk_new.owner) and not t.account_id = any (runs)
-                 and (t.from_user is null or t.from_account is null or t.from_account = any (runs)) and studio._is_fresh(t, 'writer')));
+                 and (t.from_account is null or t.from_account = any (runs)) and t.turn = 'writer' and t.last_n > t.writer_seen and studio._is_fresh(t, 'writer')));
 end;
 $$;
 comment on function studio.talk_new(bytea) is 'Whether somebody wrote or left a line that hasn''t been looked at: {fresh}.';
@@ -1081,20 +1151,15 @@ begin
   end if;
   -- Whoever has a part in it, then the pages: a sign-in that is deleted takes its talks along before its page.
   perform studio._hold_people(y.u) from (select t.from_user as u union select w.my_user from studio._known(t, mine) w) y;
-  perform studio._hold_people(null, array(select unnest(array[t.account_id, t.from_account, w.inbox] || w.pages) from studio._known(t, mine) w));
+  perform studio._hold_people(null, array[t.account_id, t.from_account]);
   perform studio._hold_blocks(t, mine, true);
-  select x.* into t from studio.talks x where x.id = talk_block.talk for no key update;
+  select x.* into t from studio.talks x where x.id = talk_block.talk for key share;
   if t.id is null or coalesce(studio._side(t, who, talk_block.owner), case when not talk_block.blocked and t.from_user = who then 'writer' end) is distinct from mine then
     raise exception 'No such talk' using errcode = 'P0002', detail = 'talk';
   end if;
   if talk_block.blocked then
     insert into studio.blocks (by_user, by_hash, by_account, of_guest, of_account, of_link)
-    select distinct w.my_user, w.my_hash, w.my_business, o.g, o.a, o.l
-    from studio._known(t, mine) w
-    cross join lateral (select g, null::uuid as a, null::text as l from unnest(w.guests) g
-                        union all select null, a, null from unnest(w.pages) a
-                        union all select null, null, w.link) o
-    where num_nonnulls(o.g, o.a, o.l) = 1
+    select w.my_user, w.my_hash, w.my_business, w.guest, w.page, w.link from studio._known(t, mine) w
     on conflict on constraint blocks_once do nothing;
   else
     delete from studio.blocks b where b.id in (select x.id from studio._blocks(t, mine) x);
@@ -1114,12 +1179,15 @@ as $$
 declare
   one record;
   t studio.talks;
+  heard integer;
 begin
   select x.t, x.side into one from studio._talk(talk_throw.talk, talk_throw.owner) x;
+  t := one.t;
+  heard := coalesce(case when exists (select 1 from studio._blocks(t, one.side)) then case one.side when 'owner' then t.owner_blocked else t.writer_blocked end end, t.last_n);
   if one.side = 'owner' then
-    update studio.talks x set owner_from = coalesce(x.owner_blocked, x.last_n), owner_seen = coalesce(x.owner_blocked, x.last_n) where x.id = talk_throw.talk returning x.* into t;
+    update studio.talks x set owner_from = heard, owner_seen = heard where x.id = talk_throw.talk returning x.* into t;
   else
-    update studio.talks x set writer_from = coalesce(x.writer_blocked, x.last_n), writer_seen = coalesce(x.writer_blocked, x.last_n) where x.id = talk_throw.talk returning x.* into t;
+    update studio.talks x set writer_from = heard, writer_seen = heard where x.id = talk_throw.talk returning x.* into t;
   end if;
   -- What was written while the other one was blocked was never read, so it isn't thrown away either. What both have thrown away is gone. The talk itself stays, so it is still the same one's turn and still the same one is blocked.
   delete from studio.messages m where m.talk_id = t.id and m.n <= least(t.owner_from, t.writer_from);
@@ -1308,15 +1376,14 @@ begin
   if meet_set.what = 'away' then
     update studio.meetings x set state = 'away', name = null, reach = null, line = null, place = null where x.id = m.id;
   elsif is_owner then
-    -- Their line is a first message now, so that it can be answered, unless these two write to each other already.
+    -- Their line is a first message now, so that it can be answered, unless the two write to each other already, as who they are here.
     if not exists (select 1 from studio.talks x where x.account_id = m.account_id and x.link_id is null
-                     and (x.from_account = m.by_account
-                          or ((x.from_user = m.by_user or x.from_hash = m.by_hash) and (x.from_account is null or m.by_account is null)))) then
+                     and (x.from_user = m.by_user or x.from_hash = m.by_hash) and (x.from_account = m.by_account or (m.by_account is null and x.guest = m.guest))) then
       t.account_id := m.account_id;
       t.from_user := m.by_user;
       t.from_hash := m.by_hash;
       t.from_account := m.by_account;
-      -- Their page stands by the line already; which guest they were isn't said with it.
+      -- A page that left it as a guest is only that page now.
       t.guest := case when m.by_account is null then m.guest end;
       perform studio._hold_blocks(t, 'owner', false);
       insert into studio.talks (account_id, from_user, from_hash, from_account, guest, name, reach, to_name, met)
@@ -2047,7 +2114,7 @@ comment on function studio._tidy() is
 revoke all on all tables in schema studio from public, anon, authenticated, service_role;
 revoke all on all functions in schema studio from public, anon, authenticated, service_role;
 grant execute on function studio.me(), studio.talk_mine(bytea, text), studio.talk_send(bytea, text, text, text, text, text, text),
-  studio.talk_pile(bytea), studio.talk_new(bytea), studio.talk_answer(bytea, uuid, text), studio.talk_seen(bytea, uuid),
+  studio.talk_pile(bytea, timestamptz), studio.talk_new(bytea), studio.talk_answer(bytea, uuid, text), studio.talk_seen(bytea, uuid),
   studio.talk_block(bytea, uuid, boolean), studio.talk_throw(bytea, uuid),
   studio.gift_make(text, bytea, text, boolean, timestamptz), studio.gift_back(text, bytea), studio.gift_page(text, boolean),
   studio.gift_open(bytea, text), studio.gift_keep(uuid, text, bigint, jsonb, text, boolean),

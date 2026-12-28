@@ -53,7 +53,7 @@ create function pg_temp.step(ref text, says text default 'Changed the name', ops
   select jsonb_build_object('ref', ref, 'who', 'hand', 'says', says, 'ops', ops, 'back', '[{"do": "set", "at": "name", "to": "y"}]'::jsonb) || more $$;
 create function pg_temp.write_sql(browser integer, page integer, was bigint, doc jsonb, variadic steps jsonb[]) returns text language sql as $$
   select format('studio.steps_write(%L, %s, %s, %L::jsonb, %L::jsonb)', pg_temp.pid(page), pg_temp.hq(browser), was, doc::text, to_jsonb(steps)::text) $$;
-select plan(435);
+select plan(473);
 insert into auth.users (id, email, email_confirmed_at) select pg_temp.uid(n)::uuid, 'person' || n || '@studio.test', now() from generate_series(1, 20) n;
 
 create function pg_temp.pub(who integer, browser integer, page integer, username text, replace boolean default false) returns text language sql as $$
@@ -236,7 +236,7 @@ select is((pg_temp.err(null, pg_temp.leave_sql(20, 3, 'Another line')))[1:2], ar
 select is((pg_temp.pile(1) #> '{meetings,0}') - 'id', jsonb_build_object('name', 'Ann', 'username', null, 'reach', 'ann@example.com', 'line', 'We shared a taxi', 'day', current_date, 'place', 'Chiang Mai', 'state', 'waits', 'both', false, 'back', false), 'it waits with Mali');
 select is(pg_temp.fresh(1), 'true', 'who is told');
 select is(pg_temp.met('mali'), '[]', 'and stands nowhere yet');
-select is(jsonb_array_length(pg_temp.pile(1) -> 'talks'), 6, 'nor is it a talk');
+select is(jsonb_array_length(pg_temp.pile(1) -> 'talks'), 7, 'nor is it a talk');
 create function pg_temp.first_met(who integer) returns text language sql as $$ select pg_temp.pile(who) #>> '{meetings,0,id}' $$;
 create temp table m1 as select pg_temp.first_met(1) as id;
 select is((pg_temp.err(w, pg_temp.set_sql((select id from m1), 'shown')))[1:2], array['P0002', 'meeting'], 'nobody else says yes') from unnest(array[2, 4]) w;
@@ -612,7 +612,7 @@ create temp table said (k text primary key, t jsonb);
 create function pg_temp.keep(k text, t jsonb) returns void language sql as $$ insert into said values (k, t) $$;
 create function pg_temp.t(k text) returns jsonb language sql as $$ select t from said where said.k = t.k $$;
 
--- 41 blocks 42 at 42's page. An older talk, from before 42 had a page, goes on as that page.
+-- 41 blocks 42 at 42's page. What 42 wrote before they had one stays a guest's, whatever becomes of either.
 select pg_temp.page_for(41);
 select pg_temp.keep('a', pg_temp.say(42, null, 'p_41', 'a one'));
 select pg_temp.answer(41, null, pg_temp.t('a'), 'a two');
@@ -620,16 +620,16 @@ select pg_temp.page_for(42);
 select pg_temp.keep('a2', pg_temp.say(41, null, 'p_42', 'a three'));
 select pg_temp.block(41, null, pg_temp.t('a2'));
 select is(pg_temp.flag(41, pg_temp.t('a')), 'false', 'nobody is told that the one they blocked at a page is somebody they know without one');
-select is(pg_temp.say(42, null, 'p_41', 'a four') ->> 'turn', 'theirs', 'who goes on there as that page');
-select is(array[pg_temp.hears(41, 'a four'), pg_temp.fresh(41) = 'true'], array[true, true], 'is still the guest they were there, and heard as that');
+select is(pg_temp.answer(42, null, pg_temp.t('a'), 'a four') ->> 'turn', 'theirs', 'who goes on there');
+select is(array[pg_temp.hears(41, 'a four'), pg_temp.fresh(41) = 'true'], array[true, true], 'is still the guest they were, and heard as that');
 select is((select array[t ->> 'blocked', t ->> 'username'] from jsonb_array_elements(pg_temp.pile(41) -> 'talks') t where t ->> 'id' = pg_temp.t('a') ->> 'id'), array['false', null], 'and nobody is told that this is the page they blocked');
+select is(pg_temp.q(42, 'studio.talk_mine(null, ''p_41'')') -> 'talk', 'null', 'at the page of the one they wrote to, they begin anew as theirs');
+select pg_temp.keep('a3', pg_temp.say(42, null, 'p_41', 'a five'));
+select is(array[pg_temp.hears(41, 'a five'), pg_temp.t('a3') ->> 'id' = pg_temp.t('a') ->> 'id'], array[false, false], 'where nothing is heard of them');
 select pg_temp.block(41, null, pg_temp.t('a2'), false);
-select pg_temp.answer(41, null, pg_temp.t('a'), 'a five');
-select pg_temp.say(42, null, 'p_41', 'a six');
+select is(pg_temp.hears(41, 'a five'), true, 'until they are let in');
 select pg_temp.block(41, null, pg_temp.t('a'));
-select is(array[pg_temp.flag(41, pg_temp.t('a')), pg_temp.flag(41, pg_temp.t('a2'))], array['true', 'true']::jsonb[], 'let in again they write as that page, and from then on a block in the one talk is one in the other');
-select pg_temp.block(41, null, pg_temp.t('a'), false);
-select is(array[pg_temp.flag(41, pg_temp.t('a')), pg_temp.flag(41, pg_temp.t('a2'))], array['false', 'false']::jsonb[], 'and so is letting them in again');
+select is(array[pg_temp.flag(41, pg_temp.t('a')), pg_temp.flag(41, pg_temp.t('a2')), pg_temp.flag(41, pg_temp.t('a3'))], array['true', 'false', 'false']::jsonb[], 'nor does blocking the guest say whose page it is');
 -- 43 blocks 44 while 44 has no page, and has begun a talk at the page 44 made since.
 select pg_temp.page_for(43);
 select pg_temp.keep('b', pg_temp.say(44, null, 'p_43', 'b one'));
@@ -638,10 +638,12 @@ select pg_temp.block(43, null, pg_temp.t('b'));
 select pg_temp.page_for(44);
 select is(pg_temp.code(43, pg_temp.send_sql(null, 'p_44', 'b three')), 'ok', 'whoever writes to a page isn''t told that they blocked its owner without knowing');
 select pg_temp.keep('b2', pg_temp.q(43, 'studio.talk_mine(null, ''p_44'')') -> 'talk');
-select pg_temp.say(44, null, 'p_43', 'b four');
+select pg_temp.answer(44, null, pg_temp.t('b'), 'b four');
 select is(array[pg_temp.flag(43, pg_temp.t('b')), pg_temp.flag(43, pg_temp.t('b2'))], array['true', 'false']::jsonb[], 'nor are they told when that one goes on, because it isn''t heard');
 select pg_temp.answer(44, null, pg_temp.t('b2'), 'b five');
 select is(array[pg_temp.hears(43, 'b four'), pg_temp.hears(43, 'b five')], array[false, true], 'whoever writes to a page hears its answer');
+select pg_temp.say(44, null, 'p_43', 'b six');
+select is(pg_temp.hears(43, 'b six'), true, 'and is written to by that page');
 -- 46 wrote signed in, and from a browser before signing in there. Signing in tells nobody that the two are one.
 select pg_temp.page_for(45);
 select pg_temp.keep('c', pg_temp.say(46, null, 'p_45', 'c one'));
@@ -765,13 +767,14 @@ select pg_temp.answer(62, null, pg_temp.t('j'), 'j four');
 select is(pg_temp.hears(61, 'j four'), false, 'held in the other talk too');
 select pg_temp.block(61, null, pg_temp.t('j2'), false);
 select is(pg_temp.hears(61, 'j four'), true, 'and there at once when they are let in');
--- The same once they have a page and wrote as it: whoever is let in where they had none is let in at their page.
+-- Once they have a page, that page is somebody else to whoever blocked the guest.
 select pg_temp.answer(61, null, pg_temp.t('j2'), 'j five');
 select pg_temp.page_for(62);
-select pg_temp.say(62, null, 'p_61', 'j six');
+select pg_temp.keep('j3', pg_temp.say(62, null, 'p_61', 'j six'));
 select pg_temp.block(61, null, pg_temp.t('j2'));
+select is(array[pg_temp.flag(61, pg_temp.t('j')), pg_temp.flag(61, pg_temp.t('j2')), pg_temp.flag(61, pg_temp.t('j3'))], array['true', 'true', 'false']::jsonb[], 'the guest is blocked in both, the page in neither');
 select pg_temp.block(61, null, pg_temp.t('j'), false);
-select is(array[pg_temp.flag(61, pg_temp.t('j')), pg_temp.flag(61, pg_temp.t('j2'))], array['false', 'false']::jsonb[], 'let in where they had no page yet, they are let in as their page');
+select is(array[pg_temp.flag(61, pg_temp.t('j')), pg_temp.flag(61, pg_temp.t('j2'))], array['false', 'false']::jsonb[], 'and let in again in both');
 -- Whoever is behind a link wrote as their page before: blocking the link says nothing of that.
 select pg_temp.keep('k', pg_temp.say(63, null, pg_temp.code22(161), 'k one'));
 select pg_temp.page_for(63);
@@ -817,6 +820,7 @@ select is(pg_temp.hears(null, 'm two', 83), false, 'a browser blocks like anybod
 select pg_temp.block(null, 83, pg_temp.t('m'), false);
 select is(pg_temp.hears(null, 'm two', 83), true, 'and lets in');
 select pg_temp.block(null, 83, pg_temp.t('m'));
+select is(pg_temp.hears(null, 'm two', 83), true, 'blocked again, what was read stays');
 select pg_temp.block(61, null, pg_temp.t('m'));
 select pg_temp.q(61, format('studio.meet_code(null, %L, false)', pg_temp.code12(61)));
 select pg_temp.q(null, pg_temp.leave_sql(83, 61, 'm three'));
@@ -884,7 +888,7 @@ select is((select t.guest from studio.talks t join studio.messages m on m.talk_i
 update studio.live set off = true where page_id = pg_temp.pid(275);
 select is(pg_temp.q(75, 'studio.talk_mine(null, ''p_69'')') #> '{talk,blocked}', 'false', 'a talk is still theirs while their page is off');
 update studio.live set off = false where page_id = pg_temp.pid(275);
--- One guest who went on as a shop here and as themselves there: whoever reads both saw it, so the three are one, held and let in.
+-- One person who wrote as a guest, for a shop and as their page is three. Each is blocked and let in alone, wherever it wrote.
 select pg_temp.page_for(76);
 select pg_temp.q(76, format('studio.link_make(%L, null, %L, ''For few'', %L, ''{}'', null, null)', pg_temp.pid(276), 'k_00000000' || n, pg_temp.code22(n))) from unnest(array[1761, 1762]) n;
 select pg_temp.shop('u_shop', 78, 378);
@@ -892,20 +896,26 @@ select pg_temp.keep('u', pg_temp.say(77, null, 'p_76', 'u one'));
 select pg_temp.keep('u2', pg_temp.say(77, null, pg_temp.code22(1761), 'u two'));
 select pg_temp.answer(76, null, pg_temp.t(k), 'u three') from unnest(array['u', 'u2']) k;
 select pg_temp.joins(77, 'u_shop');
-select pg_temp.say(77, null, 'p_76', 'u four');
+select pg_temp.keep('u7', pg_temp.say(77, null, 'p_76', 'u four'));
 select pg_temp.page_for(77);
-select pg_temp.say(77, null, pg_temp.code22(1761), 'u five');
 select pg_temp.keep('u3', pg_temp.say(77, null, pg_temp.code22(1762), 'u six'));
 select pg_temp.keep('u4', pg_temp.say(78, null, 'p_76', 'u seven'));
 select pg_temp.answer(76, null, pg_temp.t('u4'), 'u eight');
 select pg_temp.keep('u5', pg_temp.say(76, null, 'u_shop', 'u nine'));
+create function pg_temp.flags(who integer, variadic ks text[]) returns text language sql as $$ select string_agg(left(pg_temp.flag(who, pg_temp.t(k))::text, 1), '' order by nth) from unnest(ks) with ordinality v (k, nth) $$;
 select pg_temp.block(76, null, pg_temp.t('u3'));
-select is((select array_agg(pg_temp.flag(76, pg_temp.t(k)) order by k) from unnest(array['u', 'u2', 'u3', 'u4', 'u5']) k), array['true', 'true', 'true', 'true', 'true']::jsonb[], 'whoever is blocked is blocked as everything they showed themselves to be');
+select is(pg_temp.flags(76, 'u', 'u2', 'u3', 'u7', 'u4', 'u5'), 'fftfff', 'their page');
+select pg_temp.block(76, null, pg_temp.t('u'));
+select is(pg_temp.flags(76, 'u', 'u2', 'u3', 'u7', 'u4', 'u5'), 'tttfff', 'the guest they were, by the address and by a link');
+select pg_temp.block(76, null, pg_temp.t('u4'));
+select is(pg_temp.flags(76, 'u', 'u2', 'u3', 'u7', 'u4', 'u5'), 'tttttt', 'the shop, whoever writes for it and whoever began');
 select pg_temp.answer(78, null, pg_temp.t('u4'), 'u ten');
 select pg_temp.answer(78, null, pg_temp.t('u5'), 'u eleven');
-select is(array[pg_temp.hears(76, 'u ten'), pg_temp.hears(76, 'u eleven')], array[false, false], 'in what they write and in what they answer');
-select pg_temp.block(76, null, pg_temp.t('u3'), false);
-select is(array[pg_temp.hears(76, 'u ten'), pg_temp.hears(76, 'u eleven')], array[true, true], 'and all of it is there once they are let in');
+select is(array[pg_temp.hears(76, 'u ten'), pg_temp.hears(76, 'u eleven')], array[false, false], 'in what it writes and in what it answers');
+select pg_temp.block(76, null, pg_temp.t('u5'), false);
+select is(array[pg_temp.hears(76, 'u ten'), pg_temp.hears(76, 'u eleven')], array[true, true], 'and all of it is there once it is let in');
+select is(pg_temp.flags(76, 'u', 'u2', 'u3', 'u7', 'u4', 'u5'), 'tttfff', 'and nobody else is');
+select pg_temp.block(76, null, pg_temp.t(k), false) from unnest(array['u2', 'u3']) k;
 -- Whoever is behind a private link had written to them, as a guest and then as their page. Blocking the link says nothing of it.
 select pg_temp.q(77, format('studio.link_make(%L, null, ''k_000000001771'', ''For few'', %L, ''{}'', null, null)', pg_temp.pid(277), pg_temp.code22(1771)));
 select pg_temp.keep('u6', pg_temp.say(76, null, pg_temp.code22(1771), 'u twelve'));
@@ -936,19 +946,15 @@ select pg_temp.keep('x2', pg_temp.say(92, null, pg_temp.code22(1911), 'x three')
 select pg_temp.block(91, null, pg_temp.t('x'));
 select pg_temp.q(92, format('studio.page_keep(%s)', pg_temp.hq(86)));
 update before set pile = pg_temp.pile(91);
-select pg_temp.say(92, null, 'p_91', 'x four');
-select is(pg_temp.pile(91), (select pile from before), 'a browser that was blocked, gone on with as a page: nothing changes for whoever blocked it');
-select pg_temp.block(91, null, pg_temp.t('x'), false);
-select is(array[pg_temp.hears(91, 'x four'), pg_temp.hears(91, '"p_92".*"p_92"')], array[true, false], 'let in, they are still a guest');
-select pg_temp.answer(91, null, pg_temp.t('x'), 'x five');
-select pg_temp.say(92, null, 'p_91', 'x six');
-select is(pg_temp.hears(91, '"p_92".*"p_92"'), true, 'until they say who they are, and it is heard');
+select is((select t from jsonb_array_elements((select pile from before) -> 'talks') t where t ->> 'id' = pg_temp.t('x') ->> 'id'), (select t from jsonb_array_elements(pg_temp.pile(91) -> 'talks') t where t ->> 'id' = pg_temp.t('x') ->> 'id'), 'signing in at a browser that was blocked changes nothing for whoever blocked it');
+select is(pg_temp.say(92, null, 'p_91', 'x four') ->> 'turn', 'theirs', 'whoever has a page writes as that');
+select is(array[pg_temp.hears(91, 'x four'), pg_temp.flag(91, pg_temp.t('x')) = 'true'], array[true, true], 'and nobody is told that the two are one');
 select pg_temp.keep('y', pg_temp.say(null, 87, 'p_91', 'y one'));
 select pg_temp.answer(91, null, pg_temp.t('y'), 'y two');
 select pg_temp.keep('y2', pg_temp.say(93, null, pg_temp.code22(1911), 'y three'));
 select pg_temp.block(91, null, pg_temp.t('y2'));
 select pg_temp.q(93, format('studio.page_keep(%s)', pg_temp.hq(87)));
-select pg_temp.say(93, null, 'p_91', 'y four');
+select pg_temp.answer(93, null, pg_temp.t('y'), 'y four');
 select is(array[pg_temp.hears(91, 'y four'), pg_temp.flag(91, pg_temp.t('y')) = 'false', (select t ->> 'username' is null from jsonb_array_elements(pg_temp.pile(91) -> 'talks') t where t ->> 'id' = pg_temp.t('y') ->> 'id')], array[true, true, true], 'a page that was blocked is still only a guest where it was one');
 -- A line that leads to a page now says nothing about the guest who left it.
 select pg_temp.q(91, format('studio.meet_code(null, %L, false)', pg_temp.code12(91)));
@@ -968,6 +974,11 @@ select pg_temp.block(95, null, pg_temp.t('aa'));
 insert into studio.talks (account_id, from_hash, guest, name, to_name, last_n) select u.account_id, pg_temp.h(1000 + n), pg_temp.h(1000 + n), 'Many', 'P95', 1 from identity.usernames u, generate_series(1, 120) n where u.name = 'p_95';
 insert into studio.messages (talk_id, n, side, says) select id, 1, 'writer', 'Many' from studio.talks where name = 'Many';
 select is(array[(select count(*) from jsonb_array_elements(pg_temp.pile(95) -> 'talks')), (select count(*) from jsonb_array_elements(pg_temp.pile(95) -> 'talks') t where t -> 'blocked' = 'true')], array[101, 1]::bigint[], 'a hundred talks, and whom they blocked besides');
+create temp table older as select pg_temp.q(95, format('studio.talk_pile(null, %L)', pg_temp.pile(95) ->> 'older')) as pile;
+select is((select array[jsonb_array_length(pile -> 'talks'), (pile ->> 'older' is null)::int, (select count(distinct t ->> 'id') from jsonb_array_elements((pile -> 'talks') || (pg_temp.pile(95) -> 'talks')) t)] from older), array[20, 1, 121]::bigint[], 'then the rest of them, and nobody twice');
+insert into studio.blocks (by_user, of_guest) select pg_temp.uid(95)::uuid, t.guest from studio.talks t where t.name = 'Many';
+select is(array[jsonb_array_length(pg_temp.pile(95) -> 'talks'), (pg_temp.pile(95) ->> 'older' is null)::int], array[121, 1], 'however many somebody blocks, all of them can be let in again');
+delete from studio.blocks where by_user = pg_temp.uid(95)::uuid and of_guest is not null;
 delete from auth.users where id = pg_temp.uid(97)::uuid;
 select is((select count(*)::int from studio.blocks where by_user = pg_temp.uid(95)::uuid), 0, 'who wrote for the shop is gone, and with the only talk the block');
 select pg_temp.say(96, null, 'p_95', 'aa two');
@@ -1014,8 +1025,118 @@ select pg_temp.both_held(107, 'af_shop');
 select pg_temp.both_held(108, 'p_108');
 select is(array[pg_temp.hears(who, at || ' held'), pg_temp.block(who, null, pg_temp.t(at || 109), false) is null, pg_temp.hears(who, at || ' held 109'), pg_temp.hears(who, at || ' held 110')], array[false, false, true, false], at || ': one is let in and heard, the other isn''t')
 from (values (107, 'af_shop'), (108, 'p_108')) v (who, at);
+select is(array[pg_temp.block(who, null, pg_temp.t(at || 109)) is null, pg_temp.hears(who, at || ' held 109')], array[false, true], 'blocked again, what was read stays') from (values (107, 'af_shop'), (108, 'p_108')) v (who, at);
 select pg_temp.keep('ag' || n, pg_temp.say(103, null, 'p_' || n, 'ag one')), pg_temp.block(103, null, pg_temp.t('ag' || n)), pg_temp.answer(n, null, pg_temp.t('ag' || n), 'ag held ' || n) from (values (104), (108)) v (n);
 select is(array[pg_temp.hears(103, 'ag held'), pg_temp.block(103, null, pg_temp.t('ag104'), false) is null, pg_temp.hears(103, 'ag held 104'), pg_temp.hears(103, 'ag held 108')], array[false, false, true, false], 'and the same for whoever wrote');
+select is(array[pg_temp.block(103, null, pg_temp.t('ag104')) is null, pg_temp.hears(103, 'ag held 104')], array[false, true], 'blocked again, what was read stays');
+-- Whoever wrote as a page that is gone is somebody in that talk alone: not the guest they are elsewhere, nor the page they make next.
+insert into auth.users (id, email, email_confirmed_at) select pg_temp.uid(n)::uuid, 'person' || n || '@studio.test', now() from generate_series(111, 125) n;
+create function pg_temp.page_goes(who integer, at text) returns void language sql as $$
+  select pg_temp.q(who, format('identity.delete_account(%L, %L)', gen_random_uuid(), (select account_id from identity.usernames where name = at))) $$;
+select pg_temp.page_for(n) from generate_series(111, 112) n;
+select pg_temp.keep('ah', pg_temp.say(112, null, 'p_111', 'ah one'));
+select pg_temp.answer(111, null, pg_temp.t('ah'), 'ah two');
+select pg_temp.page_goes(112, 'p_112');
+select pg_temp.block(111, null, pg_temp.t('ah'));
+select is(array[pg_temp.say(112, null, 'p_111', 'ah three') ->> 'id' = pg_temp.t('ah') ->> 'id', pg_temp.hears(111, 'ah three')], array[true, false], 'without a page they go on there, and are blocked there');
+select pg_temp.shop('ah_shop', 112, 412);
+select pg_temp.say(112, null, 'p_111', 'ah four');
+select is(array[pg_temp.hears(111, 'ah four'), pg_temp.flag(111, pg_temp.t('ah')) = 'true'], array[true, true], 'their next page is somebody else');
+select pg_temp.keep('ai', pg_temp.say(113, null, 'p_111', 'ai one'));
+select pg_temp.block(111, null, pg_temp.t('ai'));
+select pg_temp.shop('ai_shop', 113, 413);
+select pg_temp.keep('ai2', pg_temp.say(113, null, 'p_111', 'ai two'));
+select pg_temp.page_goes(113, 'ai_shop');
+select is(pg_temp.flags(111, 'ai', 'ai2'), 'tf', 'a shop that is gone doesn''t tell which guest wrote for it');
+select pg_temp.page_for(n) from generate_series(114, 115) n;
+select pg_temp.keep('aj', pg_temp.say(115, null, 'p_114', 'aj one'));
+select pg_temp.page_goes(115, 'p_115');
+select pg_temp.block(114, null, pg_temp.t('aj'));
+select is((select count(*)::int from studio.blocks where by_user = pg_temp.uid(114)::uuid), 1, 'one block');
+select pg_temp.page_goes(114, 'p_114');
+select is((select count(*)::int from studio.blocks where by_user = pg_temp.uid(114)::uuid), 0, 'which goes with the only talk that shows it');
+-- Whoever is blocked finds nothing else than whoever isn't: what they go on as, then the page they make.
+create function pg_temp.finds(who integer) returns jsonb language sql as $$
+  select jsonb_build_object('mine', pg_temp.q(who, 'studio.talk_mine(null, ''p_111'')') #> '{talk,notes}' is null, 'pile', (
+    select jsonb_agg(jsonb_build_array(t -> 'turn', t -> 'blocked', jsonb_array_length(t -> 'notes')) order by t -> 'notes' #> '{0,says}') from jsonb_array_elements(pg_temp.pile(who) -> 'talks') t)) $$;
+select pg_temp.keep('ak' || n, pg_temp.say(n, null, 'p_111', 'ak one')), pg_temp.answer(111, null, pg_temp.t('ak' || n), 'ak two') from (values (116), (117)) v (n);
+select pg_temp.block(111, null, pg_temp.t('ak116'));
+select pg_temp.shop('ak_shop' || n, n, 300 + n), pg_temp.say(n, null, 'p_111', 'ak three') from (values (116), (117)) v (n);
+select is(pg_temp.finds(116), pg_temp.finds(117), 'for a shop');
+select pg_temp.page_for(n) from (values (116), (117)) v (n);
+select is(pg_temp.finds(116), pg_temp.finds(117), 'then with a page');
+select is(pg_temp.say(116, null, 'p_111', 'ak four') - 'id' - 'last_at' - 'notes' - 'username' - 'name', pg_temp.say(117, null, 'p_111', 'ak four') - 'id' - 'last_at' - 'notes' - 'username' - 'name', 'and when they write as it');
+select pg_temp.leaves(n, 'ak_shop' || n) from (values (116), (117)) v (n);
+select is(pg_temp.finds(116), pg_temp.finds(117), 'and after they left the shop');
+create temp table before_ak as select pg_temp.pile(111) as pile;
+select pg_temp.answer(116, null, pg_temp.t('ak116'), 'ak five');
+select is(pg_temp.pile(111), (select pile from before_ak), 'what is held back isn''t told by the order either');
+-- Whoever blocked a shop and runs it now hears it, and no longer once they leave.
+select pg_temp.shop('al_shop', 118, 418);
+select pg_temp.page_for(119);
+select pg_temp.keep('al', pg_temp.say(118, null, 'p_119', 'al one'));
+select pg_temp.answer(119, null, pg_temp.t('al'), 'al two');
+select pg_temp.block(119, null, pg_temp.t('al'));
+select pg_temp.answer(118, null, pg_temp.t('al'), 'al three');
+select pg_temp.joins(123, 'al_shop');
+select pg_temp.say(123, null, 'p_119', 'al four');
+select is(array[pg_temp.hears(119, 'al three'), pg_temp.pile(119)::text ~ '123'], array[false, false], 'whoever writes for it');
+select pg_temp.joins(119, 'al_shop');
+select is(pg_temp.hears(119, 'al four'), true, 'what others write for a shop is read by those who run it');
+select is(array[pg_temp.hears(119, 'al three'), pg_temp.flag(119, pg_temp.t('al')) = 'true'], array[true, false], 'what a shop writes to those who run it is read');
+select is((select count(*)::int from jsonb_array_elements(pg_temp.pile(119) -> 'talks') t where t ->> 'id' = pg_temp.t('al') ->> 'id'), 1, 'once');
+select pg_temp.leaves(119, 'al_shop');
+select is(array[pg_temp.hears(119, 'al three'), pg_temp.flag(119, pg_temp.t('al')) = 'true'], array[false, true], 'the block was only waiting');
+select pg_temp.q(118, format('studio.link_make(%L, null, ''k_000000004181'', ''For few'', %L, ''{}'', null, null)', pg_temp.pid(418), pg_temp.code22(4181)));
+select pg_temp.keep('ao', pg_temp.say(119, null, pg_temp.code22(4181), 'ao one'));
+select pg_temp.block(119, null, pg_temp.t('ao'));
+select pg_temp.joins(119, 'al_shop');
+select is((select array_agg(t ->> 'blocked') from jsonb_array_elements(pg_temp.pile(119) -> 'talks') t where t ->> 'id' = pg_temp.t('ao') ->> 'id'), array['false'], 'the same behind a link: they read it as the shop now');
+select pg_temp.leaves(119, 'al_shop');
+-- Whoever wrote throws it away, signed in or not.
+select pg_temp.keep('aq', pg_temp.say(125, null, 'p_119', 'aq one')), pg_temp.keep('aq2', pg_temp.say(null, 89, 'p_119', 'aq two'));
+select pg_temp.act(125, 'talk_throw', pg_temp.t('aq') ->> 'id'), pg_temp.q(null, format('studio.talk_throw(%s, %L)', pg_temp.hq(89), pg_temp.t('aq2') ->> 'id'));
+select is(array[pg_temp.pile(125) -> 'talks', pg_temp.pile(null, 89) -> 'talks'], array['[]', '[]']::jsonb[], 'and it is out of their sight');
+-- What is held back changes nothing in sight, whoever blocked: a shop, a browser, and somebody at a link.
+select pg_temp.q(107, format('studio.link_make(%L, null, ''k_000000004071'', ''For few'', %L, ''{}'', null, null)', pg_temp.pid(407), pg_temp.code22(4071)));
+update before set pile = pg_temp.pile(107);
+select pg_temp.keep('ar', pg_temp.say(110, null, pg_temp.code22(4071), 'ar one'));
+select is(pg_temp.pile(107), (select pile from before), 'a shop');
+select pg_temp.keep('as', pg_temp.say(null, 90, 'p_119', 'as one')), pg_temp.keep('as2', pg_temp.say(null, 90, 'p_111', 'as two'));
+select pg_temp.block(null, 90, pg_temp.t('as'));
+update before set pile = pg_temp.pile(null, 90);
+select pg_temp.answer(119, null, pg_temp.t('as'), 'as three');
+select is(pg_temp.pile(null, 90), (select pile from before), 'a browser');
+select pg_temp.keep('at', pg_temp.say(124, null, pg_temp.code22(4181), 'at one')), pg_temp.keep('at2', pg_temp.say(124, null, 'p_111', 'at two'));
+select pg_temp.block(124, null, pg_temp.t('at'));
+update before set pile = pg_temp.pile(124);
+select pg_temp.answer(118, null, pg_temp.t('at'), 'at three');
+select is(pg_temp.pile(124), (select pile from before), 'somebody at a link');
+-- Whoever is blocked themselves keeps whom they block, whoever else goes.
+select pg_temp.block(107, null, pg_temp.t('af_shop110'));
+select pg_temp.block(110, null, pg_temp.t('ar'));
+select pg_temp.say(125, null, pg_temp.code22(4071), 'ar two');
+delete from auth.users where id = pg_temp.uid(125)::uuid;
+select is(pg_temp.flag(110, pg_temp.t('ar')), 'true', 'their block stands where they see it');
+-- A mark that a block left behind holds nothing back, neither from being read nor from being thrown away.
+select pg_temp.keep('am', pg_temp.say(120, null, 'p_119', 'am one'));
+update studio.talks set owner_blocked = 0 where id = (pg_temp.t('am') ->> 'id')::uuid;
+select is(pg_temp.hears(119, 'am one'), true, 'read');
+select pg_temp.act(119, 'talk_throw', pg_temp.t('am') ->> 'id');
+select is(pg_temp.hears(119, 'am one'), false, 'and thrown away');
+-- A line left as a page is a talk with that page, though the same person wrote as a guest before, and nobody is told so.
+select pg_temp.q(111, format('studio.meet_code(null, %L, false)', pg_temp.code12(111)));
+select pg_temp.say(121, null, 'p_111', 'an one');
+select pg_temp.page_for(121);
+select pg_temp.q(121, pg_temp.leave_sql(null, 111, 'an two'));
+select pg_temp.q(111, pg_temp.set_sql(pg_temp.first_met(111), 'kept'));
+select is(pg_temp.pile(111) -> 'talks' @> '[{"name": "P121", "notes": [{"says": "an two"}]}, {"username": null, "notes": [{"says": "an one"}]}]', true, 'two talks');
+select pg_temp.page_for(122);
+select pg_temp.say(122, null, 'p_111', 'ap one');
+select pg_temp.page_goes(122, 'p_122');
+select pg_temp.q(122, pg_temp.leave_sql(null, 111, 'ap two'));
+select pg_temp.q(111, pg_temp.set_sql(pg_temp.first_met(111), 'kept'));
+select is(pg_temp.pile(111) -> 'talks' @> '[{"notes": [{"says": "ap one"}]}, {"notes": [{"says": "ap two"}]}]', true, 'nor that a page that is gone and somebody without one are the same');
 -- Nor does a refusal tell that they wrote: it is the same before and after.
 select pg_temp.page_for(100);
 select pg_temp.keep('ac', pg_temp.say(101, null, 'p_100', 'ac one'));
