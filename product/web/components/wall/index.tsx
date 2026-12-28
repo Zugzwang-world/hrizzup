@@ -1,7 +1,9 @@
 'use client';
 
 import type { ElementRecord, Files, Page } from '@hrizzup/page';
-import { shelf } from '@hrizzup/shelf';
+import type { Card } from '@hrizzup/shelf';
+import { load, loadCards } from '@hrizzup/shelf/load';
+import { useEffect, useState } from 'react';
 import { Sheet } from '@/components/sheet/index.tsx';
 import { Button } from '@/components/ui/button.tsx';
 
@@ -36,12 +38,20 @@ export type ShelfProps = {
 
 /** The shelf to pick from: everything people can put on a page. */
 export function Shelf({ onPick }: ShelfProps) {
+  const [cards, setCards] = useState<readonly Card[]>([]);
+  useEffect(() => {
+    loadCards().then(setCards, () => setCards([]));
+  }, []);
+  const pick = async (card: Card) => {
+    const record = await load(card.key, card.version);
+    if (record) onPick(record);
+  };
   return (
     <ul>
-      {shelf.find().map((record) => (
-        <li key={`${record.key}@${record.version}`}>
-          <Button kind="plain" onClick={() => onPick(record)}>
-            {record.name}
+      {cards.map((card) => (
+        <li key={`${card.key}@${card.version}`}>
+          <Button kind="plain" onClick={() => pick(card)}>
+            {card.name}
           </Button>
         </li>
       ))}

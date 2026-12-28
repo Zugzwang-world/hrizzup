@@ -15,14 +15,20 @@ const board: ElementRecord = {
   says: 'A board',
   remix: 'all',
   fill: {
-    words: { kind: 'text' },
+    words: { kind: 'text', max: 80 },
     rows: {
       kind: 'list',
-      of: { kind: 'group', fields: { what: { kind: 'text' }, cost: { kind: 'text' } } },
+      max: 60,
+      of: {
+        kind: 'group',
+        fields: { what: { kind: 'text', max: 80 }, cost: { kind: 'text', max: 24 } },
+      },
     },
   },
   look: {},
-  recipes: { rows: { give: { what: 'name' } } },
+  starts: [],
+  about: ['words', 'rows/*/what', 'rows/*/cost'],
+  recipes: [{ as: 'rows', to: 'rows', takes: 'list', map: { what: 'name' } }],
 };
 const shelf: Records = { get: (is) => (is.startsWith('own/') ? undefined : { ...board, key: is }) };
 const link = (hide: string[], rooms: string[] | null = null): { shows: Shows } => ({

@@ -1,0 +1,374 @@
+{
+ "key": "small/on-the-spike",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "On the spike",
+ "says": "A desk with what you have done laid out as newspaper cuttings, and an iron spike with what nobody has yet.",
+ "group": "showing work",
+ "suits": [
+  "reporter",
+  "local history group",
+  "bakery that is always in the news",
+  "songwriter",
+  "neighbourhood newsletter",
+  "football club",
+  "inventor",
+  "school paper"
+ ],
+ "job": [
+  "what I make",
+  "my words"
+ ],
+ "kind": "paper",
+ "mood": [
+  "proud",
+  "restless"
+ ],
+ "colour": [
+  "white",
+  "black",
+  "red"
+ ],
+ "goes": [
+  "work and trade",
+  "books and writing",
+  "the city"
+ ],
+ "loud": "quiet",
+ "era": "1970s",
+ "does": "Read the cuttings, or lift one off the spike and take it",
+ "remix": "all",
+ "size": {
+  "narrow": 0.4667,
+  "wide": 1.778,
+  "turn": 640
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "name": {
+     "kind": "text",
+     "ask": "What name do you sign with?",
+     "label": "Your name",
+     "from": "name",
+     "max": 24
+    },
+    "tag": {
+     "kind": "text",
+     "ask": "What do you do, in your own words?",
+     "label": "What you do",
+     "from": "line",
+     "max": 30
+    },
+    "printed": {
+     "kind": "text",
+     "ask": "What do you call the things you have finished?",
+     "label": "Over the finished ones",
+     "max": 14
+    },
+    "unprinted": {
+     "kind": "text",
+     "ask": "And the ones that are still waiting?",
+     "label": "Over the waiting ones",
+     "max": 14
+    },
+    "card": {
+     "kind": "text",
+     "ask": "What can't wait any longer?",
+     "label": "The card under the lamp",
+     "max": 24
+    },
+    "question": {
+     "kind": "text",
+     "ask": "What would you like strangers to tell you?",
+     "label": "What you ask people",
+     "from": "asked",
+     "max": 60
+    },
+    "found": {
+     "kind": "text",
+     "ask": "What is the first thing you ever wrote to anybody?",
+     "label": "Right at the bottom",
+     "max": 90,
+     "line": 22,
+     "rows": 3
+    },
+    "after": {
+     "kind": "text",
+     "ask": "And what happened then?",
+     "label": "What came of it",
+     "max": 40
+    },
+    "street": {
+     "kind": "text",
+     "ask": "What happened in your street that never stood in any paper?",
+     "label": "Not written yet",
+     "max": 70
+    }
+   }
+  },
+  "cuttings": {
+   "kind": "list",
+   "ask": "What have you done that could have stood in the paper?",
+   "label": "The cuttings",
+   "need": true,
+   "max": 40,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "title": {
+      "kind": "text",
+      "label": "The headline",
+      "need": true,
+      "max": 70
+     },
+     "first": {
+      "kind": "long_text",
+      "label": "What happened?",
+      "max": 600
+     },
+     "sentence": {
+      "kind": "text",
+      "label": "The sentence you like best in it",
+      "max": 90
+     },
+     "picture": {
+      "kind": "file",
+      "label": "A photograph of it",
+      "of": "picture"
+     },
+     "paper": {
+      "kind": "text",
+      "label": "Which paper, or where?",
+      "max": 30
+     },
+     "when": {
+      "kind": "date",
+      "label": "When was it?"
+     },
+     "about": {
+      "kind": "text",
+      "label": "One word on what it is about",
+      "max": 14
+     },
+     "link": {
+      "kind": "link",
+      "label": "Where can one read it?"
+     }
+    }
+   }
+  },
+  "spike": {
+   "kind": "list",
+   "ask": "What would you give away to whoever wants it first?",
+   "label": "On the spike",
+   "max": 12,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "title": {
+      "kind": "text",
+      "label": "What is it?",
+      "need": true,
+      "max": 60
+     },
+     "text": {
+      "kind": "long_text",
+      "label": "How does it begin?",
+      "max": 700
+     },
+     "note": {
+      "kind": "text",
+      "label": "A word about it",
+      "max": 28
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost, if it isn't free?",
+      "max": 14
+     },
+     "about": {
+      "kind": "text",
+      "label": "One word on what it is about",
+      "max": 14
+     },
+     "since": {
+      "kind": "date",
+      "label": "Waiting since when?"
+     },
+     "promised": {
+      "kind": "text",
+      "label": "Promised to somebody?",
+      "max": 40
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "desk": {
+     "kind": "file",
+     "ask": "The top of your own desk or table",
+     "of": "picture"
+    },
+    "front": {
+     "kind": "file",
+     "ask": "Its front edge",
+     "of": "picture"
+    },
+    "river": {
+     "kind": "file",
+     "ask": "A picture that went with a story",
+     "of": "picture",
+     "shape": "4:3"
+    },
+    "goal": {
+     "kind": "file",
+     "ask": "Another",
+     "of": "picture",
+     "shape": "4:3"
+    },
+    "lift": {
+     "kind": "file",
+     "ask": "Another",
+     "of": "picture",
+     "shape": "4:3"
+    },
+    "pump": {
+     "kind": "file",
+     "ask": "Another",
+     "of": "picture",
+     "shape": "4:3"
+    },
+    "queue": {
+     "kind": "file",
+     "ask": "Another",
+     "of": "picture",
+     "shape": "4:3"
+    },
+    "mast": {
+     "kind": "file",
+     "ask": "Another",
+     "of": "picture",
+     "shape": "4:3"
+    },
+    "dog": {
+     "kind": "file",
+     "ask": "Another",
+     "of": "picture",
+     "shape": "4:3"
+    }
+   }
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "hand": {
+     "kind": "choice",
+     "label": "Whose hand writes the cards",
+     "options": [
+      {
+       "name": "again",
+       "label": "Neat"
+      },
+      {
+       "name": "annie",
+       "label": "Quick"
+      },
+      {
+       "name": "nextdoor",
+       "label": "Round"
+      }
+     ],
+     "default": "again"
+    },
+    "sheets": {
+     "kind": "choice",
+     "label": "What sticks on the spike",
+     "options": [
+      {
+       "name": "paper",
+       "label": "Typed sheets"
+      },
+      {
+       "name": "mats",
+       "label": "Beer mats"
+      }
+     ],
+     "default": "paper"
+    }
+   }
+  }
+ },
+ "starts": [
+  "cuttings"
+ ],
+ "about": [
+  "words/tag",
+  "cuttings",
+  "spike"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "cuttings",
+   "to": "cuttings",
+   "takes": "list",
+   "least": 1,
+   "most": 40,
+   "map": {
+    "title": "name",
+    "first": "note",
+    "sentence": "note",
+    "picture": "picture",
+    "when": "when",
+    "paper": "price",
+    "link": "link"
+   },
+   "long": {
+    "title": 70,
+    "sentence": 90,
+    "paper": 24
+   }
+  },
+  {
+   "as": "spike",
+   "to": "spike",
+   "takes": "list",
+   "least": 1,
+   "most": 12,
+   "map": {
+    "title": "name",
+    "text": "note",
+    "price": "price"
+   },
+   "set": {
+    "free": false
+   },
+   "long": {
+    "title": 60,
+    "price": 14
+   }
+  }
+ ],
+ "adds": [
+  "taken",
+  "tips"
+ ],
+ "ideas": [
+  "a photographer's light table: printed covers lit from below, the rejected frames on a clip",
+  "a songwriter's music stand: released songs as record sleeves, the unreleased on a nail",
+  "an architect's drawing chest: built houses on top, the unbuilt ones in the drawers"
+ ],
+ "why": "",
+ "bytes": 510255
+}

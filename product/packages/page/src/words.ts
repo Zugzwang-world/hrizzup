@@ -37,8 +37,11 @@ function textsIn(value: Json | undefined, key = ''): string[] {
   return Object.entries(value).flatMap(([name, one]) => textsIn(one, name));
 }
 
+/** A path as a record writes it: `words/tag`, or `fill.tracks.*.name` as in a core element's own file. */
+export const partsIn = (path: string): string[] => path.replace(/^fill\./, '').split(/[./]/);
+
 /** What stands at `tracks.*.name`: every match. */
-function every(value: Json | undefined, parts: readonly string[]): Json[] {
+export function every(value: Json | undefined, parts: readonly string[]): Json[] {
   const [part, ...rest] = parts;
   if (value === undefined) return [];
   if (part === undefined) return [value];
@@ -53,8 +56,7 @@ export function wordsOf(page: Page, thing: Thing, shelf?: Records): string[] {
   const fill = resolve(page, thing, record);
   if (!record?.about) return textsIn(fill);
   return record.about.flatMap((path) => {
-    const [root, ...parts] = path.split('.');
-    return root === 'fill' ? every(fill, parts).flatMap((one) => textsIn(one)) : [];
+    return every(fill, partsIn(path)).flatMap((one) => textsIn(one));
   });
 }
 

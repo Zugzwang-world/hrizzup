@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 import type { Records } from '@hrizzup/page';
-import { shelf } from '@hrizzup/shelf';
+import { shelf } from '@hrizzup/shelf/all';
 import { currentEnvironment } from '@/lib/env.ts';
 import { type FileShelf, filesIn } from './files.ts';
 import type { Store } from './store.ts';

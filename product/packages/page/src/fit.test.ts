@@ -42,16 +42,27 @@ const board: ElementRecord = {
     rows: {
       kind: 'list',
       max: 3,
-      of: { kind: 'group', fields: { what: { kind: 'text' }, gone: { kind: 'text' } } },
+      of: {
+        kind: 'group',
+        fields: { what: { kind: 'text', max: 40 }, cost: { kind: 'text', max: 10 } },
+      },
     },
     site: { kind: 'link' },
   },
-  look: { paper: { kind: 'choice', options: [{ name: 'news' }, { name: 'kraft' }] } },
+  look: {
+    paper: {
+      kind: 'choice',
+      options: [
+        { name: 'news', label: 'Newsprint' },
+        { name: 'kraft', label: 'Brown' },
+      ],
+    },
+  },
   starts: ['title'],
   about: ['fill.title', 'fill.rows.*.what'],
-  recipes: {
-    board: { give: { what: 'name', gone: { take: 'off', yes: 'gone', no: '' } }, most: 2 },
-  },
+  recipes: [
+    { as: 'board', to: 'rows', takes: 'list', most: 2, map: { what: 'name', cost: 'price' } },
+  ],
 };
 const shelf: Records = {
   get: (is, ver) =>
@@ -263,8 +274,8 @@ describe('pouring', () => {
     expect(resolve(full, full.things[0] as Thing, board)).toEqual({
       title: 'Mali',
       rows: [
-        { id: 'i_1', what: 'Rye', gone: 'gone' },
-        { id: 'i_2', what: 'Roll', gone: '' },
+        { id: 'i_1', what: 'Rye', off: true },
+        { id: 'i_2', what: 'Roll' },
       ],
     });
   });

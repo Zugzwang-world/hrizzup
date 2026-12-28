@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Records } from '@hrizzup/page';
-import { shelf as empty } from '@hrizzup/shelf';
+import { shelf as empty } from '@hrizzup/shelf/all';
 import type { Caller, Done } from './call.ts';
 import type { CallName } from './calls/index.ts';
 import { filesIn } from './files.ts';

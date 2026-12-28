@@ -1,0 +1,259 @@
+{
+ "key": "small/key-in-a-sock",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "A key in a sock",
+ "says": "A house with a broken bell. A small stone at the right window, and a key comes down in a sock.",
+ "group": "links and menus",
+ "suits": [
+  "flatshare",
+  "band and its three houses",
+  "family practice",
+  "choir and its people",
+  "somebody with three jobs",
+  "hostel",
+  "grandparents with a shop"
+ ],
+ "job": [
+  "doors to my pages",
+  "the way in",
+  "write to me"
+ ],
+ "kind": "toy or game",
+ "mood": [
+  "romantic",
+  "gentle"
+ ],
+ "colour": [
+  "orange",
+  "blue",
+  "white"
+ ],
+ "goes": [
+  "night and sleep",
+  "the city",
+  "friends",
+  "letters and post"
+ ],
+ "loud": "quiet",
+ "era": "today",
+ "does": "Throw a small stone at a window, twice",
+ "remix": "all",
+ "size": {
+  "narrow": 0.467,
+  "wide": 1.778,
+  "turn": 620
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "sign": {
+     "kind": "text",
+     "ask": "Your bell is broken. What does the cardboard by your door say?",
+     "from": "line",
+     "max": 56,
+     "line": 19,
+     "rows": 2
+    },
+    "under": {
+     "kind": "text",
+     "ask": "And what should somebody in the street know about your windows?",
+     "max": 130
+    },
+    "four": {
+     "kind": "text",
+     "ask": "Somebody throws at four in the morning. What do you say to them?",
+     "max": 24
+    },
+    "back": {
+     "kind": "text",
+     "ask": "And what do you mean by it?",
+     "max": 40
+    },
+    "extra": {
+     "kind": "text",
+     "ask": "Somebody you like stands under your window at night. What do you lower on a string, besides the key? Two words",
+     "max": 18
+    }
+   }
+  },
+  "windows": {
+   "kind": "list",
+   "ask": "Who or what is behind each window?",
+   "need": true,
+   "max": 28,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "who": {
+      "kind": "text",
+      "label": "Who is it, or what is it?",
+      "need": true,
+      "max": 34
+     },
+     "what": {
+      "kind": "text",
+      "label": "A few words about it",
+      "max": 90
+     },
+     "to": {
+      "kind": "link",
+      "label": "Where does the key let people in?"
+     },
+     "tag": {
+      "kind": "text",
+      "label": "And what is written on the key?",
+      "max": 22
+     },
+     "note": {
+      "kind": "text",
+      "label": "A line to whoever gets the key",
+      "max": 90
+     },
+     "when": {
+      "kind": "text",
+      "label": "When?",
+      "max": 24
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost?",
+      "max": 14
+     },
+     "until": {
+      "kind": "text",
+      "label": "Until when is the light on? 23:30",
+      "max": 5
+     },
+     "picture": {
+      "kind": "file",
+      "label": "A photograph, rolled up in the sock",
+      "of": "picture"
+     },
+     "off": {
+      "kind": "boolean",
+      "label": "Is nobody there just now?"
+     }
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "sock": {
+     "kind": "file",
+     "ask": "What would come down on your string?",
+     "of": "cut",
+     "shape": "1:2"
+    },
+    "four": {
+     "kind": "file",
+     "ask": "And what comes down at four in the morning?",
+     "of": "cut",
+     "shape": "3:4"
+    }
+   }
+  }
+ },
+ "look": {
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "house": {
+     "kind": "choice",
+     "ask": "Which house do you live in?",
+     "label": "Which house",
+     "options": [
+      {
+       "name": "corner",
+       "label": "A corner house by a street lamp"
+      },
+      {
+       "name": "pink",
+       "label": "A pink house with shutters"
+      }
+     ],
+     "default": "corner"
+    }
+   }
+  }
+ },
+ "starts": [
+  "windows"
+ ],
+ "about": [
+  "words/sign",
+  "words/under",
+  "windows"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "windows",
+   "to": "windows",
+   "takes": "list",
+   "least": 1,
+   "most": 16,
+   "map": {
+    "who": "name",
+    "what": "note",
+    "when": "when",
+    "price": "price",
+    "picture": "picture",
+    "to": "link",
+    "off": "off"
+   },
+   "long": {
+    "who": 34,
+    "what": 90,
+    "when": 24,
+    "price": 14
+   }
+  },
+  {
+   "as": "links",
+   "to": "windows",
+   "takes": "links",
+   "least": 1,
+   "most": 16,
+   "map": {
+    "who": "name",
+    "what": "note",
+    "to": "link"
+   },
+   "long": {
+    "who": 34,
+    "what": 90
+   }
+  },
+  {
+   "as": "sign",
+   "to": "words/sign",
+   "takes": "text",
+   "long": {
+    "sign": 56
+   }
+  },
+  {
+   "as": "sock",
+   "to": "pictures/sock",
+   "takes": "cut"
+  }
+ ],
+ "adds": [
+  "notes"
+ ],
+ "ideas": [
+  "a block of flats where each balcony has a name and a basket on a rope",
+  "a school dormitory: you knock on the radiator pipe and a note comes back",
+  "a night ferry: you flash a torch at the portholes until one answers"
+ ],
+ "why": "",
+ "bytes": 1242293
+}

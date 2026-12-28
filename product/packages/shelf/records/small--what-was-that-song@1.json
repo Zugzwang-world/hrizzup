@@ -1,0 +1,326 @@
+{
+ "key": "small/what-was-that-song",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "What was that song?",
+ "says": "Say when you heard it, or what you remember of it, and the paper runs back to that song.",
+ "group": "music",
+ "suits": [
+  "radio show",
+  "dj",
+  "bar",
+  "dance teacher",
+  "church organist",
+  "wedding band",
+  "open-air cinema",
+  "choir"
+ ],
+ "job": [
+  "my music",
+  "right now"
+ ],
+ "kind": "machine or screen",
+ "mood": [
+  "restless",
+  "romantic"
+ ],
+ "colour": [
+  "teal",
+  "orange",
+  "white"
+ ],
+ "goes": [
+  "music",
+  "night and sleep",
+  "the city"
+ ],
+ "loud": "in between",
+ "era": "1970s",
+ "does": "Find the song they heard",
+ "remix": "all",
+ "size": {
+  "narrow": 0.467,
+  "wide": 1.778,
+  "turn": 560
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "air": {
+   "kind": "group",
+   "ask": "On which evenings do you play?",
+   "fields": {
+    "days": {
+     "kind": "list",
+     "label": "The days",
+     "max": 7,
+     "of": {
+      "kind": "choice",
+      "options": [
+       {
+        "name": "1",
+        "label": "Monday"
+       },
+       {
+        "name": "2",
+        "label": "Tuesday"
+       },
+       {
+        "name": "3",
+        "label": "Wednesday"
+       },
+       {
+        "name": "4",
+        "label": "Thursday"
+       },
+       {
+        "name": "5",
+        "label": "Friday"
+       },
+       {
+        "name": "6",
+        "label": "Saturday"
+       },
+       {
+        "name": "0",
+        "label": "Sunday"
+       }
+      ]
+     }
+    },
+    "from": {
+     "kind": "text",
+     "label": "From when? 20:00",
+     "max": 5
+    },
+    "to": {
+     "kind": "text",
+     "label": "Until when? 23:00",
+     "max": 5
+    }
+   }
+  },
+  "words": {
+   "kind": "group",
+   "fields": {
+    "title": {
+     "kind": "text",
+     "ask": "What do people keep asking you after an evening?",
+     "max": 30
+    },
+    "station": {
+     "kind": "text",
+     "ask": "Where do people hear your music, and when?",
+     "from": "line",
+     "max": 48,
+     "line": 16,
+     "rows": 3
+    },
+    "badge": {
+     "kind": "text",
+     "ask": "What would you print on a badge? Three words at most",
+     "from": "name",
+     "max": 16
+    },
+    "head": {
+     "kind": "text",
+     "ask": "How do you ask somebody what they heard?",
+     "max": 26
+    },
+    "sub": {
+     "kind": "text",
+     "ask": "What is enough for you to find it?",
+     "max": 40
+    },
+    "hint": {
+     "kind": "text",
+     "ask": "What might somebody remember of a song?",
+     "max": 40
+    },
+    "nothing": {
+     "kind": "text",
+     "ask": "What do you say when you can't find it?",
+     "max": 48
+    },
+    "often": {
+     "kind": "text",
+     "ask": "How do you say that people ask for these most?",
+     "max": 26
+    },
+    "find": {
+     "kind": "text",
+     "ask": "What do you call the way to get it?",
+     "max": 24
+    },
+    "pin": {
+     "kind": "text",
+     "ask": "How may they ask you when it isn't there?",
+     "max": 32
+    }
+   }
+  },
+  "played": {
+   "kind": "list",
+   "ask": "What did you play, and when was that?",
+   "need": true,
+   "max": 120,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "title": {
+      "kind": "text",
+      "label": "What is it called?",
+      "need": true,
+      "max": 44
+     },
+     "at": {
+      "kind": "text",
+      "label": "At what time? 21:43",
+      "max": 5
+     },
+     "night": {
+      "kind": "date",
+      "label": "On which evening?"
+     },
+     "who": {
+      "kind": "text",
+      "label": "Who sings or plays it?",
+      "max": 34
+     },
+     "year": {
+      "kind": "text",
+      "label": "From what year?",
+      "max": 12
+     },
+     "line": {
+      "kind": "text",
+      "label": "What would you write next to it?",
+      "max": 60
+     },
+     "words": {
+      "kind": "text",
+      "label": "What do people remember of it? trumpet, sad, a dog",
+      "max": 120
+     },
+     "asked": {
+      "kind": "text",
+      "label": "What do people call it when they ask?",
+      "max": 28
+     },
+     "why": {
+      "kind": "text",
+      "label": "Why did you play it?",
+      "max": 90
+     },
+     "find": {
+      "kind": "link",
+      "label": "Where can one get it?"
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "wall": {
+     "kind": "file",
+     "ask": "The room you play in",
+     "from": "photos",
+     "of": "picture",
+     "shape": "16:9"
+    },
+    "behind": {
+     "kind": "file",
+     "ask": "What stands behind it, out of focus",
+     "of": "picture"
+    },
+    "table": {
+     "kind": "file",
+     "ask": "The top of your table, a long strip",
+     "of": "picture",
+     "shape": "6:1"
+    },
+    "thing": {
+     "kind": "file",
+     "ask": "The thing you speak into or look at",
+     "of": "picture"
+    },
+    "side": {
+     "kind": "file",
+     "ask": "Something of yours that stands about",
+     "of": "picture",
+     "shape": "1:1"
+    },
+    "pen": {
+     "kind": "file",
+     "ask": "What does the writing: a pen lying on its side, point to the left",
+     "of": "picture",
+     "shape": "15:1"
+    }
+   }
+  }
+ },
+ "starts": [
+  "played"
+ ],
+ "about": [
+  "words/title",
+  "played"
+ ],
+ "bound": [
+  "music",
+  "songs",
+  "radio",
+  "a concert",
+  "dancing",
+  "bells"
+ ],
+ "recipes": [
+  {
+   "as": "played",
+   "to": "played",
+   "takes": "list",
+   "least": 1,
+   "most": 120,
+   "map": {
+    "title": "name",
+    "line": "note",
+    "year": "when",
+    "find": "link"
+   },
+   "long": {
+    "title": 44,
+    "line": 60,
+    "year": 12
+   }
+  },
+  {
+   "as": "board",
+   "to": "words/station",
+   "takes": "text",
+   "long": {
+    "station": 48
+   }
+  },
+  {
+   "as": "room",
+   "to": "pictures/wall",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "asks"
+ ],
+ "ideas": [
+  "a seismograph in a bakery: the line jumps as each tray comes out, with what was in it and who had the first one",
+  "a harbour's strip of horns through a foggy night, each blast with the name of the boat beside it",
+  "a roll from a baby's room: every waking through the night and what worked to get them back to sleep"
+ ],
+ "why": "",
+ "bytes": 709301
+}

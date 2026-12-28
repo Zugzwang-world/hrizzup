@@ -1,0 +1,217 @@
+{
+ "key": "small/ask-for-the-drawer",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Ask for the drawer",
+ "says": "A wall of small drawers and a pad on the counter. Write what you need, and the right drawer slides out.",
+ "group": "links and menus",
+ "suits": [
+  "repair shop",
+  "hardware store",
+  "guest house",
+  "teacher",
+  "cook with recipes",
+  "sewing workshop",
+  "town office",
+  "someone who knows how things work"
+ ],
+ "job": [
+  "what I make",
+  "my words"
+ ],
+ "kind": "box or drawer",
+ "mood": [
+  "tidy",
+  "gentle"
+ ],
+ "colour": [
+  "brown",
+  "teal"
+ ],
+ "goes": [
+  "home and family",
+  "making things",
+  "work and trade"
+ ],
+ "loud": "in between",
+ "era": "1960s",
+ "does": "Ask in your own words and open the right drawer",
+ "remix": "all",
+ "size": {
+  "narrow": 0.5,
+  "wide": 1.778,
+  "turn": 700,
+  "least": 320,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "slip": {
+     "kind": "text",
+     "ask": "What would you ask somebody who walks in?",
+     "max": 28
+    },
+    "sign": {
+     "kind": "text",
+     "ask": "What should people know before they ask you something?",
+     "from": "line",
+     "max": 70,
+     "line": 23,
+     "rows": 3
+    },
+    "stash": {
+     "kind": "text",
+     "ask": "What would people find at the very back of your drawer?",
+     "max": 36
+    },
+    "untaught": {
+     "kind": "text",
+     "ask": "What can you do that nobody ever taught you?",
+     "max": 28
+    },
+    "untaughtCard": {
+     "kind": "text",
+     "ask": "How did you find out you could do that?",
+     "max": 80,
+     "line": 21,
+     "rows": 2
+    }
+   }
+  },
+  "drawers": {
+   "kind": "list",
+   "ask": "What do people come to you for?",
+   "from": "asked",
+   "need": true,
+   "max": 60,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "label": {
+      "kind": "text",
+      "label": "What it is",
+      "need": true,
+      "max": 28
+     },
+     "lines": {
+      "kind": "long_text",
+      "label": "What you tell them",
+      "max": 170
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost?",
+      "max": 20
+     },
+     "time": {
+      "kind": "text",
+      "label": "When, or how long?",
+      "max": 24
+     },
+     "words": {
+      "kind": "text",
+      "label": "Other words people use for it",
+      "max": 120
+     },
+     "photo": {
+      "kind": "file",
+      "label": "A picture",
+      "of": "picture"
+     },
+     "link": {
+      "kind": "link",
+      "label": "Where is there more?"
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "hand": {
+     "kind": "choice",
+     "ask": "Whose handwriting is on the cards?",
+     "label": "The handwriting",
+     "options": [
+      {
+       "name": "zeyada",
+       "label": "quick and slanted"
+      },
+      {
+       "name": "dawning",
+       "label": "round and neat"
+      }
+     ],
+     "default": "zeyada"
+    },
+    "wall": {
+     "kind": "choice",
+     "label": "The wall",
+     "options": [
+      {
+       "name": "wood",
+       "label": "dark wood, green counter"
+      },
+      {
+       "name": "white",
+       "label": "white drawers, red counter"
+      }
+     ],
+     "default": "wood"
+    }
+   }
+  }
+ },
+ "starts": [
+  "drawers"
+ ],
+ "about": [
+  "drawers"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "drawers",
+   "to": "drawers",
+   "takes": "list",
+   "least": 1,
+   "most": 60,
+   "map": {
+    "label": {
+     "of": "name",
+     "as": "upper"
+    },
+    "lines": "note",
+    "price": "price",
+    "time": "when",
+    "photo": "picture",
+    "link": "link"
+   },
+   "long": {
+    "label": 28,
+    "lines": 170,
+    "price": 20,
+    "time": 24
+   }
+  }
+ ],
+ "adds": [
+  "slips"
+ ],
+ "ideas": [
+  "a bar with a drawer for every mood that asks what you feel like",
+  "a library of seeds: write what you want to grow and the packet slides out",
+  "a box of letters filed by what they are about, for a club or a family"
+ ],
+ "why": "",
+ "bytes": 836115
+}

@@ -1,0 +1,313 @@
+{
+ "key": "small/whos-awake",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Who is awake?",
+ "says": "One house with a window for everybody. Each lights up by the hour it keeps, and the slate says who is up.",
+ "group": "right now",
+ "suits": [
+  "family in many countries",
+  "company without an office",
+  "language school",
+  "bakery",
+  "dance studio",
+  "choir on tour",
+  "holiday flats",
+  "helpline"
+ ],
+ "job": [
+  "right now",
+  "doors to my pages"
+ ],
+ "kind": "wall or shelf",
+ "mood": [
+  "gentle",
+  "cozy"
+ ],
+ "colour": [
+  "blue",
+  "yellow"
+ ],
+ "goes": [
+  "friends",
+  "night and sleep",
+  "the city"
+ ],
+ "loud": "quiet",
+ "era": "today",
+ "does": "See what is lit now, press a window, leave a note",
+ "remix": "all",
+ "size": {
+  "narrow": 0.48,
+  "wide": 1.778,
+  "turn": 600,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "night": {
+     "kind": "text",
+     "ask": "What would you say at night, from your own window?",
+     "from": "line",
+     "max": 44
+    },
+    "nameless": {
+     "kind": "text",
+     "ask": "One window has no name on the bell. Who would you like to hear from again?",
+     "max": 44
+    },
+    "knock": {
+     "kind": "text",
+     "ask": "What do people hear who knock too early?",
+     "max": 44
+    },
+    "title": {
+     "kind": "text",
+     "ask": "What is this house called?",
+     "from": "name",
+     "max": 34
+    }
+   }
+  },
+  "people": {
+   "kind": "list",
+   "ask": "Who are your people, and where does each of them live?",
+   "need": true,
+   "max": 24,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "Name",
+      "need": true,
+      "max": 28
+     },
+     "city": {
+      "kind": "text",
+      "label": "In which city? Their window follows its clock",
+      "max": 28
+     },
+     "up": {
+      "kind": "text",
+      "label": "From when to when are they up? 07:00-23:00",
+      "max": 11
+     },
+     "line": {
+      "kind": "text",
+      "label": "What are they mostly doing?",
+      "max": 60
+     },
+     "asleep": {
+      "kind": "text",
+      "label": "And at night?",
+      "max": 44
+     },
+     "tel": {
+      "kind": "text",
+      "label": "A number anybody may ring",
+      "max": 24
+     },
+     "write": {
+      "kind": "text",
+      "label": "Where to write to them",
+      "max": 60
+     },
+     "picture": {
+      "kind": "file",
+      "label": "A picture for the window",
+      "of": "picture"
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "sky": {
+     "kind": "file",
+     "ask": "The sky over your house",
+     "of": "picture",
+     "shape": "2:1"
+    },
+    "wall": {
+     "kind": "file",
+     "ask": "The wall of your house",
+     "of": "picture",
+     "shape": "7:4"
+    },
+    "crown": {
+     "kind": "file",
+     "ask": "The edge under your roof",
+     "of": "picture"
+    },
+    "base": {
+     "kind": "file",
+     "ask": "The foot of your house",
+     "of": "picture"
+    },
+    "w1": {
+     "kind": "file",
+     "ask": "The ground floor window",
+     "of": "picture"
+    },
+    "w2": {
+     "kind": "file",
+     "ask": "The middle window",
+     "of": "picture"
+    },
+    "w3": {
+     "kind": "file",
+     "ask": "The top window",
+     "of": "picture"
+    },
+    "door": {
+     "kind": "file",
+     "ask": "Your front door",
+     "of": "picture"
+    },
+    "cat": {
+     "kind": "file",
+     "ask": "Something on their sill: an animal",
+     "of": "picture"
+    },
+    "scarf": {
+     "kind": "file",
+     "ask": "Something that hangs in the window: a scarf",
+     "of": "picture"
+    },
+    "trophy": {
+     "kind": "file",
+     "ask": "Something on their sill: a prize",
+     "of": "picture"
+    },
+    "succulent": {
+     "kind": "file",
+     "ask": "Something on their sill: a plant that needs nothing",
+     "of": "picture"
+    },
+    "lamp": {
+     "kind": "file",
+     "ask": "Something on their sill: a lamp",
+     "of": "picture"
+    },
+    "kettle": {
+     "kind": "file",
+     "ask": "Something on their sill: a kettle",
+     "of": "picture"
+    },
+    "ukulele": {
+     "kind": "file",
+     "ask": "Something on their sill: something they play",
+     "of": "picture"
+    },
+    "plant": {
+     "kind": "file",
+     "ask": "Something on their sill: a plant",
+     "of": "picture"
+    },
+    "boots": {
+     "kind": "file",
+     "ask": "Something on your own sill",
+     "of": "picture"
+    },
+    "bear": {
+     "kind": "file",
+     "ask": "Something on their sill: something from being small",
+     "of": "picture"
+    },
+    "boombox": {
+     "kind": "file",
+     "ask": "Something on their sill: something loud",
+     "of": "picture"
+    },
+    "football": {
+     "kind": "file",
+     "ask": "Something on their sill: a ball",
+     "of": "picture"
+    },
+    "box": {
+     "kind": "file",
+     "ask": "Something on their sill: a parcel",
+     "of": "picture"
+    },
+    "violin": {
+     "kind": "file",
+     "ask": "Something on their sill: an instrument",
+     "of": "picture"
+    },
+    "laundry": {
+     "kind": "file",
+     "ask": "Something that hangs in the window: washing",
+     "of": "picture"
+    }
+   }
+  }
+ },
+ "starts": [
+  "people"
+ ],
+ "about": [
+  "people",
+  "words/title"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "people",
+   "to": "people",
+   "takes": "list",
+   "least": 1,
+   "most": 24,
+   "map": {
+    "name": "name",
+    "line": "note",
+    "when": "when",
+    "price": "price",
+    "link": "link",
+    "picture": "picture"
+   },
+   "long": {
+    "name": 34,
+    "line": 90,
+    "when": 24,
+    "price": 12
+   }
+  },
+  {
+   "as": "photos",
+   "to": "people",
+   "takes": "pictures",
+   "least": 1,
+   "most": 24,
+   "map": {
+    "picture": "picture",
+    "name": "name"
+   }
+  },
+  {
+   "as": "wall",
+   "to": "pictures/wall",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "sill"
+ ],
+ "ideas": [
+  "A boat harbour where each mooring lamp shows whether that crew is ashore.",
+  "A row of allotment sheds with doors open or shut by who is about today.",
+  "A choir's pigeonholes where each cubby is warm or cold by when its owner can practise."
+ ],
+ "why": "",
+ "bytes": 567140
+}

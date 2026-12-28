@@ -1,0 +1,361 @@
+{
+ "key": "small/the-lift",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "The old lift",
+ "says": "An old lift with a folding gate. Every floor is one thing of yours, its name on a tape beside the button.",
+ "group": "links and menus",
+ "suits": [
+  "photographer",
+  "tattoo studio",
+  "community centre",
+  "band with an album",
+  "travel club",
+  "guest house",
+  "somebody with ten links"
+ ],
+ "job": [
+  "doors to my pages",
+  "the way in"
+ ],
+ "kind": "machine or screen",
+ "mood": [
+  "restless",
+  "cheerful"
+ ],
+ "colour": [
+  "pink",
+  "orange"
+ ],
+ "goes": [
+  "home and family",
+  "the city",
+  "friends"
+ ],
+ "loud": "in between",
+ "era": "1960s",
+ "does": "Press a floor, ride there and look through the gate",
+ "remix": "all",
+ "size": {
+  "narrow": 0.47,
+  "wide": 1.778,
+  "turn": 560,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "sign": {
+     "kind": "text",
+     "ask": "What would a sign at your door say?",
+     "max": 34
+    },
+    "persons": {
+     "kind": "text",
+     "ask": "How many people fit in at your place?",
+     "max": 14
+    },
+    "bride": {
+     "kind": "text",
+     "ask": "And what else would fill it?",
+     "max": 20
+    },
+    "story": {
+     "kind": "long_text",
+     "ask": "What does one hear through your wall? One line for each time",
+     "max": 200,
+     "line": 37,
+     "rows": 7
+    },
+    "oh": {
+     "kind": "text",
+     "ask": "What do people say when it finally works?",
+     "max": 16
+    },
+    "find": {
+     "kind": "text",
+     "ask": "How do you ask somebody what they are looking for?",
+     "max": 24
+    }
+   }
+  },
+  "numbers": {
+   "kind": "group",
+   "fields": {
+    "stop": {
+     "kind": "number",
+     "ask": "At which floor does everybody get stuck? Count from 0",
+     "min": 0,
+     "max": 19
+    }
+   }
+  },
+  "floors": {
+   "kind": "list",
+   "ask": "What would you show somebody, floor by floor? Start with the street",
+   "need": true,
+   "max": 20,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is it?",
+      "need": true,
+      "max": 28
+     },
+     "pic": {
+      "kind": "file",
+      "label": "A picture of it",
+      "of": "picture"
+     },
+     "line": {
+      "kind": "text",
+      "label": "One line about it",
+      "max": 60
+     },
+     "when": {
+      "kind": "text",
+      "label": "When?",
+      "max": 16
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost?",
+      "max": 12
+     },
+     "to": {
+      "kind": "link",
+      "label": "Where does it go?"
+     },
+     "new": {
+      "kind": "date",
+      "label": "The day it last changed"
+     },
+     "off": {
+      "kind": "boolean",
+      "label": "Cross it out?"
+     }
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "stuck": {
+     "kind": "file",
+     "ask": "What is always lying in your way? A picture, cut out",
+     "of": "cut",
+     "shape": "2:5"
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "gate": {
+     "kind": "choice",
+     "ask": "The paint of your gate",
+     "label": "The gate",
+     "options": [
+      {
+       "name": "pic/bars.webp",
+       "label": "Red"
+      },
+      {
+       "name": "pic/bars-green.webp",
+       "label": "Green"
+      }
+     ],
+     "default": "pic/bars.webp"
+    },
+    "sign": {
+     "kind": "choice",
+     "ask": "The colour of your sign",
+     "label": "The sign",
+     "options": [
+      {
+       "name": "pic/sign.webp",
+       "label": "Red"
+      },
+      {
+       "name": "pic/sign-blue.webp",
+       "label": "Blue"
+      }
+     ],
+     "default": "pic/sign.webp"
+    },
+    "wall": {
+     "kind": "choice",
+     "ask": "The wall of your lift",
+     "label": "The wall",
+     "options": [
+      {
+       "name": "pic/wall.webp",
+       "label": "Warm"
+      },
+      {
+       "name": "pic/bluewall.webp",
+       "label": "Blue"
+      }
+     ],
+     "default": "pic/wall.webp"
+    },
+    "dado": {
+     "kind": "choice",
+     "ask": "The paint under the rooms",
+     "label": "The paint under the rooms",
+     "options": [
+      {
+       "name": "pic/dado-set.webp",
+       "label": "Red"
+      },
+      {
+       "name": "pic/dado-blue.webp",
+       "label": "Blue"
+      }
+     ],
+     "default": "pic/dado-set.webp"
+    }
+   }
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "hand": {
+     "kind": "choice",
+     "ask": "Who wrote the names on the tapes?",
+     "label": "The handwriting",
+     "options": [
+      {
+       "name": "zeyada ball",
+       "label": "Ballpoint"
+      },
+      {
+       "name": "annie marker",
+       "label": "Marker"
+      }
+     ],
+     "default": "zeyada ball"
+    }
+   }
+  }
+ },
+ "starts": [
+  "floors"
+ ],
+ "about": [
+  "words/sign",
+  "floors"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "floors",
+   "to": "floors",
+   "takes": "list",
+   "least": 1,
+   "most": 20,
+   "map": {
+    "name": "name",
+    "line": "note",
+    "when": "when",
+    "price": "price",
+    "pic": "picture",
+    "to": {
+     "of": "link",
+     "else": "#"
+    },
+    "off": "off"
+   },
+   "vary": {
+    "pic": [
+     "pic/p0.webp",
+     "pic/p2.webp",
+     "pic/p4.webp",
+     "pic/p3.webp",
+     "pic/p7.webp",
+     "pic/p6.webp",
+     "pic/p9.webp",
+     "pic/p1.webp",
+     "pic/p8.webp",
+     "pic/p5.webp"
+    ]
+   },
+   "long": {
+    "name": 28,
+    "line": 60,
+    "when": 16,
+    "price": 12
+   }
+  },
+  {
+   "as": "links",
+   "to": "floors",
+   "takes": "links",
+   "least": 1,
+   "most": 20,
+   "map": {
+    "name": "name",
+    "line": "note",
+    "to": {
+     "of": "link",
+     "else": "#"
+    }
+   },
+   "vary": {
+    "pic": [
+     "pic/p0.webp",
+     "pic/p2.webp",
+     "pic/p4.webp",
+     "pic/p3.webp",
+     "pic/p7.webp",
+     "pic/p6.webp",
+     "pic/p9.webp",
+     "pic/p1.webp",
+     "pic/p8.webp",
+     "pic/p5.webp"
+    ]
+   },
+   "long": {
+    "name": 28,
+    "line": 60
+   }
+  },
+  {
+   "as": "photos",
+   "to": "floors",
+   "takes": "pictures",
+   "least": 2,
+   "most": 10,
+   "map": {
+    "pic": "picture",
+    "name": "name"
+   }
+  },
+  {
+   "as": "sign",
+   "to": "words/sign",
+   "takes": "text",
+   "long": {
+    "sign": 34
+   }
+  }
+ ],
+ "adds": [],
+ "ideas": [
+  "A paternoster in an old office block: the cabins never stop, and you step off at the page you want as it passes.",
+  "A dumb waiter in a restaurant: each shelf that comes up carries one page as a dish with its ticket.",
+  "A bus conductor's route board: every stop is a page, and the bus always waits at one for somebody running."
+ ],
+ "why": "",
+ "bytes": 871593
+}

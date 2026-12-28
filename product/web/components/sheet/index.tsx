@@ -11,7 +11,7 @@ import {
   type Thing,
   wordsOf,
 } from '@hrizzup/page';
-import { Frame } from '@/components/frame/index.tsx';
+import { Frame } from '@/components/frame/index.ts';
 
 /** The address of each thing's own still, by the thing's id. */
 export type Stills = { [thing: string]: string };

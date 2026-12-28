@@ -20,8 +20,8 @@ export { isCore, isOwn, LIMITS, OWN, type Own, SHEET } from './limits.ts';
 export { ownRecords, SHOWN_FACTS, type ShownFact } from './own.ts';
 export { hasIds, partsOf, pathOf, placeIn, valueAt } from './path.ts';
 export * from './place/index.ts';
-export type { ElementRecord, Field, Fields, ItemField, Recipe, Records } from './record.ts';
-export { type From, fromsIn, isFrom, pourList, resolve } from './resolve.ts';
+export type { Choice, ElementRecord, Field, Fields, Recipe, Records } from './record.ts';
+export { type From, fromsIn, isFrom, resolve } from './resolve.ts';
 export {
   bandId,
   bandSchema,

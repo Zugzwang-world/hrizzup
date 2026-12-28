@@ -1,0 +1,303 @@
+{
+ "key": "small/still-there",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Still there?",
+ "says": "Everything of yours that stands somewhere, along one line drawn by hand. Passers-by say which are still there.",
+ "group": "showing work",
+ "suits": [
+  "mural painter",
+  "neighbourhood that plants trees",
+  "keeper of small free libraries",
+  "bird box club",
+  "sculptor",
+  "street musicians' association",
+  "bench maker",
+  "family that keeps moving house"
+ ],
+ "job": [
+  "my pictures",
+  "what I make"
+ ],
+ "kind": "map",
+ "mood": [
+  "proud",
+  "melancholy"
+ ],
+ "colour": [
+  "white",
+  "black",
+  "many"
+ ],
+ "goes": [
+  "pictures and drawing",
+  "the city",
+  "making things"
+ ],
+ "loud": "quiet",
+ "era": "today",
+ "does": "Follow the line, then say which are still there",
+ "remix": "all",
+ "size": {
+  "page": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "top": {
+     "kind": "text",
+     "ask": "What do you say about all of them together?",
+     "label": "At the top",
+     "from": "line",
+     "max": 60
+    },
+    "sign": {
+     "kind": "text",
+     "ask": "What name do people know you by?",
+     "label": "Your name, under it",
+     "from": "name",
+     "max": 28
+    },
+    "city": {
+     "kind": "text",
+     "ask": "Which town are they in?",
+     "label": "The town",
+     "from": "place",
+     "max": 24
+    },
+    "finder": {
+     "kind": "text",
+     "ask": "What would you like to hear from people who find one?",
+     "label": "What you ask people",
+     "max": 44
+    },
+    "there": {
+     "kind": "text",
+     "ask": "What do you call one that is fine?",
+     "label": "It is fine",
+     "max": 14
+    },
+    "half": {
+     "kind": "text",
+     "ask": "What do you call one that has seen better days?",
+     "label": "It is half fine",
+     "max": 14
+    },
+    "gone": {
+     "kind": "text",
+     "ask": "What do you call one that has gone?",
+     "label": "It is no more",
+     "max": 14
+    },
+    "bus": {
+     "kind": "text",
+     "ask": "Who goes past one of yours every day?",
+     "label": "When somebody stops the bus",
+     "max": 70
+    },
+    "school": {
+     "kind": "text",
+     "ask": "Where is there still room for one more?",
+     "label": "Under the empty one",
+     "max": 40
+    },
+    "next": {
+     "kind": "text",
+     "ask": "What should go there?",
+     "label": "In chalk, on the empty one",
+     "max": 44
+    }
+   }
+  },
+  "walls": {
+   "kind": "list",
+   "ask": "What of yours can people walk past?",
+   "label": "Along the line",
+   "need": true,
+   "max": 48,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is it called?",
+      "need": true,
+      "max": 40
+     },
+     "pic": {
+      "kind": "file",
+      "label": "A picture of it",
+      "of": "picture"
+     },
+     "street": {
+      "kind": "text",
+      "label": "Where does it stand?",
+      "max": 34
+     },
+     "area": {
+      "kind": "text",
+      "label": "Which part of town?",
+      "max": 24
+     },
+     "year": {
+      "kind": "number",
+      "label": "Since which year?",
+      "min": 1000,
+      "max": 2100
+     },
+     "state": {
+      "kind": "choice",
+      "label": "How is it now?",
+      "options": [
+       {
+        "name": "there",
+        "label": "Still there"
+       },
+       {
+        "name": "half",
+        "label": "Half there"
+       },
+       {
+        "name": "gone",
+        "label": "Gone"
+       }
+      ]
+     },
+     "seen": {
+      "kind": "date",
+      "label": "When did you last see it?"
+     },
+     "line": {
+      "kind": "text",
+      "label": "What should people know about it?",
+      "max": 60
+     },
+     "at": {
+      "kind": "text",
+      "label": "Where on the map? (the two numbers a map gives you)",
+      "max": 60
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "blank": {
+     "kind": "file",
+     "ask": "A photograph of an empty wall, box or spot",
+     "of": "picture"
+    }
+   }
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "line": {
+     "kind": "choice",
+     "ask": "Do yours stand along a street or a railway?",
+     "label": "What the line is",
+     "options": [
+      {
+       "name": "street",
+       "label": "A street, with a bus"
+      },
+      {
+       "name": "rails",
+       "label": "A railway, with a handcar"
+      }
+     ],
+     "default": "street"
+    },
+    "hand": {
+     "kind": "choice",
+     "ask": "Which handwriting is yours?",
+     "label": "The handwriting",
+     "options": [
+      {
+       "name": "zeyada",
+       "label": "A black felt pen"
+      },
+      {
+       "name": "annie",
+       "label": "A blue ballpoint"
+      }
+     ],
+     "default": "zeyada"
+    }
+   }
+  }
+ },
+ "starts": [
+  "walls"
+ ],
+ "about": [
+  "words/top",
+  "words/sign",
+  "walls"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "list",
+   "to": "walls",
+   "takes": "list",
+   "least": 1,
+   "most": 48,
+   "map": {
+    "name": "name",
+    "pic": "picture",
+    "line": "note",
+    "when": "when",
+    "price": "price"
+   },
+   "set": {
+    "state": ""
+   },
+   "long": {
+    "name": 40,
+    "line": 60,
+    "when": 20,
+    "price": 10
+   }
+  },
+  {
+   "as": "photos",
+   "to": "walls",
+   "takes": "pictures",
+   "least": 1,
+   "most": 48,
+   "needs": [
+    "picture"
+   ],
+   "map": {
+    "name": "name",
+    "pic": "picture"
+   },
+   "set": {
+    "state": ""
+   },
+   "long": {
+    "name": 40
+   }
+  }
+ ],
+ "adds": [
+  "seen"
+ ],
+ "ideas": [
+  "a hiking path drawn as one line, with every bench somebody built and whether it still has all its boards",
+  "a harbour wall line with the shop signs somebody lettered, and which are freshly painted",
+  "one garden plan line with the trees a family planted, each with when it was last seen in blossom"
+ ],
+ "why": "",
+ "bytes": 829099
+}

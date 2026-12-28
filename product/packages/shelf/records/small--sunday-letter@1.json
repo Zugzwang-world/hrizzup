@@ -1,0 +1,325 @@
+{
+ "key": "small/sunday-letter",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "The Sunday letter",
+ "says": "Your letters lie tied in a bundle. Visitors read any of them and ask for the next one.",
+ "group": "messages",
+ "suits": [
+  "writer",
+  "gardener",
+  "small farm",
+  "parish or temple",
+  "somebody living abroad",
+  "class of children",
+  "coach",
+  "museum or archive"
+ ],
+ "job": [
+  "my words",
+  "write to me"
+ ],
+ "kind": "paper",
+ "mood": [
+  "gentle",
+  "cozy"
+ ],
+ "colour": [
+  "purple",
+  "yellow"
+ ],
+ "goes": [
+  "letters and post",
+  "plants and gardens",
+  "books and writing"
+ ],
+ "loud": "quiet",
+ "era": "today",
+ "does": "Read a letter and ask for the next one",
+ "remix": "all",
+ "size": {
+  "narrow": 0.467,
+  "wide": 1.778,
+  "turn": 700,
+  "least": 320
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "every": {
+   "kind": "choice",
+   "ask": "How often do you write?",
+   "options": [
+    {
+     "name": "free",
+     "label": "when there is something to say"
+    },
+    {
+     "name": "week",
+     "label": "every Sunday"
+    },
+    {
+     "name": "month",
+     "label": "on the first of the month"
+    }
+   ]
+  },
+  "words": {
+   "kind": "group",
+   "fields": {
+    "place": {
+     "kind": "text",
+     "ask": "Where do you write from?",
+     "from": "place",
+     "max": 24
+    },
+    "promise": {
+     "kind": "text",
+     "ask": "What do you promise somebody who gives you their address?",
+     "max": 44
+    },
+    "knots": {
+     "kind": "text",
+     "ask": "How many people get your letters?",
+     "max": 6
+    },
+    "sign": {
+     "kind": "text",
+     "ask": "How do you sign your letters?",
+     "from": "name",
+     "max": 16
+    },
+    "unsent": {
+     "kind": "text",
+     "ask": "There is one you never sent. What stands on it?",
+     "max": 10
+    },
+    "back": {
+     "kind": "text",
+     "ask": "What do you ask people who have read it?",
+     "max": 30
+    },
+    "next": {
+     "kind": "text",
+     "ask": "What will the next one be about?",
+     "max": 40
+    }
+   }
+  },
+  "letters": {
+   "kind": "list",
+   "ask": "What happened lately that you would tell a friend in a letter?",
+   "from": "loves",
+   "need": true,
+   "max": 60,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "title": {
+      "kind": "text",
+      "label": "What it is about",
+      "need": true,
+      "max": 34
+     },
+     "text": {
+      "kind": "long_text",
+      "label": "The letter",
+      "need": true,
+      "max": 900
+     },
+     "when": {
+      "kind": "text",
+      "label": "When was it?",
+      "max": 20
+     },
+     "glued": {
+      "kind": "file",
+      "label": "Something glued in",
+      "of": "picture"
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "hand": {
+   "kind": "choice",
+   "label": "The handwriting",
+   "options": [
+    {
+     "name": "annie",
+     "label": "round and light"
+    },
+    {
+     "name": "zeyada",
+     "label": "quick and slanted"
+    },
+    {
+     "name": "again",
+     "label": "upright, printed"
+    }
+   ]
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "tie": {
+     "kind": "choice",
+     "ask": "What is your bundle tied with: bast or a belt?",
+     "label": "What the bundle is tied with",
+     "options": [
+      {
+       "name": "bast",
+       "label": "string"
+      },
+      {
+       "name": "belt",
+       "label": "a belt"
+      }
+     ],
+     "default": "bast"
+    },
+    "creature": {
+     "kind": "choice",
+     "ask": "Does anything crawl across your table?",
+     "label": "On the table",
+     "options": [
+      {
+       "name": "snail",
+       "label": "a snail"
+      },
+      {
+       "name": "none",
+       "label": "nobody"
+      }
+     ],
+     "default": "snail"
+    },
+    "weather": {
+     "kind": "choice",
+     "ask": "What moves where you write: drops from a glass roof, or snow on a windscreen?",
+     "label": "The weather",
+     "options": [
+      {
+       "name": "drops",
+       "label": "drops from the roof"
+      },
+      {
+       "name": "snow",
+       "label": "snow"
+      },
+      {
+       "name": "none",
+       "label": "none"
+      }
+     ],
+     "default": "drops"
+    },
+    "corner": {
+     "kind": "choice",
+     "ask": "Is there a pot of something in the corner?",
+     "label": "In the corner",
+     "options": [
+      {
+       "name": "pot",
+       "label": "a pot with a cutting"
+      },
+      {
+       "name": "none",
+       "label": "nothing"
+      }
+     ],
+     "default": "pot"
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "ground": {
+     "kind": "choice",
+     "ask": "The table you write at, from above",
+     "label": "Where the letters lie",
+     "options": [
+      {
+       "name": "pic/ground.webp",
+       "label": "a garden table"
+      },
+      {
+       "name": "pic/ground-lorry.webp",
+       "label": "a dashboard in winter"
+      }
+     ]
+    },
+    "envelope": {
+     "kind": "choice",
+     "ask": "An empty envelope of yours",
+     "label": "The new envelope",
+     "options": [
+      {
+       "name": "pic/env-new.webp",
+       "label": "plain"
+      },
+      {
+       "name": "pic/env-air.webp",
+       "label": "air mail"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "starts": [
+  "letters"
+ ],
+ "about": [
+  "letters"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "letters",
+   "to": "letters",
+   "takes": "list",
+   "least": 1,
+   "most": 60,
+   "map": {
+    "title": "name",
+    "text": "note",
+    "when": "when",
+    "foot": "price",
+    "glued": "picture"
+   },
+   "set": {
+    "headed": true
+   },
+   "vary": {
+    "glued": [
+     "weeds",
+     "blade",
+     "flower"
+    ]
+   },
+   "long": {
+    "title": 44,
+    "text": 900,
+    "when": 20,
+    "foot": 20
+   }
+  }
+ ],
+ "adds": [
+  "post",
+  "slips"
+ ],
+ "ideas": [
+  "a shoebox of postcards sent to yourself from every place you lived, turn one over to read it",
+  "a kitchen noticeboard where neighbours pin what they have to give away, and take one note down",
+  "recipe cards in a tin: take the top one home, clip your own behind it"
+ ],
+ "why": "",
+ "bytes": 786534
+}

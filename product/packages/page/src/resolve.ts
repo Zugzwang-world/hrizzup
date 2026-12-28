@@ -1,7 +1,8 @@
+import { pourList, recipeOf } from '@hrizzup/shelf';
 import { isObject, type JsonObject } from './json.ts';
 import { partsOf, valueAt } from './path.ts';
-import type { ElementRecord, Recipe } from './record.ts';
-import type { Item, Json, List, Page, Thing } from './types.ts';
+import type { ElementRecord } from './record.ts';
+import type { Json, List, Page, Thing } from './types.ts';
 
 /** `{ "$from": "lists/l_x1", "as": "board" }`: this value is filled from the page. */
 export type From = { $from: string; as?: string };
@@ -9,23 +10,13 @@ export type From = { $from: string; as?: string };
 export const isFrom = (value: unknown): value is From =>
   isObject(value) && typeof value.$from === 'string';
 
-/** A list as an element's own list, by its recipe. Without one, the items as they are. */
-export function pourList(list: List, recipe?: Recipe): Json[] {
-  if (!recipe) return list.items.map((item) => ({ ...item }) as JsonObject);
-  return list.items.slice(0, recipe.most ?? list.items.length).map((item) => {
-    const out: JsonObject = { id: item.id };
-    for (const [field, how] of Object.entries(recipe.give)) {
-      const value = typeof how === 'string' ? item[how] : given(item, how);
-      if (value !== undefined) out[field] = value;
-    }
-    return out;
-  });
-}
-
-function given(item: Item, how: Exclude<Recipe['give'][string], string>): Json | undefined {
-  const value = item[how.take];
-  if (how.yes === undefined && how.no === undefined) return value;
-  return value ? how.yes : how.no;
+/** A list as an element's own list, by the shelf's recipe. Without one, the items as they are. */
+function poured(list: List, record: ElementRecord | undefined, as: string | undefined): Json[] {
+  const recipe = as === undefined ? undefined : recipeOf(record ?? {}, as);
+  // The shelf hands out what nobody may change; what it pours is made fresh.
+  return recipe
+    ? (pourList(list.items, recipe) as Json[])
+    : list.items.map((item) => ({ ...item }));
 }
 
 /** What a `$from` names: the page's name or line, a fact, a list poured, or one value of a list's item. */
@@ -37,7 +28,7 @@ export function takeFrom(page: Page, from: From, record?: ElementRecord): Json |
   if (root !== 'lists') return undefined;
   if (parts.length === 2) {
     const list = page.lists.find((one) => one.id === id);
-    return list && pourList(list, from.as === undefined ? undefined : record?.recipes?.[from.as]);
+    return list && poured(list, record, from.as);
   }
   return items === 'items' && parts.length > 3 ? valueAt(page, parts) : undefined;
 }

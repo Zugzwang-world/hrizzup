@@ -1,0 +1,310 @@
+{
+ "key": "small/the-pile-by-the-bed",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "The pile by the bed",
+ "says": "Books beside the bed: what is being read, what waits, and the finished ones on the floor to take home.",
+ "group": "collections",
+ "suits": [
+  "reader",
+  "writer with books of their own",
+  "library",
+  "bookshop",
+  "reading circle",
+  "school",
+  "publisher"
+ ],
+ "job": [
+  "what I love",
+  "right now"
+ ],
+ "kind": "object",
+ "mood": [
+  "cozy",
+  "funny"
+ ],
+ "colour": [
+  "green",
+  "orange",
+  "brown"
+ ],
+ "goes": [
+  "books and writing",
+  "night and sleep",
+  "home and family"
+ ],
+ "loud": "quiet",
+ "era": "today",
+ "does": "Pull a book out, take one home, or put one on top",
+ "remix": "all",
+ "size": {
+  "narrow": 0.5,
+  "wide": 1.778,
+  "turn": 700,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "title": {
+     "kind": "text",
+     "ask": "What does it say on the wall: what lies by your bed?",
+     "from": "title",
+     "max": 30
+    },
+    "floor": {
+     "kind": "text",
+     "ask": "What do you tell whoever takes one of the finished ones?",
+     "max": 36
+    },
+    "glasses": {
+     "kind": "text",
+     "ask": "What do you write beside your reading glasses?",
+     "max": 22
+    },
+    "card": {
+     "kind": "text",
+     "ask": "How do you ask people for a book?",
+     "max": 20
+    },
+    "shop": {
+     "kind": "text",
+     "ask": "Which shop or library do your books come from?",
+     "max": 24
+    },
+    "take": {
+     "kind": "text",
+     "ask": "What does somebody press who takes one home?",
+     "max": 16
+    },
+    "send": {
+     "kind": "text",
+     "ask": "And who puts one on your pile?",
+     "max": 22
+    },
+    "early": {
+     "kind": "text",
+     "ask": "Which book should somebody have given you ten years earlier?",
+     "max": 34
+    }
+   }
+  },
+  "books": {
+   "kind": "list",
+   "ask": "Which books lie by your bed, or on your counter? Or which ones did you write?",
+   "need": true,
+   "max": 40,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "title": {
+      "kind": "text",
+      "label": "What is it called?",
+      "need": true,
+      "max": 60
+     },
+     "by": {
+      "kind": "text",
+      "label": "Who wrote it?",
+      "max": 32
+     },
+     "line": {
+      "kind": "text",
+      "label": "What do you say about it?",
+      "max": 90
+     },
+     "state": {
+      "kind": "choice",
+      "label": "How far are you?",
+      "options": [
+       {
+        "name": "reading",
+        "label": "I am reading it"
+       },
+       {
+        "name": "waiting",
+        "label": "it is waiting"
+       },
+       {
+        "name": "read",
+        "label": "I have read it: take it"
+       },
+       {
+        "name": "stopped",
+        "label": "I gave up"
+       },
+       {
+        "name": "under",
+        "label": "under the bed. nobody knows"
+       }
+      ]
+     },
+     "pages": {
+      "kind": "number",
+      "label": "How many pages does it have?"
+     },
+     "at": {
+      "kind": "number",
+      "label": "Which page are you on?"
+     },
+     "for": {
+      "kind": "text",
+      "label": "Who would you give it to? somebody who …",
+      "max": 40
+     },
+     "passage": {
+      "kind": "long_text",
+      "label": "A few lines from it that you like",
+      "max": 500
+     },
+     "pic": {
+      "kind": "file",
+      "label": "A photograph: its cover, or what is in it",
+      "of": "picture"
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost, if you sell it?",
+      "max": 14
+     },
+     "link": {
+      "kind": "link",
+      "label": "Where is there more about it?"
+     },
+     "colour": {
+      "kind": "colour",
+      "label": "What colour is it?"
+     }
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "spare": {
+     "kind": "file",
+     "ask": "One small thing that lies on your pillow",
+     "of": "cut",
+     "shape": "3:1"
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "wall": {
+     "kind": "file",
+     "ask": "Your wall",
+     "of": "picture",
+     "shape": "1:1"
+    }
+   }
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "hand": {
+     "kind": "choice",
+     "label": "The handwriting",
+     "options": [
+      {
+       "name": "zeyada",
+       "label": "quick"
+      },
+      {
+       "name": "cedar",
+       "label": "small"
+      },
+      {
+       "name": "again",
+       "label": "round"
+      }
+     ],
+     "default": "zeyada"
+    }
+   }
+  }
+ },
+ "starts": [
+  "books",
+  "words/title"
+ ],
+ "about": [
+  "words/title",
+  "books"
+ ],
+ "bound": [
+  "books",
+  "reading",
+  "writing"
+ ],
+ "recipes": [
+  {
+   "as": "books",
+   "to": "books",
+   "takes": "list",
+   "least": 1,
+   "most": 40,
+   "map": {
+    "title": "name",
+    "line": "note",
+    "pic": "picture",
+    "when": "when",
+    "price": "price",
+    "link": "link"
+   },
+   "long": {
+    "title": 60,
+    "line": 90
+   }
+  },
+  {
+   "as": "covers",
+   "to": "books",
+   "takes": "pictures",
+   "least": 1,
+   "most": 40,
+   "map": {
+    "title": "name",
+    "line": "note",
+    "pic": "picture"
+   },
+   "long": {
+    "title": 60,
+    "line": 90
+   }
+  },
+  {
+   "as": "title",
+   "to": "words/title",
+   "takes": "text",
+   "long": {
+    "title": 30
+   }
+  },
+  {
+   "as": "wall",
+   "to": "pictures/wall",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "offered",
+  "moves"
+ ],
+ "ideas": [
+  "a shelf of records, each as thick as its sleeve, with the one on the turntable lying out",
+  "a kitchen pile of recipe books, the stained page falling open where she cooks",
+  "a mechanic's bench with manuals, a greasy finger marking the page of the current job"
+ ],
+ "why": "",
+ "bytes": 543296
+}

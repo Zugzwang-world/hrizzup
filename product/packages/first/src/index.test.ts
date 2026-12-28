@@ -1,5 +1,5 @@
 import { answersSchema, fit as check, textOf } from '@hrizzup/page';
-import { shelf } from '@hrizzup/shelf';
+import { shelf } from '@hrizzup/shelf/all';
 import { expect, it } from 'vitest';
 import { firstPages, type Given, runWay, type Way, ways } from './index.ts';
 

@@ -1,0 +1,273 @@
+{
+ "key": "small/tune-it-first",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Tune it first",
+ "says": "Tune your guitar by this one, string by string, then play the song on the sheet with it.",
+ "group": "music",
+ "suits": [
+  "guitar teacher",
+  "songwriter",
+  "scout group",
+  "church band",
+  "school choir",
+  "busker",
+  "campsite"
+ ],
+ "job": [
+  "my music",
+  "what I make"
+ ],
+ "kind": "player",
+ "mood": [
+  "gentle",
+  "proud"
+ ],
+ "colour": [
+  "brown",
+  "red"
+ ],
+ "goes": [
+  "music",
+  "school",
+  "night and sleep"
+ ],
+ "loud": "in between",
+ "era": "1960s",
+ "does": "Tune their guitar and play along",
+ "remix": "all",
+ "size": {
+  "narrow": 0.467,
+  "wide": 1.778,
+  "turn": 560
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "sign": {
+     "kind": "text",
+     "ask": "What do you tell everybody before they play a note?",
+     "max": 22
+    },
+    "up": {
+     "kind": "text",
+     "ask": "What do you say when a string is too low?",
+     "max": 28
+    },
+    "down": {
+     "kind": "text",
+     "ask": "And when it is too high?",
+     "max": 28
+    },
+    "ok": {
+     "kind": "text",
+     "ask": "What do you say when it is right?",
+     "max": 28
+    },
+    "broke": {
+     "kind": "text",
+     "ask": "What do you say when a string snaps?",
+     "max": 44
+    },
+    "folder": {
+     "kind": "text",
+     "ask": "What do you call your other songs?",
+     "max": 16
+    },
+    "bring": {
+     "kind": "text",
+     "ask": "What should they bring next time?",
+     "max": 70
+    },
+    "coming": {
+     "kind": "text",
+     "ask": "How do you ask who is coming?",
+     "max": 26
+    },
+    "mine": {
+     "kind": "long_text",
+     "ask": "Which one can you still play, after all these years?",
+     "max": 90
+    },
+    "found": {
+     "kind": "text",
+     "ask": "What is written inside your instrument?",
+     "max": 48
+    }
+   }
+  },
+  "numbers": {
+   "kind": "group",
+   "fields": {
+    "day": {
+     "kind": "choice",
+     "ask": "Which weekday is the lesson? 0 is Sunday, 4 is Thursday",
+     "label": "When do you play together? On",
+     "options": [
+      {
+       "name": "1",
+       "label": "Monday"
+      },
+      {
+       "name": "2",
+       "label": "Tuesday"
+      },
+      {
+       "name": "3",
+       "label": "Wednesday"
+      },
+      {
+       "name": "4",
+       "label": "Thursday"
+      },
+      {
+       "name": "5",
+       "label": "Friday"
+      },
+      {
+       "name": "6",
+       "label": "Saturday"
+      },
+      {
+       "name": "0",
+       "label": "Sunday"
+      }
+     ]
+    },
+    "hour": {
+     "kind": "number",
+     "ask": "At what hour? 18.5 is half past six",
+     "label": "At what hour? 18.5 is half past six",
+     "min": 0,
+     "max": 23.75
+    }
+   }
+  },
+  "songs": {
+   "kind": "list",
+   "ask": "Which songs do you play, or teach?",
+   "need": true,
+   "max": 40,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "title": {
+      "kind": "text",
+      "label": "What is it called?",
+      "need": true,
+      "max": 34
+     },
+     "text": {
+      "kind": "long_text",
+      "label": "Its words, each chord in brackets where it changes: Oh when the [G]saints",
+      "max": 900
+     },
+     "line": {
+      "kind": "text",
+      "label": "What do you say about it?",
+      "max": 60
+     },
+     "sub": {
+      "kind": "text",
+      "label": "Whose version is it?",
+      "max": 34
+     },
+     "for": {
+      "kind": "text",
+      "label": "Who is it for?",
+      "max": 24
+     },
+     "week": {
+      "kind": "number",
+      "label": "For which week? The highest lies on top",
+      "min": 1,
+      "max": 99
+     },
+     "pace": {
+      "kind": "text",
+      "label": "How does it go? like walking",
+      "max": 34
+     },
+     "bpm": {
+      "kind": "number",
+      "label": "Beats in a minute",
+      "min": 30,
+      "max": 220
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "friend": {
+     "kind": "file",
+     "ask": "Something of yours that lies on the table",
+     "of": "picture",
+     "shape": "4:3"
+    }
+   }
+  }
+ },
+ "starts": [
+  "songs"
+ ],
+ "about": [
+  "words/sign",
+  "songs"
+ ],
+ "bound": [
+  "music",
+  "songs",
+  "singing",
+  "guitar"
+ ],
+ "recipes": [
+  {
+   "as": "songs",
+   "to": "songs",
+   "takes": "list",
+   "least": 1,
+   "most": 40,
+   "map": {
+    "title": "name",
+    "line": "note"
+   },
+   "long": {
+    "title": 34,
+    "line": 60
+   }
+  },
+  {
+   "as": "strap",
+   "to": "words/sign",
+   "takes": "text",
+   "long": {
+    "sign": 22
+   }
+  },
+  {
+   "as": "thing",
+   "to": "pictures/friend",
+   "takes": "cut"
+  }
+ ],
+ "adds": [
+  "coming"
+ ],
+ "ideas": [
+  "a kitchen piano with one key taped, for a choir's warm-up notes",
+  "a wall of bicycle bells that a club tunes to each other",
+  "a shelf of jars a cook taps to check what is full"
+ ],
+ "why": "",
+ "bytes": 528947
+}

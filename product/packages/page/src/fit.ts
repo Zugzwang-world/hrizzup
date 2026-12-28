@@ -8,7 +8,7 @@ import { fromsIn, isFrom, resolve } from './resolve.ts';
 import { fileId, linkTo, pageSchema } from './schema.ts';
 import { filesOf } from './shown.ts';
 import type { By, Json, Page, Thing } from './types.ts';
-import { nameOf, recordOf } from './words.ts';
+import { every, nameOf, partsIn, recordOf } from './words.ts';
 
 export type FitCode =
   | 'shape'
@@ -311,7 +311,7 @@ export function isEmpty(page: Page, thing: Thing, shelf: Records): boolean {
   const record = recordOf(thing, shelf);
   if (!record?.starts?.length) return false;
   const fill = resolve(page, thing, record);
-  return record.starts.some((name) => holdsNothing(isObject(fill) ? fill[name] : undefined));
+  return record.starts.some((path) => every(fill, partsIn(path)).every(holdsNothing));
 }
 
 const emptyFit = (thing: Thing, shelf: Records): Fit =>

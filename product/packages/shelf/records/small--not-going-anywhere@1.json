@@ -1,0 +1,265 @@
+{
+ "key": "small/not-going-anywhere",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Not going anywhere",
+ "says": "A parked car at night with your discs on the seat. Press one and the radio takes it; the hazard lights clap.",
+ "group": "music",
+ "suits": [
+  "singer or band",
+  "choir",
+  "DJ",
+  "podcast",
+  "language teacher with lessons to hear",
+  "somebody who still makes mixtapes",
+  "storyteller",
+  "radio club"
+ ],
+ "job": [
+  "my music",
+  "what I love"
+ ],
+ "kind": "player",
+ "mood": [
+  "gentle",
+  "restless"
+ ],
+ "colour": [
+  "black",
+  "teal",
+  "orange"
+ ],
+ "goes": [
+  "night and sleep",
+  "home and family",
+  "travel and roads"
+ ],
+ "loud": "in between",
+ "era": "2000s",
+ "does": "Press a disc, then clap",
+ "remix": "all",
+ "size": {
+  "narrow": 0.5,
+  "wide": 1.778,
+  "turn": 700,
+  "least": 320,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "km": {
+     "kind": "text",
+     "ask": "How far have you come?",
+     "max": 14
+    },
+    "clock": {
+     "kind": "text",
+     "ask": "At what time of night are you at your best?",
+     "max": 5
+    },
+    "no": {
+     "kind": "text",
+     "ask": "What is your word for “not now”?",
+     "max": 12
+    },
+    "why": {
+     "kind": "text",
+     "ask": "Who must not be woken where you are?",
+     "max": 22
+    },
+    "rest": {
+     "kind": "text",
+     "ask": "What do you call your older things?",
+     "max": 14
+    },
+    "blank": {
+     "kind": "text",
+     "ask": "Which song do you sing only where nobody hears you?",
+     "max": 44
+    }
+   }
+  },
+  "discs": {
+   "kind": "list",
+   "ask": "What should somebody hear first, sitting next to you?",
+   "from": "asked",
+   "need": true,
+   "max": 40,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "t": {
+      "kind": "text",
+      "label": "What it is",
+      "need": true,
+      "max": 44
+     },
+     "who": {
+      "kind": "text",
+      "label": "Who sings, plays or talks?",
+      "max": 26
+     },
+     "song": {
+      "kind": "file",
+      "label": "The recording",
+      "of": "sound"
+     },
+     "link": {
+      "kind": "link",
+      "label": "Or where to hear it"
+     },
+     "say": {
+      "kind": "text",
+      "label": "A few words about it",
+      "max": 90
+     },
+     "when": {
+      "kind": "text",
+      "label": "When is it from?",
+      "max": 20
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost?",
+      "max": 14
+     },
+     "photo": {
+      "kind": "file",
+      "label": "A picture to print on it",
+      "of": "picture"
+     }
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "visor": {
+     "kind": "file",
+     "ask": "Which picture would you tape to your dashboard?",
+     "of": "picture",
+     "shape": "7:8"
+    }
+   }
+  }
+ },
+ "look": {
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "hand": {
+     "kind": "choice",
+     "ask": "Whose handwriting is on the discs?",
+     "label": "Written on the discs",
+     "options": [
+      {
+       "name": "annie",
+       "label": "in capitals and quick"
+      },
+      {
+       "name": "zeyada",
+       "label": "thin and joined"
+      }
+     ],
+     "default": "annie"
+    },
+    "light": {
+     "kind": "choice",
+     "ask": "Night or day when you sit there?",
+     "label": "When you sit there",
+     "options": [
+      {
+       "name": "night",
+       "label": "at night, a window lights up"
+      },
+      {
+       "name": "day",
+       "label": "by day, a dog answers"
+      }
+     ],
+     "default": "night"
+    },
+    "mirror": {
+     "kind": "choice",
+     "ask": "Does something of yours hang from the mirror?",
+     "label": "On the mirror",
+     "options": [
+      {
+       "name": "watch",
+       "label": "an old watch"
+      },
+      {
+       "name": "nothing",
+       "label": "nothing"
+      }
+     ],
+     "default": "watch"
+    }
+   }
+  }
+ },
+ "starts": [
+  "discs"
+ ],
+ "about": [
+  "discs"
+ ],
+ "bound": [
+  "music",
+  "song",
+  "singing",
+  "band",
+  "choir",
+  "DJ",
+  "mixtape",
+  "podcast",
+  "radio",
+  "audio lesson",
+  "story to listen to"
+ ],
+ "recipes": [
+  {
+   "as": "discs",
+   "to": "discs",
+   "takes": "list",
+   "least": 1,
+   "most": 40,
+   "map": {
+    "t": "name",
+    "say": "note",
+    "when": "when",
+    "price": "price",
+    "photo": "picture",
+    "link": "link"
+   },
+   "long": {
+    "t": 44,
+    "say": 90,
+    "when": 20,
+    "price": 14
+   }
+  },
+  {
+   "as": "visor",
+   "to": "pictures/visor",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "claps"
+ ],
+ "ideas": [
+  "the same count of claps on a boat's mooring light, for somebody who practises the fiddle on the water",
+  "a lit kitchen window where the dishes play the recipes of a grandmother",
+  "a bathroom radio with shower songs, applause in steam on the mirror"
+ ],
+ "why": "",
+ "bytes": 949682
+}

@@ -1,0 +1,394 @@
+{
+ "key": "small/how-are-we-related",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "How are we related?",
+ "says": "Everybody's hat hangs on the stairs. Press two of them and read how the two are related.",
+ "group": "collections",
+ "suits": [
+  "family",
+  "family reunion",
+  "family history group",
+  "dog breeder",
+  "school project",
+  "stable",
+  "wedding party"
+ ],
+ "job": [
+  "who I am",
+  "what I love"
+ ],
+ "kind": "wall or shelf",
+ "mood": [
+  "funny",
+  "proud"
+ ],
+ "colour": [
+  "green",
+  "brown",
+  "many"
+ ],
+ "goes": [
+  "home and family",
+  "clothes and beauty",
+  "holidays and parties"
+ ],
+ "loud": "quiet",
+ "era": "no time",
+ "does": "Press two hats and see how they are related",
+ "remix": "all",
+ "size": {
+  "narrow": 0.52,
+  "wide": 1.778,
+  "turn": 700,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "title": {
+     "kind": "text",
+     "ask": "What is your family called?",
+     "from": "name",
+     "max": 18
+    },
+    "sub": {
+     "kind": "text",
+     "ask": "Where do you all meet, and when?",
+     "from": "line",
+     "max": 44
+    },
+    "marks": {
+     "kind": "text",
+     "ask": "Whose heights are pencilled on the wall? One on each line",
+     "max": 90,
+     "line": 22,
+     "rows": 4
+    },
+    "dance": {
+     "kind": "text",
+     "ask": "What do you say when two are only distantly related?",
+     "max": 26
+    },
+    "close": {
+     "kind": "text",
+     "ask": "And when they are very close?",
+     "max": 26
+    },
+    "married": {
+     "kind": "text",
+     "ask": "And when they are married?",
+     "max": 26
+    },
+    "twice": {
+     "kind": "text",
+     "ask": "And when two are related twice?",
+     "max": 28,
+     "line": 15,
+     "rows": 2
+    },
+    "none": {
+     "kind": "text",
+     "ask": "And when they are not related at all?",
+     "max": 24
+    },
+    "guest": {
+     "kind": "text",
+     "ask": "Who counts as family without being related at all?",
+     "max": 40
+    }
+   }
+  },
+  "people": {
+   "kind": "list",
+   "ask": "Who belongs to the family?",
+   "need": true,
+   "max": 60,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "Name",
+      "need": true,
+      "max": 24
+     },
+     "s": {
+      "kind": "choice",
+      "label": "She, he or they",
+      "options": [
+       {
+        "name": "she",
+        "label": "she"
+       },
+       {
+        "name": "he",
+        "label": "he"
+       },
+       {
+        "name": "they",
+        "label": "they"
+       }
+      ]
+     },
+     "born": {
+      "kind": "number",
+      "label": "Born in",
+      "min": 1000,
+      "max": 2100
+     },
+     "parents": {
+      "kind": "list",
+      "label": "Child of whom?",
+      "max": 2,
+      "of": {
+       "kind": "text",
+       "max": 24
+      }
+     },
+     "with": {
+      "kind": "text",
+      "label": "Married to whom?",
+      "max": 24
+     },
+     "line": {
+      "kind": "text",
+      "label": "One line about them",
+      "max": 60
+     },
+     "was": {
+      "kind": "text",
+      "label": "Whose hat was it before?",
+      "max": 40
+     },
+     "hat": {
+      "kind": "choice",
+      "label": "Their hat",
+      "options": [
+       {
+        "name": "straw",
+        "label": "straw hat"
+       },
+       {
+        "name": "bowler",
+        "label": "bowler"
+       },
+       {
+        "name": "fedora",
+        "label": "summer hat"
+       },
+       {
+        "name": "brimhat",
+        "label": "hat with a brim"
+       },
+       {
+        "name": "flatcap",
+        "label": "flat cap"
+       },
+       {
+        "name": "newsboy",
+        "label": "black cap"
+       },
+       {
+        "name": "orangecap",
+        "label": "orange cap"
+       },
+       {
+        "name": "police",
+        "label": "uniform cap"
+       },
+       {
+        "name": "cloche",
+        "label": "cloche"
+       },
+       {
+        "name": "beret",
+        "label": "beret"
+       },
+       {
+        "name": "velveteen",
+        "label": "pink velvet hat"
+       },
+       {
+        "name": "feather",
+        "label": "feathers"
+       },
+       {
+        "name": "sequin",
+        "label": "sequins"
+       },
+       {
+        "name": "bathing",
+        "label": "bathing cap"
+       },
+       {
+        "name": "redbeanie",
+        "label": "red woollen hat"
+       },
+       {
+        "name": "yellowbeanie",
+        "label": "yellow woollen hat"
+       },
+       {
+        "name": "maroonbeanie",
+        "label": "dark red woollen hat"
+       },
+       {
+        "name": "creambeanie",
+        "label": "white woollen hat"
+       },
+       {
+        "name": "pombeanie",
+        "label": "woollen hat with a bobble"
+       },
+       {
+        "name": "trapper",
+        "label": "hat with ear flaps"
+       },
+       {
+        "name": "muffs",
+        "label": "ear muffs"
+       },
+       {
+        "name": "cat",
+        "label": "hat with a cat"
+       },
+       {
+        "name": "bear",
+        "label": "hat with a bear"
+       },
+       {
+        "name": "crown",
+        "label": "paper crown"
+       },
+       {
+        "name": "lacecap",
+        "label": "lace cap"
+       },
+       {
+        "name": "oldcap",
+        "label": "embroidered cap"
+       },
+       {
+        "name": "sunbaby",
+        "label": "baby's sun hat"
+       },
+       {
+        "name": "none",
+        "label": "no hat, an empty nail"
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "wall": {
+     "kind": "file",
+     "ask": "Your own wall",
+     "of": "picture"
+    }
+   }
+  }
+ },
+ "starts": [
+  "people",
+  "words/title"
+ ],
+ "about": [
+  "words/title",
+  "words/sub",
+  "people"
+ ],
+ "bound": [
+  "family",
+  "family history",
+  "breeding and pedigrees"
+ ],
+ "recipes": [
+  {
+   "as": "people",
+   "to": "people",
+   "takes": "list",
+   "least": 2,
+   "most": 60,
+   "map": {
+    "name": "name",
+    "line": "note",
+    "born": {
+     "of": "when",
+     "as": "number"
+    },
+    "hat": "picture"
+   },
+   "long": {
+    "name": 24,
+    "line": 60
+   },
+   "vary": {
+    "hat": [
+     "straw",
+     "redbeanie",
+     "bowler",
+     "cloche",
+     "orangecap",
+     "beret",
+     "yellowbeanie",
+     "fedora",
+     "velveteen",
+     "flatcap",
+     "cat",
+     "brimhat",
+     "trapper",
+     "feather",
+     "maroonbeanie",
+     "newsboy",
+     "pombeanie",
+     "crown"
+    ]
+   }
+  },
+  {
+   "as": "title",
+   "to": "words/title",
+   "takes": "text",
+   "long": {
+    "title": 18
+   }
+  },
+  {
+   "as": "meeting",
+   "to": "words/sub",
+   "takes": "text",
+   "long": {
+    "sub": 44
+   }
+  },
+  {
+   "as": "wall",
+   "to": "pictures/wall",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "born",
+  "lines"
+ ],
+ "ideas": [
+  "a shoe rack by the door where everybody's shoes are walked into pairs",
+  "a kitchen wall of mugs, one for each flatmate, and a string shows who owes whom the next tea",
+  "a bike shed where each bicycle has its owner's bell, and the thread shows who lent what to whom"
+ ],
+ "why": "",
+ "bytes": 781563
+}

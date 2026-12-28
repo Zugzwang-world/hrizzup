@@ -1,0 +1,269 @@
+{
+ "key": "small/one-of-each",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "One of each",
+ "says": "A sheet of drawings, each one made once only. A visitor lays one on skin, presses it down and asks for a day.",
+ "group": "selling",
+ "suits": [
+  "tattooist",
+  "henna painter",
+  "illustrator",
+  "print maker",
+  "face painter at a school fair",
+  "sign painter",
+  "embroiderer",
+  "tattoo convention"
+ ],
+ "job": [
+  "what I make"
+ ],
+ "kind": "paper",
+ "mood": [
+  "proud",
+  "loud"
+ ],
+ "colour": [
+  "purple",
+  "red",
+  "black"
+ ],
+ "goes": [
+  "clothes and beauty",
+  "pictures and drawing",
+  "work and trade"
+ ],
+ "loud": "in between",
+ "era": "today",
+ "does": "Try one on, and say which day you want it",
+ "remix": "all",
+ "size": {
+  "narrow": 0.4667,
+  "wide": 1.778,
+  "turn": 640
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "money": {
+   "kind": "text",
+   "ask": "What do you count in?",
+   "label": "Your money",
+   "max": 10
+  },
+  "words": {
+   "kind": "group",
+   "fields": {
+    "top": {
+     "kind": "text",
+     "ask": "What stands at the top of your sheet?",
+     "label": "The top of the sheet ({month} fills itself in)",
+     "max": 58
+    },
+    "never": {
+     "kind": "text",
+     "ask": "What would you never make for anybody?",
+     "label": "Never",
+     "max": 44
+    },
+    "pad": {
+     "kind": "text",
+     "ask": "What do you say to somebody who is still thinking about it?",
+     "label": "On the practice skin",
+     "max": 40
+    },
+    "rule": {
+     "kind": "text",
+     "ask": "What is the rule in your room?",
+     "label": "The rule",
+     "max": 28
+    },
+    "chair": {
+     "kind": "text",
+     "ask": "What would you never sell?",
+     "label": "Right at the bottom",
+     "max": 18
+    }
+   }
+  },
+  "designs": {
+   "kind": "list",
+   "ask": "Which drawings would you make once, for one person?",
+   "label": "On the sheet",
+   "need": true,
+   "max": 47,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is it?",
+      "need": true,
+      "max": 28
+     },
+     "pic": {
+      "kind": "file",
+      "label": "The drawing, black on white",
+      "of": "picture"
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost?",
+      "max": 10
+     },
+     "hours": {
+      "kind": "number",
+      "label": "How many hours does it take?",
+      "min": 0,
+      "max": 40
+     },
+     "note": {
+      "kind": "text",
+      "label": "What should people know about it?",
+      "max": 60
+     },
+     "who": {
+      "kind": "text",
+      "label": "Gone already? To whom?",
+      "max": 26
+     }
+    }
+   }
+  },
+  "last": {
+   "kind": "list",
+   "ask": "Which ones are gone already?",
+   "label": "On the sheet underneath",
+   "max": 16,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is it?",
+      "need": true,
+      "max": 28
+     },
+     "pic": {
+      "kind": "file",
+      "label": "The drawing, black on white",
+      "of": "picture"
+     },
+     "who": {
+      "kind": "text",
+      "label": "Who has it now?",
+      "max": 26
+     }
+    }
+   }
+  },
+  "look": {
+   "kind": "group",
+   "fields": {
+    "ink": {
+     "kind": "text",
+     "max": 12
+    },
+    "paint": {
+     "kind": "text",
+     "max": 12
+    },
+    "round": {
+     "kind": "number"
+    },
+    "closed": {
+     "kind": "list",
+     "max": 12,
+     "of": {
+      "kind": "text",
+      "max": 80
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "skin": {
+     "kind": "file",
+     "ask": "What do you practise on?",
+     "of": "picture",
+     "shape": "39:32"
+    }
+   }
+  }
+ },
+ "starts": [
+  "designs"
+ ],
+ "about": [
+  "words/top",
+  "words/rule",
+  "designs"
+ ],
+ "bound": [
+  "tattooing",
+  "henna",
+  "drawing",
+  "illustration",
+  "print making"
+ ],
+ "recipes": [
+  {
+   "as": "list",
+   "to": "designs",
+   "takes": "list",
+   "least": 1,
+   "most": 47,
+   "map": {
+    "name": "name",
+    "pic": "picture",
+    "price": "price",
+    "note": "note"
+   },
+   "set": {
+    "named": true
+   },
+   "long": {
+    "name": 28,
+    "price": 10,
+    "note": 60
+   }
+  },
+  {
+   "as": "photos",
+   "to": "designs",
+   "takes": "pictures",
+   "least": 1,
+   "most": 47,
+   "needs": [
+    "picture"
+   ],
+   "map": {
+    "name": {
+     "of": "name",
+     "else": "this one"
+    },
+    "pic": "picture"
+   },
+   "long": {
+    "name": 28
+   }
+  }
+ ],
+ "adds": [
+  "book"
+ ],
+ "ideas": [
+  "a sign painter's sheet of lettering styles: lay your shop's name over a photograph of your own window, and each style is painted once",
+  "a cake maker's tray of sugar decorations, one of each: set one on a bare cake and claim your Saturday",
+  "a cobbler's board of tooled leather patches: hold one against a photograph of your own bag before it is stitched on"
+ ],
+ "why": "",
+ "bytes": 598164
+}

@@ -1,0 +1,346 @@
+{
+ "key": "small/the-empty-slots",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "The empty slots",
+ "says": "A velvet case for all you have, with empty hollows for what is still missing. Somebody may have it.",
+ "group": "collections",
+ "suits": [
+  "collector",
+  "museum",
+  "football team with a place free",
+  "choir looking for a tenor",
+  "small company that is hiring",
+  "record shop",
+  "family photographs"
+ ],
+ "job": [
+  "my shelf",
+  "what I love"
+ ],
+ "kind": "box or drawer",
+ "mood": [
+  "proud",
+  "secretive"
+ ],
+ "colour": [
+  "purple",
+  "white"
+ ],
+ "goes": [
+  "collecting",
+  "travel and roads",
+  "food and drink"
+ ],
+ "loud": "quiet",
+ "era": "before 1900",
+ "does": "Take one out, or press a hollow and say you have it",
+ "remix": "all",
+ "size": {
+  "narrow": 0.467,
+  "wide": 1.778,
+  "turn": 700,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "lid": {
+     "kind": "text",
+     "ask": "What is in this case? {have} and {all} count by themselves",
+     "from": "title",
+     "max": 56
+    },
+    "secret": {
+     "kind": "text",
+     "ask": "What do you miss, and look for without telling anybody?",
+     "max": 60
+    },
+    "reply": {
+     "kind": "text",
+     "ask": "What does somebody write at the top when they have one of yours?",
+     "max": 34
+    },
+    "send": {
+     "kind": "text",
+     "ask": "What does the stamp say that sends it?",
+     "max": 24
+    },
+    "double": {
+     "kind": "text",
+     "ask": "And what do you say about the ones you have twice?",
+     "max": 40
+    },
+    "take": {
+     "kind": "text",
+     "ask": "What does somebody say who would like one?",
+     "max": 20
+    },
+    "under": {
+     "kind": "text",
+     "ask": "What is under there that does not belong, and why is it there?",
+     "max": 60,
+     "line": 22,
+     "rows": 2
+    }
+   }
+  },
+  "things": {
+   "kind": "list",
+   "ask": "What do you have, and what does each one mean to you?",
+   "need": true,
+   "max": 60,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is it, or who?",
+      "need": true,
+      "max": 32
+     },
+     "line": {
+      "kind": "text",
+      "label": "What do you say when you show it?",
+      "max": 90
+     },
+     "pic": {
+      "kind": "file",
+      "label": "A photograph of it",
+      "of": "picture"
+     },
+     "year": {
+      "kind": "text",
+      "label": "Which year, or when?",
+      "max": 14
+     },
+     "how": {
+      "kind": "text",
+      "label": "How did it come to you?",
+      "max": 28
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost, if it does?",
+      "max": 16
+     },
+     "state": {
+      "kind": "choice",
+      "label": "Is it here?",
+      "options": [
+       {
+        "name": "have",
+        "label": "yes"
+       },
+       {
+        "name": "twice",
+        "label": "yes, twice: somebody may have one"
+       },
+       {
+        "name": "wanted",
+        "label": "no, I am looking for it"
+       },
+       {
+        "name": "promised",
+        "label": "not yet, but it is promised"
+       }
+      ]
+     },
+     "link": {
+      "kind": "link",
+      "label": "Where is there more about it?"
+     }
+    }
+   }
+  },
+  "wanted": {
+   "kind": "list",
+   "ask": "What is still missing? Who are you still looking for?",
+   "max": 12,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What, or who?",
+      "need": true,
+      "max": 32
+     },
+     "line": {
+      "kind": "text",
+      "label": "How would somebody recognise it?",
+      "max": 90
+     },
+     "since": {
+      "kind": "number",
+      "label": "Looking since which year?"
+     },
+     "give": {
+      "kind": "text",
+      "label": "What do you give for it?",
+      "max": 40
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "rim": {
+     "kind": "file",
+     "ask": "The outside of the case",
+     "of": "picture"
+    },
+    "lining": {
+     "kind": "file",
+     "ask": "What it is lined with",
+     "of": "picture"
+    },
+    "lid": {
+     "kind": "file",
+     "ask": "Inside the lid",
+     "of": "picture"
+    },
+    "table": {
+     "kind": "file",
+     "ask": "What it lies on",
+     "of": "picture"
+    }
+   }
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "hand": {
+     "kind": "choice",
+     "ask": "Whose handwriting is on the labels?",
+     "label": "The handwriting",
+     "options": [
+      {
+       "name": "annie",
+       "label": "round"
+      },
+      {
+       "name": "zeyada",
+       "label": "quick"
+      }
+     ],
+     "default": "annie"
+    },
+    "title": {
+     "kind": "choice",
+     "label": "The words in the lid",
+     "options": [
+      {
+       "name": "hand",
+       "label": "by hand"
+      },
+      {
+       "name": "strip",
+       "label": "on punched tape"
+      }
+     ],
+     "default": "hand"
+    },
+    "ink": {
+     "kind": "colour",
+     "label": "The ink",
+     "default": "#4a2a12"
+    }
+   }
+  }
+ },
+ "starts": [
+  "things",
+  "words/lid"
+ ],
+ "about": [
+  "words/lid",
+  "things",
+  "wanted"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "things",
+   "to": "things",
+   "takes": "list",
+   "least": 1,
+   "most": 60,
+   "map": {
+    "name": "name",
+    "line": "note",
+    "pic": "picture",
+    "year": "when",
+    "price": "price",
+    "link": "link"
+   },
+   "long": {
+    "name": 32,
+    "line": 90,
+    "year": 14
+   }
+  },
+  {
+   "as": "photographs",
+   "to": "things",
+   "takes": "pictures",
+   "least": 1,
+   "most": 60,
+   "map": {
+    "name": "name",
+    "pic": "picture",
+    "line": "note"
+   },
+   "long": {
+    "name": 32
+   }
+  },
+  {
+   "as": "wanted",
+   "to": "wanted",
+   "takes": "list",
+   "least": 1,
+   "most": 12,
+   "map": {
+    "name": "name",
+    "line": "note"
+   },
+   "long": {
+    "name": 32,
+    "line": 90
+   }
+  },
+  {
+   "as": "title",
+   "to": "words/lid",
+   "takes": "text",
+   "long": {
+    "lid": 40
+   }
+  },
+  {
+   "as": "table",
+   "to": "pictures/table",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "offers"
+ ],
+ "ideas": [
+  "a butterfly drawer where the pins are still in the empty places",
+  "a key board where each missing key leaves its painted outline",
+  "a sticker album page with the numbered gaps that two friends fill from each other's doubles"
+ ],
+ "why": "",
+ "bytes": 864381
+}
