@@ -38,7 +38,7 @@ export default async function Home() {
             <>
               <header className={styles.top}>
                 <span className={styles.brand}>{front.name}</span>
-                <Button kind="quiet" href="/studio">
+                <Button kind="quiet" href="/studio" prefetch={false}>
                   {front.have}
                 </Button>
               </header>
