@@ -233,7 +233,7 @@ comment on function studio._runs_address(text, uuid) is
   'Refuses (42501) somebody who doesn''t run the address where this page stands, as an owner or admin (the account is locked); nothing when it stands nowhere.';
 
 -- Puts one version of a page at an account's address. What stood there is taken down, with its private links, and answered. A page
--- of format 1 that was published there is unpublished for good, so it never comes back when the studio's page goes.
+-- of format 1 that is published there counts as another page: it is asked about first, and then unpublished.
 create function studio._put_live(page text, v integer, account uuid, replace boolean)
 returns jsonb
 language plpgsql
@@ -242,6 +242,7 @@ as $$
 declare
   here studio.live;
   elsewhere uuid;
+  first_format uuid;
   new_rev bigint;
 begin
   select l.account_id into elsewhere from studio.live l where l.page_id = _put_live.page and l.account_id <> _put_live.account;
@@ -252,9 +253,12 @@ begin
   if here.page_id <> _put_live.page and not coalesce(_put_live.replace, false) then
     raise exception 'Another page stands at this address' using errcode = 'HZB03', detail = here.page_id;
   end if;
-  if here.account_id is null then
-    perform identity.unpublish(gen_random_uuid(), i.id)
-    from (select x.id from identity.pages x where x.account_id = _put_live.account and x.live_version_id is not null order by x.id) i;
+  select x.id into first_format from identity.pages x where x.account_id = _put_live.account and x.live_version_id is not null;
+  if first_format is not null then
+    if not coalesce(_put_live.replace, false) then
+      raise exception 'Another page stands at this address' using errcode = 'HZB03', detail = 'format 1';
+    end if;
+    perform identity.unpublish(gen_random_uuid(), first_format);
   end if;
   select x.rev into new_rev from studio.versions x where x.page_id = _put_live.page and x.v = _put_live.v;
   insert into studio.live as l (account_id, page_id, v, rev)
@@ -265,7 +269,7 @@ begin
 end;
 $$;
 comment on function studio._put_live(text, integer, uuid, boolean) is
-  'Puts a version of a page at an account''s address: {page, v} of the other page that stood there, or null. Refused: it stands at another address HZB04, another page is there and replace isn''t said HZB03.';
+  'Puts a version of a page at an account''s address: {page, v} of the other page that stood there, or null. Refused: it stands at another address HZB04, another page is there (one of format 1 too) and replace isn''t said HZB03.';
 
 
 -- 4. Publishing ----------------------------------------------------------------------------------------------------
@@ -291,6 +295,7 @@ declare
   named text[];
   facts jsonb;
   gone jsonb;
+  listed boolean;
   answer jsonb;
 begin
   if page_publish.request_id is null then
@@ -330,6 +335,8 @@ begin
     made := true;
   end if;
 
+  -- Read before anything changes: a page of format 1 that is taken down leaves the public list.
+  listed := identity._in_directory(acct);
   -- Each piece of the document is read once, into its own variable: inside the query it would be unpacked again for every file.
   named := studio._file_ids(p.doc::text);
   select coalesce(jsonb_object_agg(f.id, f.facts || jsonb_build_object('sort', f.sort, 'bytes', f.bytes)), '{}'::jsonb) into facts
@@ -352,7 +359,7 @@ begin
 
   answer := jsonb_build_object(
     'ok', true, 'live', studio._live_view(p.id), 'unchanged', same and not here.off,
-    'made_account', made, 'replaced', gone, 'purge', studio._purge_page(p.id));
+    'made_account', made, 'replaced', gone, 'purge', studio._purge_page(p.id) || jsonb_build_object('directory', listed));
   perform common._remember(who, page_publish.request_id, 'studio.page_publish', params, answer);
   return answer;
 end;
@@ -373,6 +380,7 @@ declare
   p studio.pages := studio._page(page_back.page, page_back.owner, true);
   acct uuid;
   gone jsonb;
+  listed boolean;
 begin
   if not exists (select 1 from studio.versions x where x.page_id = p.id and x.v = page_back.v) then
     raise exception 'No such version' using errcode = 'P0002', detail = 'version';
@@ -386,8 +394,10 @@ begin
   if acct is null then
     raise exception 'Say at which of your addresses' using errcode = 'invalid_parameter_value';
   end if;
+  listed := identity._in_directory(acct);
   gone := studio._put_live(p.id, page_back.v, acct, page_back.replace);
-  return jsonb_build_object('live', studio._live_view(p.id), 'replaced', gone, 'purge', studio._purge_page(p.id));
+  return jsonb_build_object('live', studio._live_view(p.id), 'replaced', gone,
+                            'purge', studio._purge_page(p.id) || jsonb_build_object('directory', listed));
 end;
 $$;
 comment on function studio.page_back(text, bytea, integer, text, boolean) is
@@ -525,7 +535,9 @@ declare
 begin
   if jsonb_typeof(link_set.changes) is distinct from 'object'
      or exists (select 1 from jsonb_object_keys(link_set.changes) c
-                where c not in ('name', 'show', 'hide', 'new_things', 'ends_at', 'off', 'code')) then
+                where c not in ('name', 'show', 'hide', 'new_things', 'ends_at', 'off', 'code'))
+     -- Only a real yes or no: the text "false" would open a link past the check of who may.
+     or jsonb_typeof(coalesce(link_set.changes -> 'off', 'true'::jsonb)) <> 'boolean' then
     raise exception 'A link has a name, switches, what holds for new things, an end, a code, and is open or closed' using errcode = 'invalid_parameter_value';
   end if;
   select x.* into k from studio.links x where x.id = link_set.link and x.page_id = p.id;

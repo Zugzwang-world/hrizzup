@@ -53,7 +53,7 @@ create function pg_temp.step(ref text, says text default 'Changed the name', ops
   select jsonb_build_object('ref', ref, 'who', 'hand', 'says', says, 'ops', ops, 'back', '[{"do": "set", "at": "name", "to": "y"}]'::jsonb) || more $$;
 create function pg_temp.write_sql(browser integer, page integer, was bigint, doc jsonb, variadic steps jsonb[]) returns text language sql as $$
   select format('studio.steps_write(%L, %s, %s, %L::jsonb, %L::jsonb)', pg_temp.pid(page), pg_temp.hq(browser), was, doc::text, to_jsonb(steps)::text) $$;
-select plan(152);
+select plan(160);
 insert into auth.users (id, email, email_confirmed_at)
 select pg_temp.uid(n)::uuid, 'person' || n || '@studio.test', case when n = 9 then null else now() end from generate_series(1, 9) n;
 
@@ -246,7 +246,7 @@ insert into identity.usernames (name, account_id, state) select 'new_name', id, 
 insert into identity.usernames (name, account_id, state, held_until) select 'old_name', id, 'held', now() + interval '1 day' from identity.accounts where display_name = 'Old';
 select is(pg_temp.q(null, 'studio.public_page(''old_name'', null)'), '{"found": false, "redirect": {"username": "new_name", "link": null}}', 'a held name leads on');
 
--- Somebody who was taken off an account no longer shows anything at its address, and may still take their own page away.
+-- Somebody who was taken off an account can no longer show anything more at its address, and may still take their own page away.
 insert into identity.account_members (account_id, account_kind, user_id, role) select id, 'business', pg_temp.uid(5)::uuid, 'admin' from identity.accounts where display_name = 'Old';
 select pg_temp.start(5, null, 6, 'By an admin');
 select is(pg_temp.q(5, pg_temp.pub(5, null, 6, 0, 'new_name')) -> 'ok', 'true', 'an admin of a business publishes at its address');
@@ -262,6 +262,8 @@ select is(pg_temp.code(5, a.sql), 'ok', a.what || ', while they run it') from as
 update identity.account_members m set role = 'editor' from identity.accounts a where a.id = m.account_id and a.display_name = 'Old' and m.user_id = pg_temp.uid(5)::uuid;
 select is(pg_temp.code(5, a.sql), '42501', a.what || ', made an editor') from asks a;
 delete from identity.account_members m using identity.accounts a where a.id = m.account_id and a.display_name = 'Old' and m.user_id = pg_temp.uid(5)::uuid;
+select is(pg_temp.code(5, format('studio.link_set(%L, null, %L, %L::jsonb)', pg_temp.pid(6), pg_temp.main(6), x)), '22023', 'and nothing else passes for a no: ' || x)
+from unnest(array['{"off": "false"}', '{"off": 0}', '{"off": "no"}', '{"off": null}']) x;
 select is(array_agg(distinct (pg_temp.err(5, a.sql))[1]), array['42501', 'HZI01'], 'all of it, taken off the account') from asks a;
 select is(pg_temp.code(5, format('studio.link_set(%L, null, %L, ''{"hide": ["t_b"], "off": true}''::jsonb)', pg_temp.pid(6), pg_temp.main(6))), 'ok', 'showing less is theirs to do');
 select is(pg_temp.q(5, format('studio.page_hide(%L, null, true)', pg_temp.pid(6))) #> '{live,off}', 'true', 'and so is taking it off');
@@ -289,7 +291,14 @@ select is((select pg_temp.q(6, format('identity.publish(gen_random_uuid(), %L, %
            from identity.pages x where x.account_id = (select (a #>> '{account,id}')::uuid from f1)), 'false', 'a page of format 1');
 select is(pg_temp.q(null, 'studio.public_page(''format_one'', null)') -> 'found', 'true', 'is seen');
 select pg_temp.start(6, null, 7, 'Format two');
-select is(pg_temp.q(6, pg_temp.pub(6, null, 7, 0, 'format_one')) -> 'ok', 'true', 'a page of the studio takes its place');
+select is((pg_temp.err(6, pg_temp.pub(6, null, 7, 0, 'format_one')))[1:2], array['HZB03', 'format 1'], 'it is asked about like any other page');
+update identity.accounts a set listed = true where a.id = (select (a #>> '{account,id}')::uuid from f1);
+create temp table took as select pg_temp.q(6, pg_temp.pub(6, null, 7, 0, 'format_one', true)) as a;
+select is((select a -> 'ok' from took), 'true', 'a page of the studio takes its place');
+select is((select a #> '{purge,directory}' from took), 'true', 'and the public list hears that one is gone');
+select is((select pg_temp.q(6, format('identity.publish(gen_random_uuid(), %L, %s)', x.id, x.draft_revision)) ->> 'unchanged'
+           from identity.pages x where x.account_id = (select (a #>> '{account,id}')::uuid from f1)), 'false', 'put back by its own call');
+select is(pg_temp.q(6, format('studio.page_back(%L, null, 1, null, true)', pg_temp.pid(7))) #> '{purge,directory}', 'true', 'it goes again with the next version');
 select pg_temp.q(6, format('studio.page_delete(%L, null)', pg_temp.pid(7)));
 select is(pg_temp.q(null, 'studio.public_page(''format_one'', null)'), '{"found": false, "reason": "unpublished"}', 'and when that is deleted, the old one doesn''t come back');
 set constraints all immediate;
