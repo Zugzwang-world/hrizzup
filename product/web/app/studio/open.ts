@@ -4,8 +4,9 @@ import { notFound, redirect } from 'next/navigation';
 import type { Mine } from '@/components/studio/calls.ts';
 import type { Start } from '@/components/studio/open.ts';
 import { isTrial, trialId } from '@/components/studio/try/ids.ts';
-import { starts } from '@/components/studio/try/starts.ts';
+import { trials } from '@/components/studio/try/starts.ts';
 import { siteOrigin, studioEnabled } from '@/lib/env.ts';
+import { visitor } from '@/lib/studio/allow.ts';
 import { calls } from '@/lib/studio/calls/index.ts';
 import { meOf } from '@/lib/studio/handle.ts';
 import { Refusal } from '@/lib/studio/refusal.ts';
@@ -29,8 +30,8 @@ export async function opened(asked: Asked): Promise<Opened> {
   if (!studioEnabled()) notFound();
   const { page: want } = await asked;
   if (isTrial(want)) {
-    const which = Object.keys(starts).find((one) => trialId(one) === want);
-    const start = which === undefined ? undefined : starts[which];
+    const which = Object.keys(trials).find((one) => trialId(one) === want);
+    const start = which === undefined ? undefined : trials[which];
     if (!start) notFound();
     return { id: want, start, address: null, signedIn: false, isGift: false };
   }
@@ -59,9 +60,10 @@ export async function opened(asked: Asked): Promise<Opened> {
 async function asking() {
   const set = studio();
   if (!set) return null;
-  const me = await meOf(await headers(), set);
+  const from = await headers();
+  const me = await meOf(from, set);
   // A page can't set a cookie; the next call from the browser keeps the draft for longer.
-  return { ...set, me, origin: siteOrigin(), own: () => me.secret ?? '' };
+  return { ...set, me, origin: siteOrigin(), from: visitor(from), own: () => me.secret ?? '' };
 }
 
 /** Everything somebody has made, there with the screen itself. Null when it can't be said here: then the browser asks. */

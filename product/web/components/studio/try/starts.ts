@@ -12,10 +12,12 @@ const start = (page: Start['page']): Start => ({
   ),
 });
 
-/** What the pages to try begin with. */
+/** What a page can begin with. */
 export const starts: Readonly<Record<string, Start>> = {
   radio: start(radioBench),
   letter: start(oneLetter),
-  oven: start(threeElements),
   empty: start(emptyPage('person', 'My page')),
 };
+
+/** Every page that can be tried by its address. The one with elements is no start to choose yet: it needs their files. */
+export const trials: Readonly<Record<string, Start>> = { ...starts, oven: start(threeElements) };
