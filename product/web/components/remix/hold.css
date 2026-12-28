@@ -76,8 +76,8 @@
   max-width: 100%;
 }
 .hz-thing:is([data-tie="tape"], [data-tie="pin"], [data-tie="clip"])
-  :is(.hz-picture, .hz-pictures > li, .hz-element, .hz-note)::before,
-.hz-thing[data-tie="tape"] :is(.hz-picture, .hz-element, .hz-note)::after {
+  :is(.hz-picture, .hz-pictures > li, .hz-element, .hz-slip)::before,
+.hz-thing[data-tie="tape"] :is(.hz-picture, .hz-element, .hz-slip)::after {
   position: absolute;
   z-index: 2;
   background: center / contain no-repeat;
@@ -87,7 +87,7 @@
 }
 
 /* One strip at the top of something small, one across each corner of something large */
-.hz-thing[data-tie="tape"] :is(.hz-picture, .hz-pictures > li, .hz-element, .hz-note)::before {
+.hz-thing[data-tie="tape"] :is(.hz-picture, .hz-pictures > li, .hz-element, .hz-slip)::before {
   top: 0;
   left: 50%;
   width: clamp(2.75rem, 42cqi, 6.5rem);
@@ -99,7 +99,7 @@
 .hz-thing[data-tie="tape"] .hz-pictures > li::before {
   width: 4.25rem;
 }
-.hz-thing[data-tie="tape"] :is(.hz-picture, .hz-element, .hz-note)::after {
+.hz-thing[data-tie="tape"] :is(.hz-picture, .hz-element, .hz-slip)::after {
   display: none;
 }
 @container thing (min-width: 24rem) {
@@ -126,7 +126,7 @@
   }
 }
 
-.hz-thing[data-tie="pin"] :is(.hz-picture, .hz-pictures > li, .hz-element, .hz-note)::before {
+.hz-thing[data-tie="pin"] :is(.hz-picture, .hz-pictures > li, .hz-element, .hz-slip)::before {
   top: 0.35rem;
   left: 50%;
   width: 2.1rem;
@@ -135,7 +135,7 @@
   translate: calc(-50% + var(--tape-turn, 0deg) / 1deg * 0.1rem) 0;
 }
 
-.hz-thing[data-tie="clip"] :is(.hz-picture, .hz-pictures > li, .hz-element, .hz-note)::before {
+.hz-thing[data-tie="clip"] :is(.hz-picture, .hz-pictures > li, .hz-element, .hz-slip)::before {
   top: -0.85rem;
   left: 12%;
   width: 1.9rem;
@@ -144,7 +144,7 @@
   rotate: var(--tape-turn, 2deg);
 }
 
-.hz-thing[data-tie="stitch"] :is(.hz-crop, .hz-element, .hz-note)::before {
+.hz-thing[data-tie="stitch"] :is(.hz-crop, .hz-element, .hz-slip)::before {
   position: absolute;
   z-index: 2;
   inset: 0;
@@ -176,7 +176,7 @@
 }
 
 /* Words that somebody ties to the page stand on a piece of paper */
-.hz-note {
+.hz-slip {
   --words: var(--card-words);
   --soft: var(--card-soft);
   --on: var(--card);
@@ -190,18 +190,18 @@
   color: var(--card-words);
 }
 /* and what holds that paper keeps clear of them */
-.hz-thing[data-tie="pin"] .hz-note {
+.hz-thing[data-tie="pin"] .hz-slip {
   padding-top: 2.7rem;
 }
-.hz-thing[data-tie="clip"] .hz-note {
+.hz-thing[data-tie="clip"] .hz-slip {
   padding-right: 3.6rem;
 }
-.hz-thing[data-tie="clip"] div.hz-note::before {
+.hz-thing[data-tie="clip"] div.hz-slip::before {
   right: 1.1rem;
   left: auto;
   width: 1.5rem;
   height: 3.9rem;
 }
-.hz-thing[data-tie="stitch"] .hz-note {
+.hz-thing[data-tie="stitch"] .hz-slip {
   padding: 2rem 1.9rem;
 }

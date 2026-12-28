@@ -181,9 +181,10 @@ label:last-child > .swatch {
   align-items: center;
   padding: 10px 12px;
 }
+/* written letters hang lower than printed ones */
 .sample.words {
   font-size: 1.125rem;
-  line-height: 1.2;
+  line-height: 1.36;
 }
 .print {
   display: grid;

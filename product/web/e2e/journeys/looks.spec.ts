@@ -4,7 +4,7 @@ import { phone } from './phone.ts';
 
 /**
  * Journey: the Look drawer at work (product/web/components/remix), on the small page of its own that the sandbox gives it, at a phone
- * size, in Chromium and WebKit. The Screen check sees its first view with nothing turned; this turns the dials by finger and by keys,
+ * size, in Chromium and WebKit. The drawer comes when it is opened; this turns the dials by finger and by keys,
  * takes colours, and opens every view with large text.
  */
 test.use(phone);
@@ -22,7 +22,11 @@ const dial = (page: Page, name: string) => page.getByRole('slider', { name });
 async function open(page: Page) {
   await page.goto('/sandbox/remix');
   await expect(async () => {
-    await page.getByRole('tab', { name: 'Colours' }).click();
+    const drawer = page.getByRole('button', { name: 'Open the Look drawer' });
+    if (await drawer.isVisible()) await drawer.click();
+    const more = page.getByRole('button', { name: 'More examples' });
+    if (await more.isVisible()) await more.click();
+    await page.getByRole('tab', { name: 'Colours' }).click({ timeout: 2000 });
     await expect(page.getByText('Its five colours')).toBeVisible({ timeout: 500 });
   }).toPass();
   await page.getByRole('tab', { name: 'Mood' }).click();
