@@ -1,5 +1,5 @@
 import type { NextConfig } from 'next';
-import { currentEnvironment } from './lib/env.ts';
+import { currentEnvironment, studioEnabled } from './lib/env.ts';
 import { afterFilesRewrites } from './lib/routing/rewrites.ts';
 
 const securityHeaders = [
@@ -11,6 +11,15 @@ const securityHeaders = [
     value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()',
   },
 ];
+
+/**
+ * The studio alone may ask for the camera (paper to page, scissors) and the microphone (ten seconds of sound), and only for our own
+ * site: no frame inside it can. A later header of the same name takes the place of the one above.
+ */
+const studioPermissions = {
+  key: 'Permissions-Policy',
+  value: 'camera=(self), microphone=(self), geolocation=(), browsing-topics=()',
+};
 
 /**
  * Everywhere but the live site, search engines are asked to keep every address out of their
@@ -30,6 +39,13 @@ const config: NextConfig = {
     '@hrizzup/letters',
     '@hrizzup/remix',
     '@hrizzup/social',
+    '@hrizzup/page',
+    '@hrizzup/shelf',
+    '@hrizzup/first',
+    '@hrizzup/remix',
+    '@hrizzup/letters',
+    '@hrizzup/brain',
+    '@hrizzup/print',
   ],
   poweredByHeader: false,
   reactStrictMode: true,
@@ -48,7 +64,10 @@ const config: NextConfig = {
     const headers = searchEnginesStayOut
       ? [...securityHeaders, { key: 'X-Robots-Tag', value: 'noindex, nofollow' }]
       : securityHeaders;
-    return [{ source: '/:path*', headers }];
+    return [
+      { source: '/:path*', headers },
+      ...(studioEnabled() ? [{ source: '/studio/:path*', headers: [studioPermissions] }] : []),
+    ];
   },
 };
 

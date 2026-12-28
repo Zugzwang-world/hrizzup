@@ -1,0 +1,26 @@
+{
+  "name": "@hrizzup/page",
+  "private": true,
+  "description": "A person's whole page as one document (format 2): its types and zod schemas, the steps that change it and take it back, the check on every page, what a link shows, and the words in it. Plain functions for the browser, the server and tests: no React, no Node modules.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@hrizzup/core": "workspace:*",
+    "@hrizzup/shelf": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@hrizzup/tsconfig": "workspace:*",
+    "@types/node": "^24.10.0",
+    "typescript": "6.0.3",
+    "vitest": "^5.0.0"
+  }
+}

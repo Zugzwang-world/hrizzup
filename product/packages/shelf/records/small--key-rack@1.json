@@ -1,0 +1,347 @@
+{
+ "key": "small/key-rack",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Take a key",
+ "says": "A key rack behind a desk. Every key is one thing of yours, and a slip in the hole says there is more to read.",
+ "group": "links and menus",
+ "suits": [
+  "guest house",
+  "museum with many rooms",
+  "somebody with ten links",
+  "allotment club",
+  "school of music",
+  "caretaker",
+  "writer with several projects"
+ ],
+ "job": [
+  "doors to my pages",
+  "the way in"
+ ],
+ "kind": "wall or shelf",
+ "mood": [
+  "gentle",
+  "secretive"
+ ],
+ "colour": [
+  "brown",
+  "teal",
+  "green"
+ ],
+ "goes": [
+  "night and sleep",
+  "travel and roads",
+  "work and trade"
+ ],
+ "loud": "quiet",
+ "era": "1960s",
+ "does": "Take a key and go in, or read the slip in the hole",
+ "remix": "all",
+ "size": {
+  "narrow": 0.47,
+  "wide": 1.778,
+  "turn": 560
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "sign": {
+     "kind": "text",
+     "ask": "What is written over the keys? Your name, or two words",
+     "from": "name",
+     "max": 16
+    },
+    "note": {
+     "kind": "text",
+     "ask": "You are out for ten minutes. What note do you leave on the desk?",
+     "from": "line",
+     "max": 70,
+     "line": 32,
+     "rows": 2
+    },
+    "book": {
+     "kind": "text",
+     "ask": "What are you busy with? One word",
+     "max": 14
+    },
+    "quiet": {
+     "kind": "text",
+     "ask": "How do you ask for quiet? One word",
+     "max": 10
+    },
+    "cards": {
+     "kind": "text",
+     "ask": "What would you call those questions? One short word",
+     "max": 6
+    },
+    "in": {
+     "kind": "text",
+     "ask": "What do you say when something is gone, full or lent?",
+     "max": 18
+    },
+    "you": {
+     "kind": "text",
+     "ask": "What do you say to whoever took one?",
+     "max": 16
+    },
+    "tonight": {
+     "kind": "text",
+     "ask": "What do you say when you choose one for somebody?",
+     "max": 22
+    }
+   }
+  },
+  "rooms": {
+   "kind": "list",
+   "ask": "What would you give people a key to? Your pages, your rooms, your things",
+   "need": true,
+   "max": 40,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is it?",
+      "need": true,
+      "max": 28
+     },
+     "new": {
+      "kind": "text",
+      "label": "What the slip says",
+      "max": 60
+     },
+     "when": {
+      "kind": "text",
+      "label": "When?",
+      "max": 20
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost?",
+      "max": 12
+     },
+     "to": {
+      "kind": "link",
+      "label": "Where does it go?"
+     },
+     "out": {
+      "kind": "boolean",
+      "label": "Is it gone just now?"
+     }
+    }
+   }
+  },
+  "cards": {
+   "kind": "list",
+   "ask": "What do people ask you, and what is the honest answer?",
+   "max": 6,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "q": {
+      "kind": "text",
+      "label": "They ask",
+      "need": true,
+      "max": 44
+     },
+     "a": {
+      "kind": "text",
+      "label": "You say",
+      "need": true,
+      "max": 48
+     },
+     "note": {
+      "kind": "text",
+      "label": "In red, beside it",
+      "max": 20
+     }
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "photo": {
+     "kind": "file",
+     "ask": "A picture you would keep by the keys",
+     "from": "photos",
+     "of": "picture",
+     "shape": "4:3"
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "wall": {
+     "kind": "choice",
+     "ask": "What is on the wall behind your desk?",
+     "label": "The wall",
+     "options": [
+      {
+       "name": "pic/wall-tiles.webp",
+       "label": "Tiles"
+      },
+      {
+       "name": "pic/wall-stair.webp",
+       "label": "Stairwell"
+      }
+     ],
+     "default": "pic/wall-tiles.webp"
+    }
+   }
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "rack": {
+     "kind": "choice",
+     "ask": "A wooden rack (wood) or a steel cabinet (steel)?",
+     "label": "The rack",
+     "options": [
+      {
+       "name": "wood",
+       "label": "Wood, by lamplight"
+      },
+      {
+       "name": "steel",
+       "label": "Steel, by day"
+      }
+     ],
+     "default": "wood"
+    },
+    "hand": {
+     "kind": "choice",
+     "ask": "Whose handwriting: quick (zeyada) or neat (cedar)?",
+     "label": "The handwriting",
+     "options": [
+      {
+       "name": "zeyada",
+       "label": "Quick"
+      },
+      {
+       "name": "cedar",
+       "label": "Neat"
+      }
+     ],
+     "default": "zeyada"
+    },
+    "tags": {
+     "kind": "choice",
+     "ask": "Brass tags (brass) or coloured plastic ones (plastic)?",
+     "label": "The tags",
+     "options": [
+      {
+       "name": "brass",
+       "label": "Brass"
+      },
+      {
+       "name": "plastic",
+       "label": "Coloured plastic"
+      }
+     ],
+     "default": "brass"
+    }
+   }
+  }
+ },
+ "starts": [
+  "rooms"
+ ],
+ "about": [
+  "words/sign",
+  "words/note",
+  "rooms"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "rooms",
+   "to": "rooms",
+   "takes": "list",
+   "least": 1,
+   "most": 40,
+   "map": {
+    "name": "name",
+    "new": "note",
+    "when": "when",
+    "price": "price",
+    "to": {
+     "of": "link",
+     "else": "#"
+    },
+    "out": "off"
+   },
+   "set": {
+    "said": true
+   },
+   "long": {
+    "name": 28,
+    "new": 60,
+    "when": 20,
+    "price": 12
+   }
+  },
+  {
+   "as": "links",
+   "to": "rooms",
+   "takes": "links",
+   "least": 1,
+   "most": 40,
+   "map": {
+    "name": "name",
+    "new": "note",
+    "to": {
+     "of": "link",
+     "else": "#"
+    }
+   },
+   "set": {
+    "said": true
+   },
+   "long": {
+    "name": 28,
+    "new": 60
+   }
+  },
+  {
+   "as": "photo",
+   "to": "pictures/photo",
+   "takes": "picture"
+  },
+  {
+   "as": "note",
+   "to": "words/note",
+   "takes": "text",
+   "long": {
+    "note": 70
+   }
+  },
+  {
+   "as": "sign",
+   "to": "words/sign",
+   "takes": "text",
+   "long": {
+    "sign": 16
+   }
+  }
+ ],
+ "adds": [
+  "keys"
+ ],
+ "ideas": [
+  "a row of coat pegs in a school corridor, one peg for each page, a coat on the peg means somebody is in there",
+  "a chemist's wall of small drawers, each drawer a page, a paper tongue sticking out where something is new",
+  "a bus station board with luggage tickets: you take a ticket to a page and the stub stays behind to show who went"
+ ],
+ "why": "",
+ "bytes": 786240
+}

@@ -1,0 +1,235 @@
+{
+ "key": "small/home-on-the-dial",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "One minute from everybody",
+ "says": "An old radio with your own names on its dial. Turn the knob to one of them and hear it.",
+ "group": "right now",
+ "suits": [
+  "family far apart",
+  "band",
+  "choir",
+  "language school",
+  "bird watchers",
+  "sailing crew",
+  "podcast",
+  "village association"
+ ],
+ "job": [
+  "where I am",
+  "what I love"
+ ],
+ "kind": "player",
+ "mood": [
+  "tender",
+  "nostalgic"
+ ],
+ "colour": [
+  "black",
+  "yellow"
+ ],
+ "goes": [
+  "sea and water",
+  "home and family",
+  "friends",
+  "travel and roads"
+ ],
+ "loud": "in between",
+ "era": "1980s",
+ "does": "Tune in to a name and hear what is there",
+ "remix": "all",
+ "size": {
+  "narrow": 0.5,
+  "wide": 1.778,
+  "turn": 560
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "rule": {
+     "kind": "text",
+     "ask": "What is the one rule for everybody on your dial?",
+     "max": 32
+    },
+    "quiet": {
+     "kind": "text",
+     "ask": "What should somebody read who only stands there?",
+     "max": 44
+    },
+    "gapname": {
+     "kind": "text",
+     "ask": "What do you call your own place?",
+     "max": 12
+    },
+    "gapplace": {
+     "kind": "text",
+     "ask": "Where are you yourself?",
+     "from": "place",
+     "max": 28
+    },
+    "gaphears": {
+     "kind": "text",
+     "ask": "What does it sound like where you are, when everybody is quiet?",
+     "max": 80
+    },
+    "cassette": {
+     "kind": "text",
+     "ask": "What is written on your tape?",
+     "max": 24
+    }
+   }
+  },
+  "stations": {
+   "kind": "list",
+   "ask": "Whom or what should one hear? People, songs, places",
+   "need": true,
+   "max": 16,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "The name on the dial",
+      "need": true,
+      "max": 20
+     },
+     "place": {
+      "kind": "text",
+      "label": "Where is that?",
+      "max": 28
+     },
+     "hears": {
+      "kind": "text",
+      "label": "What does one hear?",
+      "max": 70
+     },
+     "file": {
+      "kind": "file",
+      "label": "Half a minute of it",
+      "of": "sound"
+     },
+     "on": {
+      "kind": "date",
+      "label": "Since when?"
+     }
+    }
+   }
+  },
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "room": {
+     "kind": "file",
+     "ask": "A photograph of the room your radio stands in",
+     "from": "photos",
+     "of": "picture",
+     "shape": "16:9"
+    }
+   }
+  }
+ },
+ "look": {
+  "numbers": {
+   "kind": "group",
+   "fields": {
+    "lean": {
+     "kind": "choice",
+     "ask": "Does your floor move? 1 on a ship, 0 on land",
+     "label": "Does the floor move?",
+     "options": [
+      {
+       "name": 0,
+       "label": "No, on land"
+      },
+      {
+       "name": 1,
+       "label": "Yes, on a boat"
+      }
+     ],
+     "default": 0
+    }
+   }
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "chest": {
+     "kind": "choice",
+     "ask": "What stands beside your radio? cabin or flat",
+     "label": "Beside the radio",
+     "options": [
+      {
+       "name": "flat",
+       "label": "A mug"
+      },
+      {
+       "name": "cabin",
+       "label": "Bottles, towels, a mug"
+      }
+     ],
+     "default": "flat"
+    }
+   }
+  }
+ },
+ "starts": [
+  "stations"
+ ],
+ "about": [
+  "words/rule",
+  "stations"
+ ],
+ "bound": [
+  "music",
+  "songs",
+  "sounds",
+  "voices",
+  "radio",
+  "podcast",
+  "field recordings"
+ ],
+ "recipes": [
+  {
+   "as": "stations",
+   "to": "stations",
+   "takes": "list",
+   "least": 1,
+   "most": 12,
+   "needs": [
+    "sound"
+   ],
+   "map": {
+    "name": "name",
+    "hears": "note",
+    "place": "when",
+    "file": "sound"
+   },
+   "long": {
+    "name": 20,
+    "hears": 70,
+    "place": 28
+   }
+  },
+  {
+   "as": "room",
+   "to": "pictures/room",
+   "takes": "picture"
+  }
+ ],
+ "adds": [
+  "stations"
+ ],
+ "ideas": [
+  "a shortwave set in a lorry cab, each station a driver's lay-by",
+  "a shelf of tins with strings, each tin held to the ear is one friend's room",
+  "a hallway of doorbells, each rings into one friend's flat"
+ ],
+ "why": "",
+ "bytes": 1310902
+}

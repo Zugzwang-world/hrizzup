@@ -1,0 +1,276 @@
+{
+ "key": "small/before-i-came",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Before I came",
+ "says": "Your pictures under years of dirt. A visitor holds the water on them and washes them clean, one after another.",
+ "group": "showing work",
+ "suits": [
+  "window cleaner",
+  "house painter",
+  "furniture restorer",
+  "photographer",
+  "museum depot",
+  "beach clean-up group",
+  "car valet",
+  "village archive"
+ ],
+ "job": [
+  "what I make"
+ ],
+ "kind": "wall or shelf",
+ "mood": [
+  "proud",
+  "restless"
+ ],
+ "colour": [
+  "green",
+  "grey",
+  "yellow"
+ ],
+ "goes": [
+  "work and trade",
+  "home and family",
+  "the city"
+ ],
+ "loud": "loud",
+ "era": "today",
+ "does": "Wash the dirt away and see what is underneath",
+ "remix": "all",
+ "size": {
+  "narrow": 0.5,
+  "wide": 1.778,
+  "turn": 640
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "currency": {
+   "kind": "text",
+   "ask": "What do you count in?",
+   "label": "Your money",
+   "max": 3
+  },
+  "unit": {
+   "kind": "text",
+   "label": "What you measure in",
+   "max": 3
+  },
+  "words": {
+   "kind": "group",
+   "fields": {
+    "finger": {
+     "kind": "text",
+     "ask": "What would somebody write with one finger in your dust?",
+     "label": "Written in the dust",
+     "max": 10
+    },
+    "under": {
+     "kind": "text",
+     "ask": "What do you say to somebody who comes to you?",
+     "label": "What the card says",
+     "from": "line",
+     "max": 44,
+     "line": 20,
+     "rows": 2
+    },
+    "come": {
+     "kind": "text",
+     "ask": "What stands over your free days?",
+     "label": "Over your free days",
+     "max": 20
+    },
+    "promise": {
+     "kind": "text",
+     "ask": "What do you promise?",
+     "label": "Your promise",
+     "max": 34
+    }
+   }
+  },
+  "prices": {
+   "kind": "list",
+   "ask": "What do you charge?",
+   "label": "Your prices",
+   "max": 4,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "what": {
+      "kind": "text",
+      "label": "For what?",
+      "need": true,
+      "max": 8
+     },
+     "rate": {
+      "kind": "number",
+      "label": "Price for each metre",
+      "min": 0,
+      "max": 100000
+     },
+     "ask": {
+      "kind": "text",
+      "label": "Or in words",
+      "max": 22
+     }
+    }
+   }
+  },
+  "free": {
+   "kind": "list",
+   "ask": "When could you come?",
+   "label": "Your free days",
+   "max": 3,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "wd": {
+      "kind": "number",
+      "label": "Weekday (0 is Sunday, 6 is Saturday)",
+      "need": true,
+      "min": 0,
+      "max": 6
+     },
+     "at": {
+      "kind": "number",
+      "label": "From what hour?",
+      "need": true,
+      "min": 0,
+      "max": 23
+     },
+     "note": {
+      "kind": "text",
+      "label": "A word about it",
+      "max": 34
+     }
+    }
+   }
+  },
+  "jobs": {
+   "kind": "list",
+   "ask": "Which pictures should people wash clean?",
+   "label": "What is underneath",
+   "from": "photos",
+   "need": true,
+   "max": 24,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "after": {
+      "kind": "file",
+      "label": "The picture, clean",
+      "need": true,
+      "of": "picture"
+     },
+     "before": {
+      "kind": "file",
+      "label": "The same place, dirty, if you have it",
+      "of": "picture"
+     },
+     "what": {
+      "kind": "text",
+      "label": "What is it?",
+      "need": true,
+      "max": 16
+     },
+     "line": {
+      "kind": "text",
+      "label": "What do you say about it?",
+      "max": 50
+     },
+     "price": {
+      "kind": "text",
+      "label": "What did it cost?",
+      "max": 10
+     },
+     "hours": {
+      "kind": "number",
+      "label": "How many hours did it take?",
+      "min": 0,
+      "max": 999
+     },
+     "m2": {
+      "kind": "number",
+      "label": "How large was it?",
+      "min": 0,
+      "max": 9999
+     }
+    }
+   }
+  }
+ },
+ "look": {},
+ "starts": [
+  "jobs"
+ ],
+ "about": [
+  "words/under",
+  "jobs",
+  "prices"
+ ],
+ "bound": [
+  "cleaning",
+  "restoring",
+  "painting houses"
+ ],
+ "recipes": [
+  {
+   "as": "photos",
+   "to": "jobs",
+   "takes": "pictures",
+   "least": 1,
+   "most": 24,
+   "needs": [
+    "picture"
+   ],
+   "map": {
+    "after": "picture",
+    "what": {
+     "of": "name",
+     "else": "this one"
+    },
+    "title": "name"
+   },
+   "long": {
+    "what": 16,
+    "title": 30
+   }
+  },
+  {
+   "as": "list",
+   "to": "jobs",
+   "takes": "list",
+   "least": 1,
+   "most": 24,
+   "needs": [
+    "picture"
+   ],
+   "map": {
+    "after": "picture",
+    "what": "name",
+    "title": "name",
+    "line": "note",
+    "price": "price"
+   },
+   "long": {
+    "what": 16,
+    "title": 30,
+    "line": 50,
+    "price": 10
+   }
+  }
+ ],
+ "adds": [
+  "bookings"
+ ],
+ "ideas": [
+  "A car's back window, years of dust: a finger wipes it and what the driver sells is written in the clean part.",
+  "A frosted shop window scraped with a plastic card, the week's hours and the new bread underneath.",
+  "A school blackboard under a cloud of chalk that a wet sponge takes away, showing what was learned that day."
+ ],
+ "why": "",
+ "bytes": 1619931
+}

@@ -49,7 +49,7 @@ In [#239](https://github.com/Zugzwang-world/hrizzup/pull/239), with no code chan
 
 The first two wait for your answer. The others come up when we discuss the part they belong to, and nothing is built on them before you decide.
 
-- **How fast must a page update reach every visitor?** Our test promises 2 seconds, but Vercel's page cache takes 1.0 to 2.1, so about one full check run in three fails at random (`docs/design/pages-t19.md`). Recommendation: promise "within about 3 seconds". Keeping 2 means moving pages off that cache, a milestone of its own.
+- **How fast must a page update reach every visitor?** Settled by the founder on 28 December 2026: within about 3 seconds.
 - **How much of "talk, show pictures, and it's sorted" works for someone with no AI of their own?** Understanding speech and pictures takes a model, and we never provide one. Recommendation: free talk and pictures for people who connect their AI, and a few plain questions, sorted by our code, for everyone else.
 - **What goes into the first site, and what is only suggested later?** We settle it at the end of your review of the elements. Recommendation: the first site gets what has to impress anyone in the first seconds (surfaces, backgrounds, ordinary objects), few and chosen by hand. The rest is a suggestion.
 - **Five smaller ones, each with its recommendation:** visitors play and sign guestbooks without an account (yes, behind the bot check); one kind of address, `hrizzup.com/name`, for everyone (yes); names held back (Claude Code drafts a few hundred, you add); AI companies training on public pages (no, unless a person opts in); what counts as one verified human for an agent (a claimed page, a verified email or passkey, and rate limits, stated plainly as not proof).

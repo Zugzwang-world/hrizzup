@@ -1,0 +1,342 @@
+{
+ "key": "small/back-of-the-shirt",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Back of the shirt",
+ "says": "The back of a washed shirt with everything printed on it, like a tour. Press a line and its ticket comes out.",
+ "group": "events and invitations",
+ "suits": [
+  "band or DJ",
+  "travelling theatre",
+  "market stall",
+  "football club",
+  "author on a book tour",
+  "guest tattooist",
+  "class of leavers",
+  "library bus"
+ ],
+ "job": [
+  "my music",
+  "right now"
+ ],
+ "kind": "object",
+ "mood": [
+  "loud",
+  "proud"
+ ],
+ "colour": [
+  "black",
+  "yellow"
+ ],
+ "goes": [
+  "music",
+  "travel and roads",
+  "clothes and beauty"
+ ],
+ "loud": "in between",
+ "era": "2010s",
+ "does": "Find the line that is yours, and say you are coming",
+ "remix": "all",
+ "size": {
+  "narrow": 0.56,
+  "wide": 0.82,
+  "turn": 560,
+  "most": 760,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "title": {
+     "kind": "text",
+     "ask": "What do you print between the shoulders?",
+     "from": "title",
+     "max": 24
+    },
+    "band": {
+     "kind": "text",
+     "ask": "And in small letters under it: your name, your town?",
+     "max": 34
+    },
+    "sold": {
+     "kind": "text",
+     "ask": "What goes on the tape when it is full?",
+     "max": 16
+    },
+    "done": {
+     "kind": "text",
+     "ask": "What do you print after the last one?",
+     "max": 26
+    },
+    "nobody": {
+     "kind": "text",
+     "ask": "Where does nobody ever go, though somebody should? It is printed under the last line",
+     "max": 44
+    },
+    "label": {
+     "kind": "text",
+     "ask": "What does your washing label say?",
+     "max": 40
+    },
+    "found": {
+     "kind": "text",
+     "ask": "If somebody finds this shirt, what should they do?",
+     "max": 56
+    },
+    "about": {
+     "kind": "text",
+     "ask": "What does somebody press who wants to get in, or to know more?",
+     "max": 12
+    },
+    "coming": {
+     "kind": "text",
+     "ask": "What does somebody press who is coming?",
+     "max": 14
+    },
+    "want": {
+     "kind": "text",
+     "ask": "What does somebody press who wants one?",
+     "max": 14
+    }
+   }
+  },
+  "dates": {
+   "kind": "list",
+   "ask": "What goes on the back: every date and where, or everything there is of you?",
+   "need": true,
+   "max": 60,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "town": {
+      "kind": "text",
+      "label": "Where, or what?",
+      "need": true,
+      "max": 60
+     },
+     "when": {
+      "kind": "text",
+      "label": "When? 3 June, every Friday, Mon 18:00",
+      "max": 24
+     },
+     "note": {
+      "kind": "text",
+      "label": "What do you say about it?",
+      "max": 90
+     },
+     "place": {
+      "kind": "text",
+      "label": "Which house or hall?",
+      "max": 60
+     },
+     "street": {
+      "kind": "text",
+      "label": "Street and town",
+      "max": 60
+     },
+     "with": {
+      "kind": "text",
+      "label": "Who else is there?",
+      "max": 60
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost?",
+      "max": 24
+     },
+     "link": {
+      "kind": "link",
+      "label": "Where can they get in, or read more?"
+     },
+     "pic": {
+      "kind": "file",
+      "label": "A photograph",
+      "of": "picture"
+     },
+     "state": {
+      "kind": "choice",
+      "label": "Is there tape over it?",
+      "options": [
+       {
+        "name": "",
+        "label": "no"
+       },
+       {
+        "name": "sold",
+        "label": "it is full"
+       },
+       {
+        "name": "moved",
+        "label": "it has moved"
+       },
+       {
+        "name": "off",
+        "label": "it is called off"
+       }
+      ]
+     },
+     "to": {
+      "kind": "date",
+      "label": "If it has moved: to which day?"
+     },
+     "why": {
+      "kind": "text",
+      "label": "And why?",
+      "max": 40
+     },
+     "was": {
+      "kind": "text",
+      "label": "When it is over: how was it?",
+      "max": 60
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "ink": {
+     "kind": "choice",
+     "ask": "What colour do you print in?",
+     "label": "The colour it is printed in",
+     "options": [
+      {
+       "name": "yellow",
+       "label": "yellow"
+      },
+      {
+       "name": "white",
+       "label": "white"
+      },
+      {
+       "name": "orange",
+       "label": "orange"
+      },
+      {
+       "name": "pink",
+       "label": "pink"
+      },
+      {
+       "name": "blue",
+       "label": "sky blue"
+      },
+      {
+       "name": "green",
+       "label": "green"
+      }
+     ],
+     "default": "#f5c21b"
+    },
+    "garment": {
+     "kind": "choice",
+     "label": "What it is printed on",
+     "options": [
+      {
+       "name": "shirt",
+       "label": "a washed shirt"
+      },
+      {
+       "name": "coat",
+       "label": "a wet yellow coat"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "starts": [
+  "dates",
+  "words/title"
+ ],
+ "about": [
+  "words/title",
+  "dates"
+ ],
+ "bound": [],
+ "recipes": [
+  {
+   "as": "lines",
+   "to": "dates",
+   "takes": "list",
+   "least": 1,
+   "most": 60,
+   "map": {
+    "town": "name",
+    "when": "when",
+    "note": "note",
+    "price": "price",
+    "link": "link",
+    "pic": "picture"
+   },
+   "long": {
+    "town": 60,
+    "note": 90,
+    "when": 24
+   }
+  },
+  {
+   "as": "photographs",
+   "to": "dates",
+   "takes": "pictures",
+   "least": 1,
+   "most": 40,
+   "map": {
+    "town": {
+     "of": "name",
+     "else": "?"
+    },
+    "pic": "picture",
+    "note": "note",
+    "when": "when"
+   },
+   "long": {
+    "town": 60,
+    "note": 90
+   }
+  },
+  {
+   "as": "links",
+   "to": "dates",
+   "takes": "links",
+   "least": 1,
+   "most": 40,
+   "map": {
+    "town": "name",
+    "link": "link",
+    "note": "note"
+   },
+   "long": {
+    "town": 60,
+    "note": 90
+   }
+  },
+  {
+   "as": "title",
+   "to": "words/title",
+   "takes": "text",
+   "long": {
+    "title": 24
+   }
+  }
+ ],
+ "adds": [
+  "coming",
+  "signed",
+  "wish"
+ ],
+ "ideas": [
+  "a choir's blue rehearsal tabard with every Sunday, where you sign up to bring the biscuits",
+  "a food van's apron with the week's pitches in chalk, and what is sold out crossed through",
+  "a circus tent flap with the towns painted on, the past ones rained off"
+ ],
+ "why": "",
+ "bytes": 470556
+}

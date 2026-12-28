@@ -1,0 +1,233 @@
+{
+ "key": "small/whos-home",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Who's home",
+ "says": "The boots by the door say who is in. Push a note into a pair and it is there when they come back.",
+ "group": "right now",
+ "suits": [
+  "shared flat",
+  "family",
+  "vet or doctor's practice",
+  "youth club",
+  "farm",
+  "small team",
+  "mountain hut",
+  "music school"
+ ],
+ "job": [
+  "right now",
+  "who I am"
+ ],
+ "kind": "object",
+ "mood": [
+  "tidy",
+  "tender"
+ ],
+ "colour": [
+  "black",
+  "orange",
+  "green"
+ ],
+ "goes": [
+  "home and family",
+  "friends",
+  "sky and weather",
+  "clothes and beauty"
+ ],
+ "loud": "quiet",
+ "era": "today",
+ "does": "See who is in, and leave one of them a note",
+ "remix": "all",
+ "size": {
+  "narrow": 0.57,
+  "wide": 1.185,
+  "turn": 560,
+  "most": 900,
+  "half": true
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "edge": {
+     "kind": "text",
+     "ask": "What do you say to everybody who comes through the door?",
+     "max": 26
+    },
+    "fifth": {
+     "kind": "text",
+     "ask": "Who has a place with you, even if they only come twice a year?",
+     "max": 20
+    },
+    "bag": {
+     "kind": "text",
+     "ask": "What is written on your lunch?",
+     "max": 12
+    }
+   }
+  },
+  "people": {
+   "kind": "list",
+   "ask": "Who lives or works here?",
+   "need": true,
+   "max": 20,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What are they called?",
+      "need": true,
+      "max": 18
+     },
+     "in": {
+      "kind": "boolean",
+      "label": "Are they in?"
+     },
+     "about": {
+      "kind": "text",
+      "label": "One line about them",
+      "max": 48
+     },
+     "where": {
+      "kind": "text",
+      "label": "Where are they when they are out?",
+      "max": 48
+     },
+     "boots": {
+      "kind": "choice",
+      "label": "What do they wear?",
+      "options": [
+       {
+        "name": "work",
+        "label": "Work boots"
+       },
+       {
+        "name": "green",
+        "label": "Green rubber boots"
+       },
+       {
+        "name": "red",
+        "label": "Red rubber boots"
+       },
+       {
+        "name": "trainer",
+        "label": "Trainers"
+       },
+       {
+        "name": "clog",
+        "label": "Clogs"
+       },
+       {
+        "name": "chelsea",
+        "label": "Black ankle boots"
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "tray": {
+     "kind": "choice",
+     "ask": "Your own tray, mat or sack, seen from a little above",
+     "label": "They stand on",
+     "options": [
+      {
+       "name": "pic/tray.webp",
+       "label": "A black tray"
+      },
+      {
+       "name": "pic/sack.webp",
+       "label": "A feed sack"
+      }
+     ],
+     "default": "pic/tray.webp"
+    }
+   }
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "dirt": {
+     "kind": "choice",
+     "ask": "What do boots bring in where you are: snow or mud?",
+     "label": "What the boots bring in",
+     "options": [
+      {
+       "name": "snow",
+       "label": "Snow"
+      },
+      {
+       "name": "mud",
+       "label": "Mud"
+      }
+     ],
+     "default": "snow"
+    }
+   }
+  }
+ },
+ "starts": [
+  "people"
+ ],
+ "about": [
+  "people"
+ ],
+ "bound": [
+  "people",
+  "family",
+  "household",
+  "team",
+  "staff",
+  "members",
+  "guests"
+ ],
+ "recipes": [
+  {
+   "as": "people",
+   "to": "people",
+   "takes": "list",
+   "least": 1,
+   "most": 18,
+   "map": {
+    "name": "name",
+    "about": "note"
+   },
+   "vary": {
+    "boots": [
+     "work",
+     "green",
+     "trainer",
+     "clog",
+     "red",
+     "chelsea"
+    ]
+   },
+   "long": {
+    "name": 18,
+    "about": 48
+   }
+  }
+ ],
+ "adds": [
+  "slips"
+ ],
+ "ideas": [
+  "a row of hooks by a clinic door: who is in by which coat is hanging, rain drips off the wet ones",
+  "a boat club pontoon: whose oars are on the rack and whose boat is still on the water, with the hour it left",
+  "a shared studio's mug shelf: the warm mugs say who is in, a dry ring says who has been gone all week"
+ ],
+ "why": "",
+ "bytes": 421307
+}

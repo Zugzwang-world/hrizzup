@@ -39,7 +39,7 @@ export const isNoindex = (html: string): boolean => robotsOf(html)?.includes('no
 export const FIRST_NEW_WITHIN_MS = 1500;
 
 /** From this long after a write's answer, on the edge, no read may show the old content (R2). */
-export const SETTLED_FROM_MS = 2000;
+export const SETTLED_FROM_MS = 3000;
 
 /**
  * Reads that follow a write, judged by section 12's rules. The reads were sent one at a time, each 250 ms after the one before
@@ -51,7 +51,7 @@ export const SETTLED_FROM_MS = 2000;
  * - **R1:** the first read showing the new content was sent within `FIRST_NEW_WITHIN_MS` (1,500 ms) of the answer and, where there
  *   is an edge, said `REVALIDATED` or `MISS`: a render after a delete (`REVALIDATED` is what Vercel documents for the first
  *   request after a tag's deletion), never a copy it kept (`HIT`) or refreshed in the background (`STALE`).
- * - **R2:** on the edge, every read sent `SETTLED_FROM_MS` (2,000 ms) or more after the answer, up to 6,000 ms (past the second
+ * - **R2:** on the edge, every read sent `SETTLED_FROM_MS` (3,000 ms, docs/design/pages-t19.md) or more after the answer, up to 6,000 ms (past the second
  *   purge, at 5 seconds), shows the new content. Off the edge there is no purge to wait for, so every read after the first new
  *   one shows it, whatever the time.
  * - **R3:** every read on the edge that shows the old content after a new one, and was sent before `SETTLED_FROM_MS`, is no

@@ -1,0 +1,543 @@
+{
+ "key": "small/the-rail",
+ "version": 1,
+ "plug": 1,
+ "small": true,
+ "name": "Push them along",
+ "says": "Everything you have made hangs on one rail. Push it along, pull one out, turn it round, ask for one like it.",
+ "group": "showing work",
+ "suits": [
+  "dressmaker",
+  "vintage shop",
+  "theatre wardrobe",
+  "knitting circle",
+  "clothes swap",
+  "school play",
+  "poster printer",
+  "football club"
+ ],
+ "job": [
+  "what I make"
+ ],
+ "kind": "wall or shelf",
+ "mood": [
+  "proud",
+  "cheerful"
+ ],
+ "colour": [
+  "teal",
+  "orange",
+  "many"
+ ],
+ "goes": [
+  "clothes and beauty",
+  "making things",
+  "work and trade"
+ ],
+ "loud": "in between",
+ "era": "today",
+ "does": "Push along the rail, pull one out, ask for one like it",
+ "remix": "all",
+ "size": {
+  "narrow": 0.55,
+  "wide": 1.778,
+  "turn": 640
+ },
+ "front": {
+  "file": "index.html"
+ },
+ "still": {},
+ "fill": {
+  "words": {
+   "kind": "group",
+   "fields": {
+    "name": {
+     "kind": "text",
+     "ask": "What does the sign over your rail say?",
+     "label": "The sign",
+     "from": "name",
+     "max": 16
+    },
+    "sub": {
+     "kind": "text",
+     "ask": "What do you make, and where?",
+     "label": "Under it",
+     "from": "line",
+     "max": 34
+    },
+    "wanted": {
+     "kind": "text",
+     "ask": "What have you always wanted somebody to make for you?",
+     "label": "What you wish for",
+     "max": 40
+    },
+    "order": {
+     "kind": "text",
+     "ask": "What can people ask you for?",
+     "label": "What people ask",
+     "max": 14
+    },
+    "ask1": {
+     "kind": "text",
+     "ask": "What do you need to know from them?",
+     "label": "What you need to know",
+     "max": 26
+    },
+    "after": {
+     "kind": "text",
+     "ask": "What do you answer when somebody asks for one?",
+     "label": "Your answer",
+     "max": 30
+    }
+   }
+  },
+  "pieces": {
+   "kind": "list",
+   "ask": "What have you made that you would hang up for people to see?",
+   "label": "What hangs there",
+   "need": true,
+   "max": 24,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "label": "What is it?",
+      "need": true,
+      "max": 28
+     },
+     "photo": {
+      "kind": "file",
+      "label": "A photograph of it",
+      "of": "picture"
+     },
+     "price": {
+      "kind": "text",
+      "label": "What does it cost?",
+      "max": 8
+     },
+     "hours": {
+      "kind": "number",
+      "label": "How many hours did it take?",
+      "min": 0,
+      "max": 999
+     },
+     "line": {
+      "kind": "text",
+      "label": "What do you say about it?",
+      "max": 56
+     },
+     "state": {
+      "kind": "choice",
+      "label": "Can people have it?",
+      "options": [
+       {
+        "name": "for sale",
+        "label": "Yes"
+       },
+       {
+        "name": "ordered",
+        "label": "Promised to somebody"
+       },
+       {
+        "name": "never again",
+        "label": "Never again"
+       },
+       {
+        "name": "gone",
+        "label": "Gone"
+       }
+      ]
+     },
+     "where": {
+      "kind": "text",
+      "label": "If it is gone: where to?",
+      "max": 40
+     },
+     "shape": {
+      "kind": "choice",
+      "label": "No photograph? Then it is",
+      "options": [
+       {
+        "name": "dress",
+        "label": "A dress"
+       },
+       {
+        "name": "coat",
+        "label": "A coat"
+       },
+       {
+        "name": "shirt",
+        "label": "A shirt"
+       },
+       {
+        "name": "jumper",
+        "label": "A jumper"
+       },
+       {
+        "name": "smock",
+        "label": "A smock"
+       },
+       {
+        "name": "gown",
+        "label": "A long gown"
+       },
+       {
+        "name": "tee",
+        "label": "A blouse"
+       },
+       {
+        "name": "trousers",
+        "label": "Trousers"
+       },
+       {
+        "name": "skirt",
+        "label": "A skirt"
+       },
+       {
+        "name": "frock",
+        "label": "A child's frock"
+       },
+       {
+        "name": "cape",
+        "label": "A cape"
+       },
+       {
+        "name": "tail",
+        "label": "A tailcoat"
+       }
+      ]
+     },
+     "cloth": {
+      "kind": "choice",
+      "label": "made of",
+      "options": [
+       {
+        "name": "linen",
+        "label": "Plain, takes any colour"
+       },
+       {
+        "name": "indigo",
+        "label": "Deep blue"
+       },
+       {
+        "name": "orangewax",
+        "label": "Orange print"
+       },
+       {
+        "name": "redwax",
+        "label": "Red print"
+       },
+       {
+        "name": "birds",
+        "label": "Green with birds"
+       },
+       {
+        "name": "rosette",
+        "label": "Small flowers"
+       },
+       {
+        "name": "smock",
+        "label": "Woven stripes"
+       },
+       {
+        "name": "kente",
+        "label": "Bright weave"
+       },
+       {
+        "name": "satin",
+        "label": "Shiny"
+       },
+       {
+        "name": "velvet",
+        "label": "Velvet"
+       },
+       {
+        "name": "wool",
+        "label": "Dark wool"
+       },
+       {
+        "name": "teddy",
+        "label": "Furry"
+       }
+      ]
+     },
+     "dye": {
+      "kind": "colour",
+      "label": "Its colour, if it is plain"
+     }
+    }
+   }
+  },
+  "covered": {
+   "kind": "group",
+   "ask": "What did you make that you would never part with?",
+   "label": "The one you keep",
+   "fields": {
+    "line": {
+     "kind": "text",
+     "label": "What stands on it",
+     "max": 28
+    },
+    "photo": {
+     "kind": "file",
+     "label": "A photograph of it",
+     "of": "picture"
+    }
+   }
+  }
+ },
+ "look": {
+  "pictures": {
+   "kind": "group",
+   "fields": {
+    "wall": {
+     "kind": "file",
+     "ask": "The wall your rail stands against",
+     "of": "picture",
+     "shape": "16:9"
+    },
+    "shoes": {
+     "kind": "file",
+     "ask": "The shoes that stand around at your place",
+     "of": "picture",
+     "shape": "5:4"
+    },
+    "orangewax": {
+     "kind": "file",
+     "ask": "Your orange print cloth",
+     "of": "picture",
+     "shape": "1:1"
+    },
+    "indigo": {
+     "kind": "file",
+     "ask": "Your blue cloth",
+     "of": "picture",
+     "shape": "1:1"
+    },
+    "linen": {
+     "kind": "file",
+     "ask": "Your plain cloth (it takes any colour)",
+     "of": "picture",
+     "shape": "1:1"
+    },
+    "birds": {
+     "kind": "file",
+     "ask": "Your best printed cloth",
+     "of": "picture",
+     "shape": "1:1"
+    },
+    "smock": {
+     "kind": "file",
+     "ask": "Your woven stripes",
+     "of": "picture",
+     "shape": "1:1"
+    },
+    "kente": {
+     "kind": "file",
+     "ask": "Your woven cloth",
+     "of": "picture",
+     "shape": "1:1"
+    },
+    "rosette": {
+     "kind": "file",
+     "ask": "A small flower print",
+     "of": "picture",
+     "shape": "1:1"
+    },
+    "redwax": {
+     "kind": "file",
+     "ask": "A red print",
+     "of": "picture",
+     "shape": "1:1"
+    },
+    "satin": {
+     "kind": "file",
+     "ask": "Something that shines",
+     "of": "picture",
+     "shape": "1:1"
+    },
+    "velvet": {
+     "kind": "file",
+     "ask": "Velvet, if you have it",
+     "of": "picture",
+     "shape": "1:1"
+    },
+    "wool": {
+     "kind": "file",
+     "ask": "A dark wool",
+     "of": "picture",
+     "shape": "1:1"
+    },
+    "teddy": {
+     "kind": "file",
+     "ask": "Something furry",
+     "of": "picture",
+     "shape": "1:1"
+    }
+   }
+  },
+  "swaps": {
+   "kind": "group",
+   "fields": {
+    "hand": {
+     "kind": "choice",
+     "ask": "Whose hand writes the tags?",
+     "label": "Whose hand writes the tags",
+     "options": [
+      {
+       "name": "annie marker",
+       "label": "Quick marker"
+      },
+      {
+       "name": "again marker",
+       "label": "Neat marker"
+      },
+      {
+       "name": "nextdoor felt",
+       "label": "Round felt pen"
+      }
+     ],
+     "default": "annie marker"
+    }
+   }
+  }
+ },
+ "starts": [
+  "pieces"
+ ],
+ "about": [
+  "words/name",
+  "words/sub",
+  "pieces"
+ ],
+ "bound": [
+  "clothes",
+  "sewing",
+  "knitting",
+  "costumes",
+  "textiles"
+ ],
+ "recipes": [
+  {
+   "as": "photos",
+   "to": "pieces",
+   "takes": "list",
+   "least": 1,
+   "most": 24,
+   "needs": [
+    "picture"
+   ],
+   "map": {
+    "name": "name",
+    "photo": "picture",
+    "price": "price",
+    "line": "note",
+    "when": "when"
+   },
+   "set": {
+    "state": "for sale"
+   },
+   "long": {
+    "name": 28,
+    "price": 8,
+    "line": 56,
+    "when": 24
+   }
+  },
+  {
+   "as": "garments",
+   "to": "pieces",
+   "takes": "list",
+   "least": 1,
+   "most": 24,
+   "map": {
+    "name": "name",
+    "price": "price",
+    "line": "note",
+    "when": "when"
+   },
+   "set": {
+    "state": "for sale"
+   },
+   "vary": {
+    "shape": [
+     "dress",
+     "coat",
+     "shirt",
+     "gown",
+     "smock",
+     "trousers",
+     "skirt",
+     "frock",
+     "tee",
+     "jumper"
+    ],
+    "cloth": [
+     "orangewax",
+     "indigo",
+     "linen",
+     "birds",
+     "smock",
+     "linen",
+     "kente",
+     "satin",
+     "rosette",
+     "redwax"
+    ],
+    "wide": [
+     36,
+     34,
+     30,
+     46,
+     34,
+     30,
+     22,
+     22,
+     30,
+     40
+    ],
+    "pic": [
+     "pic/r-orange.webp",
+     "pic/r-coat.webp",
+     "pic/r-white.webp",
+     "pic/r-birds.webp",
+     "pic/r-smock.webp",
+     "pic/r-trousers.webp",
+     "pic/r-kente.webp",
+     "pic/r-small.webp",
+     "pic/r-blouse.webp",
+     "pic/r-red.webp"
+    ],
+    "dye": [
+     "",
+     "",
+     "#f4f0e6",
+     "",
+     "",
+     "#c58a2c",
+     "",
+     "#f6e9e2",
+     "",
+     ""
+    ]
+   },
+   "long": {
+    "name": 28,
+    "price": 8,
+    "line": 56,
+    "when": 24
+   }
+  }
+ ],
+ "adds": [
+  "orders"
+ ],
+ "ideas": [
+  "a baker's cooling rack: trays slide out, each with what is in it today and a slip to reserve one",
+  "a bike shop's row of wheels on hooks, each tagged with what it came off and what it fits",
+  "a plant swap: pots on a ladder shelf, pull one to the front, its label says what it wants in return"
+ ],
+ "why": "",
+ "bytes": 971916
+}

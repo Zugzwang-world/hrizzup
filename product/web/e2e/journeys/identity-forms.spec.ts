@@ -21,7 +21,7 @@ import { type Engine, stagingKeys } from '../support/test-accounts.ts';
  *
  * Each phase is read one request at a time, 250 ms apart, for 6 seconds from the write's answer, and judged by section 12's rules
  * (`judgeReads`, support/identity.ts): R1, the first read showing the change was sent within 1,500 ms and was rendered (`REVALIDATED` or
- * `MISS`), never a kept copy; R2, on the edge, every read from 2,000 ms on shows it; R3, every flip-back before that is reported (console
+ * `MISS`), never a kept copy; R2, on the edge, every read from 3,000 ms on shows it; R3, every flip-back before that is reported (console
  * and annotation: when it was sent, `x-vercel-cache`, `x-vercel-id`, `age`), never dropped. A phase's problems are asserted once, after
  * the hide, so one run reports all three; a phase in which no read showed the change stops the test, since the next can't start. Where
  * there is no edge (this Mac's `next start`) the cache words are skipped and the strict off-edge rule holds.
