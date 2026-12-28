@@ -5,8 +5,7 @@ import { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import { framesFrom } from '../../lib/players.ts';
 import { pieceFrom } from '../../lib/social/media/piece.ts';
-import { embedAnswer, shelfKey, typeOf } from '../../lib/studio/embed.ts';
-import type { Objects } from '../../lib/studio/objects.ts';
+import { sealed, typeOf } from '../../lib/studio/sealed.ts';
 import { noFile, sendFile } from '../../lib/studio/send-file.ts';
 
 /**
@@ -110,12 +109,6 @@ export async function sealedSites(): Promise<SealedSites> {
         )
       : null;
   };
-  const store = {
-    open: (key: string, range: string | null = null) => {
-      return open(key.slice(shelfKey('').length), 'application/octet-stream', range);
-    },
-  } as Objects;
-
   async function answer(path: string, origin: string, range: string | null): Promise<Response> {
     const [, area, ...at] = path.split('/');
     if (area === 'embed') {
@@ -126,7 +119,9 @@ export async function sealedSites(): Promise<SealedSites> {
       if (site !== 'test' || version !== '1' || !type || !size) return noFile();
       const key = `test/${element}`;
       const one = { key, version: 1, path: rest.join('/'), type, bytes: size, sha256: name };
-      return embedAnswer(one, { origin, range }, store);
+      return sealed(one, { origin, range }, (piece) =>
+        open(name, 'application/octet-stream', piece),
+      );
     }
     if (area === 'files') {
       const [name, type] =

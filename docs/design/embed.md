@@ -1,6 +1,6 @@
 # Elements' files: the gate, the sealed address, files in pieces
 
-How an element of the library gets from the private repository to a page here, and why it can do no harm once it runs there. Written on 28 December 2026 with the code it describes: `product/web/app/embed/`, `app/api/v1/shelf/`, `lib/studio/{gate,embed,objects,send-file}.ts`. "Tried" means tried in Chromium and in Safari's engine; `e2e/journeys/sealed.spec.ts` tries it again on every pull request that runs the Screen check.
+How an element of the library gets from the private repository to a page here, and why it can do no harm once it runs there. Written on 28 December 2026 with the code it describes: `product/web/app/embed/`, `app/api/v1/shelf/`, `lib/studio/{gate,embed,sealed,objects,send-file}.ts`. "Tried" means tried in Chromium and in Safari's engine; `e2e/journeys/sealed.spec.ts` tries it again on every pull request that runs the Screen check.
 
 ## 1. The decision, and what was turned down
 

@@ -4,9 +4,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GET, POST } from '@/app/api/v1/shelf/route.ts';
 import { type MemoryStorage, memoryStorage } from '@/lib/social/media/memory-storage.ts';
 import { packOf } from '@/scripts/shelf-send.ts';
-import { typeOf } from './embed.ts';
 import { type Gate, type Known, knownFiles, PACK_BYTES, takePack, wanted } from './gate.ts';
 import { inBucket } from './objects.ts';
+import { typeOf } from './sealed.ts';
 
 type File = [sha256: string, bytes: Uint8Array];
 const fileOf = (words: string | Uint8Array): File => {

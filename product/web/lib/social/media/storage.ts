@@ -1,4 +1,5 @@
 import { AwsClient } from 'aws4fetch';
+import type { MediaRead } from './piece.ts';
 
 /**
  * Where uploads are signed, read and kept (docs/social/media-design.md, 7.2 and 7.3): the website's two R2
@@ -85,15 +86,6 @@ export type Storage = {
   openMedia(key: string, options?: { range?: string } & Signal): Promise<MediaRead | null>;
   /** Every file of the media bucket whose key begins with `prefix`, with its size. */
   listMedia(prefix: string, options?: Signal): Promise<Map<string, number>>;
-};
-
-/** A read of the media bucket, as the bucket answered it: `length` is what this answer carries, `range` its `Content-Range`. */
-export type MediaRead = {
-  status: 200 | 206 | 416;
-  type: string;
-  length: number;
-  range?: string;
-  body: ReadableStream<Uint8Array> | null;
 };
 
 type Env = Readonly<Record<string, string | undefined>>;

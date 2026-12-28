@@ -1,4 +1,4 @@
-import type { MediaRead } from '@/lib/social/media/storage.ts';
+import type { MediaRead } from '@/lib/social/media/piece.ts';
 
 /**
  * How `/embed` and `/files` answer (docs/design/embed.md, rule 8). An address there never changes what it holds, so a browser keeps it

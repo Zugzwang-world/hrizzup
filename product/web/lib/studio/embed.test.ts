@@ -5,8 +5,9 @@ import { GET, HEAD, OPTIONS } from '@/app/embed/[...at]/route.ts';
 import { framesFrom } from '@/lib/players.ts';
 import { memoryStorage } from '@/lib/social/media/memory-storage.ts';
 import config from '../../next.config.ts';
-import { embedAnswer, embedFile, originFor, policyFor, shelfKey, typeOf } from './embed.ts';
+import { embedAnswer, embedFile, originFor, shelfKey } from './embed.ts';
 import { inBucket } from './objects.ts';
+import { policyFor, typeOf } from './sealed.ts';
 
 afterEach(() => vi.unstubAllEnvs());
 

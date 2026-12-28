@@ -3,8 +3,8 @@ import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/p
 import { dirname, join } from 'node:path';
 import { Readable } from 'node:stream';
 import { currentEnvironment } from '@/lib/env.ts';
-import { pieceFrom, simpleRange } from '@/lib/social/media/piece.ts';
-import { type MediaRead, mediaStorage, type Storage } from '@/lib/social/media/storage.ts';
+import { type MediaRead, pieceFrom, simpleRange } from '@/lib/social/media/piece.ts';
+import { mediaStorage, type Storage } from '@/lib/social/media/storage.ts';
 
 /**
  * Where the builder keeps bytes, one interface over two places: the environment's media bucket, and a folder on this machine and in

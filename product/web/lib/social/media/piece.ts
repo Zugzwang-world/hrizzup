@@ -1,4 +1,11 @@
-import type { MediaRead } from './storage.ts';
+/** A read of a stored object, as the bucket answers it: `length` is what this answer carries, `range` its `Content-Range`. */
+export type MediaRead = {
+  status: 200 | 206 | 416;
+  type: string;
+  length: number;
+  range?: string;
+  body: ReadableStream<Uint8Array> | null;
+};
 
 /**
  * One simple piece as `Range` writes it (`bytes=0-1`, `bytes=5-`, `bytes=-500`), or null for everything else: several pieces at once, a
