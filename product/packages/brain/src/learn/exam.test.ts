@@ -14,7 +14,9 @@ import { MOST_SHARE, rehearse, rehearseNeedy, stage, type Trial } from './rehear
 
 const trials = rehearse(NOTHING_LEARNT, 8);
 const visits = rehearseNeedy(NOTHING_LEARNT, 8);
-const written = reachedBy(trials, NOTHING_LEARNT, visits);
+/** Each page after each idea, carried out once for all the tests here. */
+const carried: Parameters<typeof needsMet>[2] = new Map();
+const written = reachedBy(trials, NOTHING_LEARNT, visits, carried);
 const full = (page: PageLike) => ({ v: 2, open: true, ...page }) as unknown as Page;
 
 describe('the exam’s needs', () => {
@@ -67,7 +69,7 @@ describe('the exam’s needs', () => {
           };
         }),
       );
-    const [a, b] = [needsMet(visits, NOTHING_LEARNT), needsMet(others, NOTHING_LEARNT)];
+    const [a, b] = [written.needs, needsMet(others, NOTHING_LEARNT)];
     expect(Math.abs(a - b) / a).toBeLessThan(0.05);
   });
 
@@ -75,7 +77,7 @@ describe('the exam’s needs', () => {
     // Blank the draws of the first `k` trials, as a version that gave no idea there would.
     const blanked = (k: number): Trial[] =>
       visits.map((one, i) => (i < k ? { ...one, ideas: [] } : one));
-    const reach = (k: number) => needsMet(blanked(k), NOTHING_LEARNT) / written.needs;
+    const reach = (k: number) => needsMet(blanked(k), NOTHING_LEARNT, carried) / written.needs;
     // The least number of trials blanked for it to fall below the floor.
     let [low, high] = [0, visits.length];
     while (high - low > 1) {
