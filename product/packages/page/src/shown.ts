@@ -4,7 +4,7 @@ import { isOwn } from './limits.ts';
 import { SHOWN_FACTS } from './own.ts';
 import { partsOf } from './path.ts';
 import type { Records } from './record.ts';
-import { type From, fillIn, fromsIn, isFrom, takeFrom } from './resolve.ts';
+import { type From, fillIn, fromsIn, isFrom, pouredIn, takeFrom } from './resolve.ts';
 import type { Facts, FileId, Json, Link, List, Page, Thing } from './types.ts';
 import { factsShown, recordOf } from './words.ts';
 
@@ -68,14 +68,15 @@ export function shown(page: Page, link: Pick<Link, 'shows'>, shelf?: Records): P
       };
       return without({ ...thing, look }, gone);
     }
+    const record = recordOf(thing, shelf);
     const take = (from: From): Json | undefined => {
       if (isOff(hide, items, from)) return undefined;
       const isList = from.$from.startsWith('lists/') && partsOf(from.$from).length === 2;
       if (!isList) return fillIn(takeFrom(page, from) ?? null, () => undefined);
-      if (shelf || isOwn(thing.is)) return takeFrom(page, from, recordOf(thing, shelf));
+      if (shelf || isOwn(thing.is)) return takeFrom(page, from, record);
       return lists.use(from, items);
     };
-    const fill = takeOut(fillIn(thing.fill, take) ?? {}, items);
+    const fill = takeOut(pouredIn(thing.fill, record, take), items);
     return without({ ...thing, fill }, gone);
   });
 
