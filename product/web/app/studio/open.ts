@@ -1,4 +1,5 @@
-import type { Files, Page } from '@hrizzup/page';
+import { type ElementRecord, type Files, filesOf, type Page, shown } from '@hrizzup/page';
+import { shelf } from '@hrizzup/shelf/all';
 import { headers } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
 import { cache } from 'react';
@@ -11,6 +12,7 @@ import { trials } from '@/components/studio/try/starts.ts';
 import { siteOrigin, studioEnabled } from '@/lib/env.ts';
 import { calls } from '@/lib/studio/calls/index.ts';
 import { contextOf, meOf } from '@/lib/studio/handle.ts';
+import { linkSeen } from '@/lib/studio/links.ts';
 import { Refusal } from '@/lib/studio/refusal.ts';
 import { studio } from '@/lib/studio/server.ts';
 
@@ -87,6 +89,66 @@ export async function behind(id: string): Promise<Behind | null> {
     if (error instanceof Refusal) return null;
     throw error;
   }
+}
+
+/** A page as one of its links shows it, to be printed. */
+export type ToPrint = {
+  page: Page;
+  files: Files;
+  /** What the shelf knows of its elements, so their lists can be printed. */
+  records: ElementRecord[];
+  /** The links a sheet of paper can lead to, those that open nothing left out. */
+  links: { id: string; name: string; says: string }[];
+  /** The one it is about. */
+  at: { id: string; url: string } | null;
+  /** The page has changed since it went live: paper shows what a visitor finds. */
+  old: boolean;
+};
+
+/**
+ * What a flyer or a card shows is made on the server by the same rule as what a visitor gets (`shown`), so nothing a link hides reaches
+ * paper, nor this browser. Before a page is live it is drawn from the draft, with a code that leads nowhere yet.
+ */
+export async function toPrint({ id, start }: Opened, want: unknown): Promise<ToPrint> {
+  const context = isTrial(id) ? null : await asking();
+  const seen = (page: Page, files: Files, link: Parameters<typeof shown>[1]) => {
+    const print = shown(page, link, shelf);
+    const named = filesOf(print).flatMap((one) => (files[one] ? [[one, files[one]]] : []));
+    const records = new Set(print.things.map(({ is, ver }) => shelf.get(is, ver)));
+    return {
+      page: print as Page,
+      files: Object.fromEntries(named) as Files,
+      records: [...records].filter((one) => one !== undefined),
+    };
+  };
+  const { links, live } = context
+    ? await context.store.links.list(context.me, id)
+    : { links: [], live: null };
+  const origin = siteOrigin();
+  const opens = links
+    .map((link) => linkSeen(link, origin, live?.name ?? null))
+    .filter((link) => live && !live.off && !link.off && link.address)
+    .filter((link) => !link.ends || Date.parse(link.ends) > Date.now());
+  const one = opens.find((link) => link.id === want) ?? opens[0];
+  if (!context || !live || !one) {
+    const main = links.find((link) => link.sort === 'main') ?? { show: [], hide: [], news: 'show' };
+    return { ...seen(start.page, start.files, main), links: [], at: null, old: false };
+  }
+  const [version, row] = await Promise.all([
+    context.store.versions.get(context.me, id, live.v),
+    context.store.pages.get(context.me, id),
+  ]);
+  return {
+    ...seen(version.page, version.files, one),
+    links: opens.map(({ id, name, sort, address }) => ({
+      id,
+      name: sort === 'main' ? '' : name,
+      // Nobody types twenty-two letters: a private link is only ever scanned.
+      says: sort === 'main' ? address.replace(/^https?:\/\//, '') : '',
+    })),
+    at: { id: one.id, url: one.address },
+    old: row.rev !== version.rev,
+  };
 }
 
 /** The one address somebody has for a page of their own. Null when they have none yet, or can have several. */

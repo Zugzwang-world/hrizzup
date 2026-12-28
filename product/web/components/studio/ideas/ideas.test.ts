@@ -1,7 +1,16 @@
-import type { Page } from '@hrizzup/page';
+import {
+  type ElementRecord,
+  isOwn,
+  newStops,
+  ownRecords,
+  type Page,
+  type Records,
+} from '@hrizzup/page';
+import { shelf } from '@hrizzup/shelf/all';
 import { describe, expect, it } from 'vitest';
 import { setTime, seven, toggleDay, twice } from '../hours.ts';
-import { carryOut, ideasOf, isSeen, meanwhile } from './ideas-of.ts';
+import { oneLetter, radioBench, threeElements } from '../try/pages.ts';
+import { broughtBy, carryOut, type Idea, ideasOf, isSeen, meanwhile } from './ideas-of.ts';
 import { FIRST, type Moment, QUIET, waitFor } from './timing.ts';
 
 const at = (more: Partial<Moment>): Moment => ({
@@ -85,6 +94,47 @@ describe('an idea on the page', () => {
     if (!about) throw new Error('No idea about the list');
     expect(await carryOut(about, page, meanwhile(about))).not.toBeNull();
     expect(await carryOut(about, { ...page, lists: [] }, meanwhile(about))).toBeNull();
+  });
+});
+
+/** Every idea there is for a page, one after the other, as somebody meets them who always says "Not now". */
+async function everyIdea(page: Page): Promise<Idea[]> {
+  const all: Idea[] = [];
+  for (;;) {
+    const shown = all.map((one) => one.id);
+    const next = (await ideasOf(page, [], { shown })).filter((one) => !shown.includes(one.id));
+    if (next.length === 0) return all;
+    all.push(...next);
+  }
+}
+
+describe('every idea for a page', () => {
+  const own: Readonly<Record<string, ElementRecord>> = ownRecords;
+  const records: Records = { get: (is, ver) => (isOwn(is) ? own[is] : shelf.get(is, ver)) };
+  const allowed = { by: { who: 'hand' }, files: { has: () => true } } as const;
+
+  it.each(Object.entries({ radioBench, oneLetter, threeElements }))(
+    'can stand on it, by the rules the server keeps: %s',
+    async (_, page) => {
+      for (const idea of await everyIdea(page)) {
+        const shown = await carryOut(idea, page, meanwhile(idea));
+        if (!shown) expect(idea.asks, idea.says).toBeDefined();
+        else expect(newStops(page, shown.page, records, allowed), idea.says).toEqual([]);
+      }
+    },
+  );
+  it('may bring something from the library, filled with the list it is about', async () => {
+    const ideas = await everyIdea(radioBench);
+    const all = await Promise.all(ideas.map((idea) => carryOut(idea, radioBench)));
+    const brought = all.flatMap((shown) => (shown ? broughtBy(radioBench, shown.page) : []));
+    expect(brought.length).toBeGreaterThan(3);
+    const lists = radioBench.lists.map(({ id }) => `lists/${id}`);
+    expect(brought.some(({ fill }) => lists.some((at) => JSON.stringify(fill).includes(at)))).toBe(
+      true,
+    );
+    // Nothing is poured into it that the idea doesn't speak of; the page's name may stand on it.
+    const map = brought.find(({ is }) => is === 'small/the-map-i-draw');
+    expect(map?.fill).toEqual({ words: { hereLine: { $from: 'name' } } });
   });
 });
 

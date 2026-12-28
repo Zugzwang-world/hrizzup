@@ -16,10 +16,12 @@ The builder's two-day run, 28 to 30 December 2026. This lane is what a person bu
 - **The page as on a laptop** on the links screen and under "It's live", with the phone beside it to choose; a link says how many things and lines it hides.
 - **A person's own AI** comes in through lane G's door: the code, the knock, what it is doing, its question, pause and end.
 - **Without a connection** the studio says so once, keeps what is written, and goes on when it is back.
+- **Elements in "Add":** the library stands in the Add drawer, and what is picked arrives filled with what the page already says. Ideas know the library and the day, and nothing covers the little bar.
+- **A flyer and business cards of each link** (`/studio/print`), made by the browser's own print window, on lane E's sheets.
 
 ## Next
 
-- Elements in "Add", the flyer and the card, and ideas out of the library, once lane E's marketplace is in. Paper to page, scissors, colours out of a photograph, a song, a sound. Messages, gifts and people met with lane A's calls.
+- Paper to page, scissors, colours out of a photograph, a song, a sound. Messages, gifts and people met with lane A's calls. The codes for a gift and for people met can be printed once those calls are in (`PRINTS_CODES` in `components/studio/addresses.ts`).
 
 ## Decisions
 

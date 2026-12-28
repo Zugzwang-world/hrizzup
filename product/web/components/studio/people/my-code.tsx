@@ -11,7 +11,7 @@ import { toast } from '@/components/ui/toast.ts';
 import { people } from '@/content/words/people.ts';
 import { says } from '@/content/words/studio.ts';
 import { linkWords } from '@/content/words/studio-links.ts';
-import { PRINTS } from '../addresses.ts';
+import { PRINTS_CODES } from '../addresses.ts';
 import { ask } from '../calls.ts';
 import { useGo } from '../go.ts';
 import { Lost } from '../lost.tsx';
@@ -79,7 +79,7 @@ export function MyCode({ name }: { name: string }) {
               <Button onClick={() => void sendLink(mine.address as string, mine.name)}>
                 {linkWords.send}
               </Button>
-              {PRINTS && <Button href="/studio/print">{words.print}</Button>}
+              {PRINTS_CODES && <Button href="/studio/print">{words.print}</Button>}
               <Button kind="quiet" onClick={() => setSure(true)}>
                 {words.renew}
               </Button>

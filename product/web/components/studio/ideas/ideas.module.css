@@ -166,10 +166,15 @@
   transform-origin: 0 0;
 }
 
+/* Side by side where there is room; one under the other they begin on one line. */
 .foot {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 8px 16px;
+}
+
+.foot > :last-child {
+  padding-inline: 0;
 }
 
 .told {
