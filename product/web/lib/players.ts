@@ -14,6 +14,10 @@ export const PLAYER_HOSTS = [
  * Where a frame on our pages may lead: our own site, the bot check, the players. Without it, an element in its sealed frame could leave
  * for another address and take along what it was given (tried in both engines; docs/design/embed.md, section 4).
  */
-export const framesFrom = `frame-src 'self' https://challenges.cloudflare.com ${PLAYER_HOSTS.map(
-  (host) => `https://${host}`,
-).join(' ')}`;
+export const framesFrom = [
+  "frame-src 'self' https://challenges.cloudflare.com",
+  ...PLAYER_HOSTS.map((host) => `https://${host}`),
+].join(' ');
+
+/** Vercel puts its own toolbar, in a frame, on every page of a preview, and nowhere else. */
+export const framesOnPreview = `${framesFrom} https://vercel.live`;

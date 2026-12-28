@@ -2,7 +2,7 @@ import { fileOf } from '@hrizzup/shelf/files';
 import { buildCustomRoute } from 'next/dist/lib/build-custom-route.js';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { GET, HEAD, OPTIONS } from '@/app/embed/[...at]/route.ts';
-import { framesFrom } from '@/lib/players.ts';
+import { framesFrom, framesOnPreview } from '@/lib/players.ts';
 import { memoryStorage } from '@/lib/social/media/memory-storage.ts';
 import config from '../../next.config.ts';
 import { embedAnswer, embedFile, originFor, shelfKey } from './embed.ts';
@@ -205,6 +205,20 @@ describe('the headers every address gets', () => {
       expect(headersOf(path).get('X-Frame-Options'), path).toBe('DENY');
       expect(headersOf(path).get('Content-Security-Policy'), path).toBe(framesFrom);
       expect(headersOf(path).get('X-Content-Type-Options'), path).toBe('nosniff');
+    }
+  });
+
+  it("only a preview's pages may also hold Vercel's own toolbar", async () => {
+    vi.stubEnv('VERCEL', '1');
+    for (const [name, policy] of [
+      ['preview', framesOnPreview],
+      ['staging', framesFrom],
+      ['production', framesFrom],
+    ] as const) {
+      vi.stubEnv('VERCEL_TARGET_ENV', name);
+      const all = ((await config.headers?.()) ?? []).flatMap((rule) => rule.headers);
+      const found = all.filter((one) => one.key === 'Content-Security-Policy');
+      expect(found, name).toEqual([{ key: 'Content-Security-Policy', value: policy }]);
     }
   });
 

@@ -1,6 +1,6 @@
 import type { NextConfig } from 'next';
 import { currentEnvironment, studioEnabled } from './lib/env.ts';
-import { framesFrom } from './lib/players.ts';
+import { framesFrom, framesOnPreview } from './lib/players.ts';
 import { afterFilesRewrites } from './lib/routing/rewrites.ts';
 
 const securityHeaders = [
@@ -74,7 +74,12 @@ const config: NextConfig = {
       },
       {
         source: '/((?!embed/|files/).*)',
-        headers: [{ key: 'Content-Security-Policy', value: framesFrom }],
+        headers: [
+          {
+            key: 'Content-Security-Policy',
+            value: currentEnvironment() === 'preview' ? framesOnPreview : framesFrom,
+          },
+        ],
       },
       ...['/embed', '/files', '/link', '/gift', '/meet'].map((at) => ({
         source: `${at}/:path*`,

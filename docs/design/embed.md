@@ -58,7 +58,7 @@ HTML:  sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-f
 Else:  default-src 'none'; sandbox
 ```
 
-**7. The page around it** carries `X-Frame-Options: DENY` and a `frame-src` that names only our own frames, the players and the check at sign-in (`next.config.ts`, `lib/players.ts`). The second is what keeps an element from leaving with what it knows. `/embed/` alone goes without the first. The addresses that belong to one person (`/link`, `/gift`, `/meet`) send no referrer and stay out of search engines.
+**7. The page around it** carries `X-Frame-Options: DENY` and a `frame-src` that names only our own frames, the players and the check at sign-in (`next.config.ts`, `lib/players.ts`); on a preview also Vercel's own toolbar. The second is what keeps an element from leaving with what it knows. `/embed/` alone goes without the first. The addresses that belong to one person (`/link`, `/gift`, `/meet`) send no referrer and stay out of search engines.
 
 **8. The frame** is `sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms"` with `referrerpolicy="no-referrer"`, never `allow-same-origin`. If it loads a second time by itself, it has gone somewhere: take it away and put the still back.
 
