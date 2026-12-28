@@ -60,10 +60,11 @@ create table brain.refusals (day date, why text, times integer not null, primary
 create table brain.versions (number integer primary key, made_at timestamptz not null, passed boolean not null,
   stale boolean not null default false, knowledge jsonb, report jsonb);        -- at most 64 KB and 256 KB
 create table brain.struck (way text primary key check (way ~ '^[a-z0-9-]{2,48}$'), at timestamptz not null);
+create table brain.leaving (thing bytea not null, at timestamptz not null);  -- records still to take out: the store was busy
 
 -- Granted to hrizzup_app, the site's role inside a transaction that carries the person's claims:
 brain.offer(kind text, who uuid, thing text, digest jsonb, place text) returns jsonb    -- {in: true} or {in: false, why}
-brain.forget(thing text) returns jsonb                                                  -- {gone}
+brain.forget(thing text) returns jsonb                                                  -- {gone: true}, or {gone: false}: ask again
 brain.live() returns jsonb                                                              -- {version, knowledge, struck, due, keep}
 brain.learn_begin(at_once boolean) returns jsonb                                        -- {run, records, struck} or {run: null, why}
 brain.learn_end(run uuid, knowledge jsonb, report jsonb, passed boolean) returns jsonb  -- {version} or {version: null, why}
@@ -75,8 +76,10 @@ brain.switch_on(is_on boolean) returns jsonb
 -- Granted to nobody:
 brain._words() returns text[]   brain._keys() returns text[]   brain._plain(j jsonb) returns boolean   -- immutable
 brain._salted(what text) returns bytea   brain._forget(who uuid, thing text) returns integer   brain._tidy() returns jsonb
-studio._tell_brain()    -- trigger on studio.live, after delete or a new page_id: _forget(null, old.page_id)
-identity._tell_brain()  -- trigger on identity.account_members, after delete, when the person has no row left: _forget(old.user_id, null)
+brain._let_go(who uuid, thing text) returns boolean   brain._waiting(out first_read, out first_left)
+brain._words_for(key text) returns text[]   brain._shaped(j jsonb) returns boolean       -- section 2's shape: each key with its own words
+studio._tell_brain()    -- trigger on studio.live, after delete, a new page_id or off: _let_go(null, old.page_id)
+identity._tell_brain()  -- trigger on identity.account_members, after delete, when the person has no row left: _let_go(old.user_id, null)
 ```
 
 All are `security definer` with `search_path = ''` and a comment. Bodies in `brain` name nothing outside it but `auth.uid` and `private.signed_in_admin`. No trigger on `auth.users`: a test forbids it.
@@ -85,13 +88,13 @@ All are `security definer` with `search_path = ''` and a comment. Bodies in `bra
 2. **`_salted`** is sha256 of the salt and `voice:<sign-in id>`, `thing:<page or remix id>` or `place:<UTC day>:<place>`.
 3. **`offer`** judges the digest before it touches a row. `who`: a page by anybody but `auth.uid()`, a remix without an admin signed in; nothing else happens. `off`. `shape`: `_plain` (asked first: a failed check prints the row into a log) and every key there. For pages `few` (`own` under 3), `quick` (`minutes` under 2). A new thing: `flood` when its place holds 20 records of that day (advisory lock), else a row with the place's crowd of that day, or a new one.
 4. **A known thing:** the same digest changes nothing. Otherwise the old one becomes `before` if it has stood a day, and the new one gets `at` now. `voice` is the last publisher.
-5. **Every other refusal, and every error (caught: `error`), takes the record out** and adds one to `refusals`, so an old digest never outlives what the page shows.
-6. **`_forget`** locks `settings` if there is something to delete. If a deleted row had been read: versions made since are `stale`, `left_at` is set if empty, a run under way is cancelled (`run`, `begun_at` null). It may raise; the site tries again.
+5. **Every other refusal, and every error once it is clear whose page it is (caught: `error`), takes the record out** and adds one to `refusals`, so an old digest never outlives what the page shows.
+6. **`_forget`** locks `settings` if there is something to delete. If a deleted row had been read: versions made since are `stale`, `left_at` is set if empty, a run under way is cancelled (`run`, `begun_at` null). It may wait and raise, so a publish, a takedown and a deletion reach it through **`_let_go`** alone: 200 ms at most, once a transaction, and what can't be done then is written into `leaving`, which waits for nobody. Whoever has the settings next (`learn_begin`, `learn_end`, `go_back`, `_tidy`) empties `leaving` first; `live` and `console` count it as gone already (`_waiting`).
 7. **`live`:** the newest version that passed, has knowledge, isn't above `held`, and isn't stale (or `left_at` is younger than a day). None, or off: null, the written book. `struck` always. `due`: on, and `begun_at` empty or over a day old. `keep`: at most 600 seconds, never past the lapse.
-8. **`learn_begin`** locks `settings`: `off`, `running` (a run under five minutes old), `not yet` (begun within a day, unless at once). It hands out `digest` if that stood a day, with `before`, else `before` alone: the newest 5,000, by day, kind and digest, voices and crowds numbered by first appearance. Sets `read_at`.
+8. **`learn_begin`** locks `settings`: `off`, `running` (a run under five minutes old), `not yet` (begun within a day, unless at once). It hands out `digest` if that stood a day, with `before`, else `before` alone: the newest 5,000, by day, kind and digest, voices and crowds numbered by first appearance. Sets `read_at` where it is empty: the first read counts, or an older version could outlive somebody it had read.
 9. **`learn_end`:** `late` unless `run` is the current one. Empties stale versions, adds the next, with knowledge only if it passed, clears `run` and `left_at`.
-10. **`_tidy`** joins `private.tidy()` as `'brain'`: places of earlier days, refusals over 90 days, lapsed versions' contents, all but the last 90 versions.
-11. **`console`:** on, held, running; 30 versions with their reports; 30 days of arrivals and refusals; strikes. Counts in fives, 1 to 4 as null.
+10. **`_tidy`** is a job of its own, every hour (`brain-tidy`), so that what a stale version held is gone within the day: places of earlier days, refusals over 90 days, lapsed versions' contents, all but the last 90 versions, the one that is live and the one `held` names.
+11. **`console`:** on, held, running; 30 versions with their reports; 30 days of arrivals and refusals; strikes. Counts in fives, nothing under five different voices.
 
 Tried: all of it, exact forgetting included.
 

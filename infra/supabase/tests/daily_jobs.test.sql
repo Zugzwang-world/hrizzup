@@ -1,15 +1,17 @@
--- Tests for migrations/*_stop_retired_jobs.sql (the reset, step M1; docs/reset/database.md, section 3): the two
--- scheduled jobs that stay and the daily tidy one of them runs. Run by the Database check on every pull request
--- against a fresh database; everything runs in a transaction that is rolled back (and Supabase Cron's own runs, in
--- their own transactions, never see what these tests make).
+-- Tests for migrations/*_stop_retired_jobs.sql (the reset, step M1; docs/reset/database.md, section 3): the
+-- two scheduled jobs that stay, beside the brain's own (migrations/*_brain.sql), and the daily tidy one of
+-- them runs. Run by the Database check on every pull request against a fresh database; everything runs in a
+-- transaction that is rolled back (and Supabase Cron's own runs, in their own transactions, never see what
+-- these tests make).
 --
--- It proves: the schedule is exactly two jobs, `cron-history` and `daily-tidy`, both owned by the migration's role
--- (so `scheduled_jobs.py reload` has jobs to re-save); the five entry points only the old seven jobs ran are gone;
--- and `private.tidy()` does exactly its work and nothing more: a request older than 30 days goes, a newer one
--- stays; a waiting upload past its time (a dead check's lease included) is refused as expired with its lease
--- cleared; a waiting upload still in time and a ready one are left as they were; the answer says what it did,
--- and a second run finds nothing. Only the function's owner may run it, it isn't `security definer`, and it
--- trusts no search path. Every key, hash and ID here is made-up and low-entropy.
+-- It proves: the schedule is exactly three jobs, `brain-tidy`, `cron-history` and `daily-tidy`, all owned by
+-- the migration's role (so `scheduled_jobs.py reload` has jobs to re-save); the five entry points only the
+-- old seven jobs ran are gone; and `private.tidy()` does exactly its work and nothing more: a request older
+-- than 30 days goes, a newer one stays; a waiting upload past its time (a dead check's lease included) is
+-- refused as expired with its lease cleared; a waiting upload still in time and a ready one are left as they
+-- were; the answer says what it did, and a second run finds nothing. Only the function's owner may run it, it
+-- isn't `security definer`, and it trusts no search path. Every key, hash and ID here is made-up and
+-- low-entropy.
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
@@ -70,10 +72,11 @@ select pg_temp.as_app(null, format(
 select results_eq(
   $$select jobname::text, schedule::text, command::text, username::text, database = current_database(), active
     from cron.job order by jobname$$,
-  $$values ('cron-history', '23 3 * * *', 'delete from cron.job_run_details where end_time < now() - interval ''2 days''',
+  $$values ('brain-tidy', '7 * * * *', 'select brain._tidy()', 'postgres', true, true),
+           ('cron-history', '23 3 * * *', 'delete from cron.job_run_details where end_time < now() - interval ''2 days''',
             'postgres', true, true),
            ('daily-tidy', '41 3 * * *', 'select private.tidy()', 'postgres', true, true)$$,
-  'Supabase Cron runs exactly two jobs, as the migration''s role: the run log''s tidy at 03:23 UTC and the daily tidy at 03:41'
+  'Supabase Cron runs exactly three jobs, as the migration''s role: the brain''s tidy every hour, the run log''s tidy at 03:23 UTC and the daily tidy at 03:41'
 );
 
 -- What only the old jobs ran is gone ----------------------------------------------------------------------------------------

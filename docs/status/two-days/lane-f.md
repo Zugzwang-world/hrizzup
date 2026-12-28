@@ -16,9 +16,11 @@ The independent engine that knows how pages are put together and offers the next
 - **The learning** (`src/learn/`): what many people found by themselves becomes a way in our own words, after ten people, three parts of life and five days, and only when luck would do it less than once in a thousand times. Every version sits an exam on the invented pages. Nothing false among 3,000 random people; a real habit of four in ten shows at 100 to 400.
 - `suggest` looks ahead, so that of every four ideas two ask and one is from far away, wherever the page has them.
 
+- **The database's own schema `brain`:** one gate, one record a page under scrambled numbers, versions, strikes, and exact forgetting: after somebody leaves, the learner is handed the same bytes as if they had never been there. Attacked by a second reader and mended; 337 tests, seven of them with two sessions at once.
+
 ## Doing
 
-- The database's own schema (built, being mended after its second reader), the site's side and the console page (built).
+- The learning's counting, mended after its second reader; the site's side and the console page (built).
 
 ## Next
 
@@ -42,6 +44,9 @@ The independent engine that knows how pages are put together and offers the next
 - One person's single idea is never handed on. A way needs ten people from three parts of life who found it on their own.
 - An idea of ours that somebody takes never counts as somebody finding it, so the brain can't learn from its own echo.
 - The gate makes its digest from fixed words inside the publish itself, so nobody's words, not even an element's name, can reach the store.
+
+- A publish, a takedown and a deletion never wait more than about half a second for the brain, and never fail because of it. What it couldn't do at once it writes down and does first next time.
+- The brain's tidy is its own hourly job, so nothing of somebody who left stays longer than a day.
 
 ## Open
 
