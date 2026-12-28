@@ -4,13 +4,13 @@ import { readAtMost } from '../studio/handle.ts';
 import { studio } from '../studio/server.ts';
 import { YOUR_AI } from './invite.ts';
 import type { Schema } from './shape.ts';
-import { type Args, type Door, INSTRUCTIONS, TOOLS, use } from './tools.ts';
+import { type Args, type Door, INSTRUCTIONS, type Said, TOOLS, use } from './tools.ts';
 
 /**
  * The door for a person's own AI at `/api/v1/connect` (docs/design/ai-door.md, rule 7): the Model Context Protocol over HTTP, without a
  * sign-in and without a memory. What lets an AI in is the code its person gave it and their tap; so no cookie, key or other header is
- * read here, only what the app calls itself. A request is one message of at most 64 KB. Answers are text alone: some apps hand their AI
- * only one half of an answer that has two.
+ * read here, only what the app calls itself. A request is one message of at most 64 KB. Answers are text, with a picture
+ * where one was asked for, and never the same thing in two forms: some apps hand their AI only one of them.
  */
 const MOST_BODY = 64 * 1024;
 
@@ -85,24 +85,30 @@ function serverFor(door: Door): McpServer {
       // biome-ignore lint/suspicious/noExplicitAny: the package reads the arguments' type from a schema we made by hand.
       (async (args: unknown, context: any): Promise<CallToolResult> => {
         const signal: AbortSignal | undefined = context?.mcpReq?.signal;
-        const { text, isError, how } = await use(
+        const { text, picture, isError, how } = await use(
           tool,
           { ...door, ...(signal ? { signal } : {}) },
           isArgs(args) ? args : {},
-        ).catch((error: unknown) => {
+        ).catch((error: unknown): Said => {
           console.error(
             `door: ${tool.name} failed: ${error instanceof Error ? error.name : 'unknown'}`,
           );
           if (process.env.NODE_ENV === 'development') console.error(error);
           return {
             text: "That didn't work here. The page is fine. Try again.",
-            isError: true as const,
+            isError: true,
             how: 'broken',
           };
         });
         // Never a word of anybody's, an id or a code.
         console.info(`door: ${tool.name} ${door.app} ${how} ${Date.now() - door.began}`);
-        return { content: [{ type: 'text', text }], ...(isError ? { isError } : {}) };
+        return {
+          content: [
+            { type: 'text', text },
+            ...(picture ? [{ type: 'image' as const, data: picture, mimeType: 'image/jpeg' }] : []),
+          ],
+          ...(isError ? { isError } : {}),
+        };
         // biome-ignore lint/suspicious/noExplicitAny: as above.
       }) as any,
     );

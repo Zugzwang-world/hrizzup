@@ -122,5 +122,5 @@ export async function withClaude(studio: StudioTested) {
         | { text?: string }
         | undefined
     )?.text;
-  return { ...all, use, hand, text };
+  return { ...all, app: claude, use, hand, text };
 }
