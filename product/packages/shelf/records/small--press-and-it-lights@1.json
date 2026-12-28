@@ -338,7 +338,7 @@
    "takes": "list",
    "sorts": [
     "places",
-    "days"
+    "days", "loves"
    ],
    "least": 1,
    "most": 60,

@@ -1,0 +1,471 @@
+{
+ "key": "core/shelf",
+ "version": 1,
+ "plug": 1,
+ "name": "Shelf",
+ "says": "The films, books, records and things you would not lend to everybody, on a shelf that looks like yours. Take any of them off, and it says why it stands there.",
+ "group": "collections",
+ "suits": [
+  "everybody",
+  "readers",
+  "film lovers",
+  "record collectors",
+  "bookshops",
+  "record shops",
+  "libraries",
+  "teachers",
+  "families"
+ ],
+ "job": [
+  "my shelf",
+  "what I love",
+  "who I am"
+ ],
+ "kind": "wall or shelf",
+ "mood": [
+  "cozy",
+  "nostalgic",
+  "gentle"
+ ],
+ "colour": [
+  "many"
+ ],
+ "goes": [
+  "books and writing",
+  "film and television",
+  "music",
+  "collecting",
+  "home and family"
+ ],
+ "loud": "in between",
+ "does": "Tilt your head, read the backs, take one off and see why it stands there",
+ "remix": "look",
+ "size": {
+  "narrow": 1.6,
+  "wide": 3.4,
+  "turn": 760,
+  "half": true
+ },
+ "front": {
+  "file": "front.html",
+  "tall": {
+   "phone": 790,
+   "laptop": 430
+  },
+  "least": 300
+ },
+ "full": {
+  "file": "full.html"
+ },
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
+ "fill": {
+  "titles": {
+   "kind": "long_text",
+   "ask": "Which four films, books or records could you not do without? One on each line, and as many more as you like",
+   "from": "loves",
+   "max": 9000
+  },
+  "exported": {
+   "kind": "doc",
+   "ask": "Do you keep a list on Letterboxd, Goodreads, StoryGraph or Discogs? Give us the file they export",
+   "max": 262144
+  },
+  "line": {
+   "kind": "text",
+   "ask": "What would you write on the edge of the board?",
+   "from": "line",
+   "max": 48
+  },
+  "items": {
+   "kind": "list",
+   "ask": "Which ones do you want to say something about, or show a picture of?",
+   "max": 400,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "kind": {
+      "kind": "choice",
+      "ask": "What is it?",
+      "options": [
+       {
+        "name": "film",
+        "label": "A film"
+       },
+       {
+        "name": "book",
+        "label": "A book"
+       },
+       {
+        "name": "record",
+        "label": "A record"
+       },
+       {
+        "name": "thing",
+        "label": "A thing"
+       }
+      ],
+      "default": "book"
+     },
+     "title": {
+      "kind": "text",
+      "ask": "What is it called?",
+      "max": 120
+     },
+     "by": {
+      "kind": "text",
+      "ask": "Who made it?",
+      "max": 90
+     },
+     "year": {
+      "kind": "number",
+      "ask": "From which year?",
+      "min": 0,
+      "max": 2100
+     },
+     "words": {
+      "kind": "long_text",
+      "ask": "Why does it stand here?",
+      "max": 400
+     },
+     "given": {
+      "kind": "text",
+      "ask": "Who gave it to you?",
+      "max": 60
+     },
+     "photo": {
+      "kind": "file",
+      "ask": "A picture of its cover, or of the thing itself",
+      "of": "picture"
+     },
+     "out": {
+      "kind": "boolean",
+      "ask": "Should it face out?"
+     },
+     "under": {
+      "kind": "text",
+      "ask": "Does a new part of the shelf begin here? What do you call it?",
+      "max": 40
+     },
+     "pages": {
+      "kind": "number",
+      "ask": "How many pages has it?",
+      "min": 1,
+      "max": 5000
+     },
+     "high": {
+      "kind": "number",
+      "ask": "If it is a thing: how high is it, in centimetres?",
+      "min": 1,
+      "max": 80
+     }
+    }
+   }
+  },
+  "gap": {
+   "kind": "boolean",
+   "ask": "May visitors say what is missing on it?",
+   "default": true
+  },
+  "arranged": {
+   "kind": "doc",
+   "ask": "Their order. Written down by itself when you move one on the shelf",
+   "max": 262144
+  }
+ },
+ "look": {
+  "stands": {
+   "kind": "choice",
+   "label": "They stand",
+   "options": [
+    {
+     "name": "shelf",
+     "label": "On a shelf"
+    },
+    {
+     "name": "crate",
+     "label": "In crates"
+    },
+    {
+     "name": "cabinet",
+     "label": "In a cabinet"
+    },
+    {
+     "name": "wall",
+     "label": "Facing out, all of them"
+    }
+   ],
+   "default": "shelf"
+  },
+  "board": {
+   "kind": "choice",
+   "label": "Board",
+   "options": [
+    {
+     "name": "oak",
+     "label": "Oak"
+    },
+    {
+     "name": "pine",
+     "label": "Pine"
+    },
+    {
+     "name": "walnut",
+     "label": "Walnut"
+    },
+    {
+     "name": "white",
+     "label": "White paint"
+    },
+    {
+     "name": "steel",
+     "label": "Steel"
+    },
+    {
+     "name": "ply",
+     "label": "Plywood"
+    }
+   ],
+   "default": "oak"
+  },
+  "ground": {
+   "kind": "colour",
+   "label": "Wall",
+   "as": "ground",
+   "default": "page"
+  },
+  "ink": {
+   "kind": "colour",
+   "label": "Writing on the wall",
+   "as": "ink",
+   "default": "page"
+  },
+  "mark": {
+   "kind": "colour",
+   "label": "Mark",
+   "as": "colour1",
+   "default": "page"
+  },
+  "behind": {
+   "kind": "colour",
+   "label": "Back of the cabinet",
+   "as": "colour2",
+   "default": "page"
+  },
+  "tidy": {
+   "kind": "number",
+   "label": "How tidy",
+   "min": 0,
+   "max": 10,
+   "default": 4
+  },
+  "wear": {
+   "kind": "number",
+   "label": "How often they are used",
+   "min": 0,
+   "max": 10,
+   "default": 4
+  },
+  "big": {
+   "kind": "number",
+   "label": "How large",
+   "min": 0,
+   "max": 8,
+   "default": 4
+  },
+  "hand": {
+   "kind": "choice",
+   "label": "Handwriting",
+   "options": [
+    {
+     "name": "again",
+     "label": "Quick"
+    },
+    {
+     "name": "annie",
+     "label": "Clear"
+    },
+    {
+     "name": "dawning",
+     "label": "Old-fashioned"
+    },
+    {
+     "name": "nextdoor",
+     "label": "Round"
+    },
+    {
+     "name": "zeyada",
+     "label": "Thin"
+    }
+   ],
+   "default": "again"
+  },
+  "films": {
+   "kind": "choice",
+   "label": "Films are",
+   "options": [
+    {
+     "name": "tapes",
+     "label": "Tapes somebody recorded"
+    },
+    {
+     "name": "discs",
+     "label": "Bought on disc"
+    }
+   ],
+   "default": "tapes"
+  },
+  "bare": {
+   "kind": "choice",
+   "label": "Books without a cover",
+   "options": [
+    {
+     "name": "cloth",
+     "label": "Bound in cloth"
+    },
+    {
+     "name": "paper",
+     "label": "In decorated paper"
+    }
+   ],
+   "default": "cloth"
+  },
+  "jackets": {
+   "kind": "choice",
+   "label": "Their colours",
+   "options": [
+    {
+     "name": "own",
+     "label": "Each its own"
+    },
+    {
+     "name": "page",
+     "label": "From the page"
+    }
+   ],
+   "default": "own"
+  },
+  "slips": {
+   "kind": "boolean",
+   "label": "A slip of paper where you wrote something",
+   "default": true
+  }
+ },
+ "starts": [
+  "titles|items"
+ ],
+ "about": [
+  "fill.titles",
+  "fill.items.*.title",
+  "fill.items.*.by",
+  "fill.items.*.words",
+  "fill.line"
+ ],
+ "players": [],
+ "recipes": [
+  {
+   "as": "items",
+   "to": "items",
+   "takes": "list",
+   "sorts": [
+    "loves",
+    "works",
+    "sale"
+   ],
+   "least": 1,
+   "most": 200,
+   "map": {
+    "title": "name",
+    "words": "note",
+    "photo": "picture"
+   },
+   "long": {
+    "title": 120,
+    "words": 400
+   }
+  },
+  {
+   "as": "titles",
+   "to": "titles",
+   "takes": "text"
+  },
+  {
+   "as": "line",
+   "to": "line",
+   "takes": "text",
+   "long": {
+    "line": 48
+   }
+  }
+ ],
+ "ideas": [
+  "Six crates of records on plywood, their names written on the front with a marker",
+  "A walnut cabinet with a loud blue back, everything straight, nothing leaning",
+  "Every book in the page’s own four colours, so the shelf is one picture",
+  "A teacher’s class library: who gave each book, and why it survived",
+  "A record shop’s wall: this week’s twenty, all facing out, a line on each from whoever works that day",
+  "A grandmother’s cookbooks and the things that stood beside them, photographed before the house was sold",
+  "A year of films, one line on each, written on the way home"
+ ],
+ "why": "People turn their head and read the backs, as they would in your room. They find the two they love as well, and that is what they write to you about.",
+ "samples": [
+  "samples/one.json",
+  "samples/two.json"
+ ],
+ "example": "An example. The covers are from before 1930, scanned by libraries. The owner is invented.",
+ "credits": [
+  {
+   "who": "Covers and record labels from before 1930, scanned by libraries, at the Internet Archive",
+   "url": "https://archive.org/",
+   "note": "samples/pic (18; each one in tools/sources.json)",
+   "licence": "public domain"
+  },
+  {
+   "who": "Film posters, Library of Congress",
+   "url": "https://www.loc.gov/pictures/collection/var/",
+   "note": "samples/pic (6; each one in tools/sources.json)",
+   "licence": "no known restrictions"
+  },
+  {
+   "who": "The Metropolitan Museum of Art: a faience hippo, a table clock, a glass owl, a porcelain bird",
+   "url": "https://www.metmuseum.org/art/collection/search/544227",
+   "note": "samples/pic (4; each one in tools/sources.json)",
+   "licence": "CC0"
+  },
+  {
+   "who": "The Cleveland Museum of Art: a toy truck",
+   "url": "https://clevelandart.org/art/1939.696.1",
+   "note": "samples/pic (1; each one in tools/sources.json)",
+   "licence": "CC0"
+  },
+  {
+   "who": "Bindings, covers and notebooks scanned by libraries, at the Internet Archive: cloth, leather, card, wear, slips, marbled paper",
+   "url": "https://archive.org/details/wholeartofmarbli00wool",
+   "note": "stuff/ (15; each one in tools/sources.json)",
+   "licence": "public domain"
+  },
+  {
+   "who": "The Metropolitan Museum of Art: decorated papers",
+   "url": "https://www.metmuseum.org/art/collection/search/824590",
+   "note": "stuff/ (10; each one in tools/sources.json)",
+   "licence": "CC0"
+  },
+  {
+   "who": "ambientCG and Poly Haven: boards and plaster",
+   "url": "https://ambientcg.com/",
+   "note": "stuff/ (8; each one in tools/sources.json)",
+   "licence": "CC0"
+  },
+  {
+   "who": "Google Fonts: Goudy Bookletter 1911, Libre Caslon Text, Bodoni Moda, Besley, League Gothic, Jost, Familjen Grotesk, Federo, Caprasimo, Courier Prime, Limelight",
+   "url": "https://fonts.google.com/",
+   "note": "type/",
+   "licence": "SIL Open Font License 1.1"
+  }
+ ],
+ "bytes": 1602486
+}

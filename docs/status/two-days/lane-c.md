@@ -15,13 +15,16 @@ The builder's two-day run, 28 to 30 December 2026. This lane puts every finished
 
 - **C7, round two:** the ninety pages again, with five judges: 43 without a fault. What came back most, and what it became: the first-day words of an element that waits sounded wrong under a firm's name (such an element now needs to do something its owner asked for, and jokes stay on a person's page); photographs came out cut or tiny inside an element (only elements that show them whole take them); two things on one page asked for a message (one is enough); an element came back on a second of the three pages (never now); a lone word stood under a name like a label. Ten elements were mended as second versions.
 
+- **C8, eight core elements join** ([#277](https://github.com/Zugzwang-world/hrizzup/pull/277)): release, recipe, shop window, case study, set, look book, shelf and photo story have their records, photographs and files, and can stand on any page. Three of them open a first page as large as it is wide, with the person's name and photographs in them; the shelf takes what somebody loves. Until one wakes, its owner's own name and photographs stand in its place, never the example it was photographed with.
+- **Nothing on a first page waits to be filled in** ([#277](https://github.com/Zugzwang-world/hrizzup/pull/277)): an element stands there only if it can say something of its owner's, because a visitor never sees one nobody has written in. What somebody wants from their page fills a board, a plate of doorbells, a lift or cards to ask about. A test holds every made page against the same page as a visitor sees it.
+
 ## Doing
 
-- C8, the core elements join: release, recipe, shop window, case study, set, look book, shelf.
+- C8, the core elements' full view at an address of its own, and players of other sites for a set.
 
 ## Next
 
-- C7, round three, with core elements on the pages. C5, the ways of coming in, as data. C4, more kinds of lists poured into every element. One more packing of all 76, with first-day words of their own for a business.
+- C7, round three, judged as a visitor sees the pages. C5, the ways of coming in, as data. C4, more kinds of lists poured into every element. One more packing of all 76, with first-day words of their own for a business.
 
 ## Decisions
 
@@ -36,6 +39,9 @@ The builder's two-day run, 28 to 30 December 2026. This lane puts every finished
 - **What a person loves stands on a page once:** in an element, as a list, or in the line under the name.
 - **What has been served stays as it is for a year,** so a changed element gets a new version beside the old one.
 
+- **"Either of these is enough":** an element may start with one of several things (`titles|items`), so a shelf filled from a list counts as filled.
+- **A page with one part gives it the whole window;** where nothing goes from edge to edge, the calm part nearest the end gets a colour of its own.
+
 ## Open
 
-- Nothing.
+- The shop window's four CC BY parts name their makers in its record; the page has no place yet that shows it. It comes with the full view.

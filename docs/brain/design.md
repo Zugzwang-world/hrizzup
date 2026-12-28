@@ -167,15 +167,15 @@ A whole page and a background are never an idea either.
 
 ## 5. Running it
 
-1. **When:** the request that finds `live()` uncached and `due` starts one run after its answer (`waitUntil`). "Learn now" uses `learn_begin(true)`.
-2. **Never on a preview** (it shares staging's database): no offers, no runs. No offers from test accounts or for a `sort` other than `mine`.
-3. **Cache:** Redis, `redisKey(prefix, 'cache', 'brain', 'live', 'v1')`, for `keep` seconds, read in the studio's own pipeline, deleted after `learn_end`, `strike`, `go_back` and `switch_on`.
+1. **When:** the request that finds `live()` uncached and `due` starts one run after its answer (`after`). "Learn now" uses `learn_begin(true)`. A run takes about a second, in stretches of a quarter (`learning`), so whoever else asks that server waits no longer than that.
+2. **Only on staging and production.** A preview and this Mac share staging's database and run code nobody has merged: no offers and no runs there, and a page published there is forgotten, since the old record may hold what was just hidden. No offers from test accounts or for a `sort` other than `mine`.
+3. **Cache:** Redis, `redisKey(prefix, 'cache', 'brain', 'live', 'v1')`, for `keep` seconds. After `learn_end`, `strike`, `go_back` and `switch_on` a mark stands in its place for ten seconds, and the copy is written only where nothing stands, so whoever read the old answer just before comes too late with it.
 4. **Locks:** settings, records, place, refusals. Calls to `brain` come last in a transaction.
 5. **Budgets:** `digest` 5 ms, `offer` 10 ms, knowledge 16 KB, `learn` 10 s for 3,000 pages (tried: counting and distances, 0.3 s).
 
 ## 6. What other lanes do
 
-- **Lane A,** at publish, at bringing a page back and at every change to the main link: `select brain.offer('page', <sign-in id>, <page id>, <digest>, <visitorOf(headers)>)`; the answer is neither shown nor logged. Main link off, or learning off: `select brain.forget(<page id>)`. `studio.pages` gets `learn boolean default true` and `mine bigint default 0`, set when a gift is kept, which also empties `taste`. A remix: the digest is made at `market.offer` and waits beside it with the maker's sign-in id; `offer('remix', maker, id, digest, null)` at `market.yes`, `forget(id)` when it goes.
+- **Lane A,** last in the transaction of a publish, of bringing a version back, of every change to the main link, of taking a page off or putting it back, and of the switch "Don't learn from my page": `await tellBrain(tx, { id, owner, who, place, shelf })` of the site's `lib/brain/gate.ts`. It reads the live version, the main link, the steps up to that version and `beside.learn` by itself, then offers the page or forgets it; it answers nothing. A page that changes hands loses its steps, so all of them are its owner's. A remix: `remixDigest` at `market.offer`, kept beside it with the maker's sign-in id; `offerRemix` at `market.yes`, once the maker's sign-in is locked (`for key share`) and still there, `forgetRemix` when it goes.
 - **Lanes B and D:** steps from our ideas and concepts are `{ who: 'code', name: 'idea' }`. **B:** the line and the switch on the publish screen.
 - **This lane's migration** comes after `studio.live` and updates two tests that list things: `daily_jobs`, `function_references`.
 

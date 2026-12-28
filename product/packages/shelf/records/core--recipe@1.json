@@ -1,0 +1,384 @@
+{
+ "key": "core/recipe",
+ "version": 1,
+ "plug": 1,
+ "name": "Recipe",
+ "says": "A dish of yours, as you wrote it down. It cooks along: one step at a time, letters you can read from across the kitchen, and timers that come up like water.",
+ "group": "showing work",
+ "suits": [
+  "cooks",
+  "bakers",
+  "bars",
+  "families",
+  "cafés"
+ ],
+ "job": [
+  "what I make",
+  "what I love"
+ ],
+ "kind": "paper",
+ "mood": [
+  "cozy",
+  "cheerful"
+ ],
+ "colour": [
+  "many"
+ ],
+ "goes": [
+  "food and drink",
+  "home and family",
+  "making things"
+ ],
+ "loud": "loud",
+ "does": "Cook along, one step at a time, for as many people as are coming, with timers that rise like water",
+ "remix": "look",
+ "size": {
+  "narrow": 0.95,
+  "wide": 2.3,
+  "turn": 700,
+  "half": true
+ },
+ "front": {
+  "file": "front.html",
+  "tall": {
+   "phone": 640,
+   "laptop": 560
+  },
+  "least": 420
+ },
+ "full": {
+  "file": "full.html"
+ },
+ "print": {
+  "file": "print.html",
+  "size": "A5"
+ },
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
+ "fill": {
+  "recipe": {
+   "kind": "long_text",
+   "ask": "Paste a recipe in English, just as you have it. What goes in, line by line, and then what you do",
+   "max": 8000
+  },
+  "title": {
+   "kind": "text",
+   "ask": "What do you call it?",
+   "max": 60
+  },
+  "from": {
+   "kind": "text",
+   "ask": "Whose dish is it, or where is it from?",
+   "max": 90,
+   "from": "line"
+  },
+  "story": {
+   "kind": "long_text",
+   "ask": "What should somebody know before they cook it?",
+   "max": 900
+  },
+  "photo": {
+   "kind": "file",
+   "ask": "A photograph of it, from above if you have one",
+   "of": "picture"
+  },
+  "pictures": {
+   "kind": "list",
+   "ask": "Did you photograph any of the steps?",
+   "max": 12,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "photo": {
+      "kind": "file",
+      "ask": "The photograph",
+      "of": "picture"
+     },
+     "step": {
+      "kind": "number",
+      "ask": "Which step is it?",
+      "min": 1,
+      "max": 40
+     }
+    }
+   }
+  },
+  "last": {
+   "kind": "text",
+   "ask": "What do you say when it is on the table?",
+   "max": 60
+  },
+  "link": {
+   "kind": "link",
+   "ask": "Is it on a page already? The link is enough"
+  }
+ },
+ "look": {
+  "sheet": {
+   "kind": "choice",
+   "label": "Sheet",
+   "options": [
+    {
+     "name": "poster",
+     "label": "Poster"
+    },
+    {
+     "name": "card",
+     "label": "Card"
+    },
+    {
+     "name": "timetable",
+     "label": "Timetable"
+    }
+   ],
+   "default": "poster"
+  },
+  "letters": {
+   "kind": "choice",
+   "label": "Letters",
+   "options": [
+    {
+     "name": "block",
+     "label": "Block"
+    },
+    {
+     "name": "fat",
+     "label": "Fat"
+    },
+    {
+     "name": "cut",
+     "label": "Cut"
+    },
+    {
+     "name": "rail",
+     "label": "Rail"
+    }
+   ],
+   "default": "block"
+  },
+  "capitals": {
+   "kind": "boolean",
+   "label": "Capitals",
+   "default": false
+  },
+  "ground": {
+   "kind": "colour",
+   "label": "Paper",
+   "default": "page",
+   "as": "ground"
+  },
+  "ink": {
+   "kind": "colour",
+   "label": "Ink",
+   "default": "page",
+   "as": "ink"
+  },
+  "plate": {
+   "kind": "colour",
+   "label": "Second ink",
+   "default": "page",
+   "as": "colour1"
+  },
+  "green": {
+   "kind": "colour",
+   "label": "Ink for green things",
+   "default": "page",
+   "as": "colour4"
+  },
+  "tide": {
+   "kind": "colour",
+   "label": "Timer",
+   "default": "page",
+   "as": "colour2"
+  },
+  "prints": {
+   "kind": "choice",
+   "label": "Prints",
+   "options": [
+    {
+     "name": "two",
+     "label": "Two inks"
+    },
+    {
+     "name": "line",
+     "label": "Lines only"
+    },
+    {
+     "name": "solid",
+     "label": "Cut-outs"
+    },
+    {
+     "name": "none",
+     "label": "None"
+    }
+   ],
+   "default": "two"
+  },
+  "tint": {
+   "kind": "choice",
+   "label": "Inks for the food",
+   "options": [
+    {
+     "name": "three",
+     "label": "Two inks"
+    },
+    {
+     "name": "one",
+     "label": "One ink"
+    }
+   ],
+   "default": "three"
+  },
+  "shift": {
+   "kind": "number",
+   "label": "Inks out of line",
+   "min": 0,
+   "max": 10,
+   "default": 4
+  },
+  "turn": {
+   "kind": "number",
+   "label": "How crooked things lie",
+   "min": 0,
+   "max": 60,
+   "default": 24
+  },
+  "photo": {
+   "kind": "choice",
+   "label": "Photograph",
+   "options": [
+    {
+     "name": "round",
+     "label": "Round, like the pan"
+    },
+    {
+     "name": "whole",
+     "label": "Whole"
+    },
+    {
+     "name": "none",
+     "label": "Left out"
+    }
+   ],
+   "default": "round"
+  },
+  "tideway": {
+   "kind": "choice",
+   "label": "The timer",
+   "options": [
+    {
+     "name": "fills",
+     "label": "Fills the sheet"
+    },
+    {
+     "name": "drains",
+     "label": "Empties it"
+    }
+   ],
+   "default": "fills"
+  },
+  "stain": {
+   "kind": "choice",
+   "label": "Stains",
+   "options": [
+    {
+     "name": "none",
+     "label": "Clean"
+    },
+    {
+     "name": "ring",
+     "label": "A cup stood here"
+    }
+   ],
+   "default": "none"
+  }
+ },
+ "starts": [
+  "recipe"
+ ],
+ "about": [
+  "fill.title",
+  "fill.from"
+ ],
+ "players": [],
+ "recipes": [
+  {
+   "as": "recipe",
+   "to": "recipe",
+   "takes": "text"
+  },
+  {
+   "as": "photo",
+   "to": "photo",
+   "takes": "picture"
+  },
+  {
+   "as": "link",
+   "to": "link",
+   "takes": "link"
+  }
+ ],
+ "ideas": [
+  "Black ink on butcher's pink, with cut-outs only",
+  "A white card with ruled lines and the ring of a cup",
+  "A timetable for bread that takes all night",
+  "A bar shows how its house drink is made, for one or for the whole table",
+  "A family keeps the grandmother's soup in her own words",
+  "A café prints the page and pins it up beside the till"
+ ],
+ "why": "Your dish gets cooked instead of saved: whoever opens it stands at the stove with you, for as many people as they have.",
+ "samples": [
+  "samples/one.json",
+  "samples/two.json"
+ ],
+ "example": "An example. The photograph is by Jason Lander (CC BY 2.0), the food is from cookery books of 1885 and 1892.",
+ "credits": [
+  {
+   "who": "Vilmorin-Andrieux, The Vegetable Garden, 1885, and Garrett, The Encyclopædia of Practical Cookery, 1892",
+   "url": "https://archive.org/details/vegetablegardeni00vilmrich",
+   "note": "The prints of food and tools",
+   "licence": "public domain"
+  },
+  {
+   "who": "Jason Lander, Shakshuka",
+   "url": "https://www.flickr.com/photos/eyeliam/15381778765",
+   "note": "samples/menemen.webp",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "who": "Rebecca Siegel, Pain au levain",
+   "url": "https://www.flickr.com/photos/grongar/8167295419",
+   "note": "samples/loaf.webp",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "who": "Rebecca Siegel, Pain au Levain: Ready to fold again",
+   "url": "https://www.flickr.com/photos/grongar/4338619088",
+   "note": "samples/fold.webp",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "who": "Rebecca Siegel, Swedish Rye: After fermentation",
+   "url": "https://www.flickr.com/photos/grongar/4398018415",
+   "note": "samples/risen.webp",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "who": "Google Fonts",
+   "url": "https://fonts.google.com",
+   "note": "Sofia Sans, Rozha One, Londrina Solid, League Gothic",
+   "licence": "SIL Open Font License"
+  },
+  {
+   "who": "ambientCG, the ring a cup has left",
+   "url": "https://ambientcg.com",
+   "note": "stain/ring.webp",
+   "licence": "CC0"
+  }
+ ],
+ "bytes": 3740230
+}

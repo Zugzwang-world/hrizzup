@@ -68,9 +68,11 @@ function Title({ thing, page, fill, look, mode, top, dressed }: OwnProps) {
   const text = fill.text('text');
   const size = look.one('size', ['small', 'normal', 'big', 'huge'], 'normal');
   const { text: face } = page.look;
+  const { way = 'one' } = page.bands.find(({ id }) => id === thing.band) ?? {};
+  const shares = way === 'side' || way === 'grid';
   const fit =
     size === 'huge'
-      ? { '--fit': asBigAsItGoes(text, face, STACKED.test(text) ? 1.22 : 0.9) }
+      ? { '--fit': asBigAsItGoes(text, face, STACKED.test(text) ? 1.22 : 0.9, shares) }
       : { '--words-wide': widthOf(text, face).toFixed(2) };
   const align = look.one('align', ['left', 'middle', 'right'], 'left');
   const made = text !== '' && (page.look.letters?.way ?? 'plain') !== 'plain';

@@ -1,0 +1,469 @@
+{
+ "key": "core/release",
+ "version": 1,
+ "plug": 1,
+ "name": "Release",
+ "says": "Your record as a thing one can hold: a sleeve that turns, a disc that plays under the hand, and the words as large as they deserve.",
+ "group": "music",
+ "suits": [
+  "musicians",
+  "singers",
+  "bands",
+  "choirs",
+  "small labels"
+ ],
+ "job": [
+  "my music",
+  "what I make"
+ ],
+ "kind": "player",
+ "mood": [
+  "proud",
+  "nostalgic"
+ ],
+ "colour": [
+  "many"
+ ],
+ "goes": [
+  "music",
+  "making things"
+ ],
+ "loud": "in between",
+ "does": "Turn the sleeve, put the needle down, take the record apart and hear each player alone",
+ "remix": "look",
+ "size": {
+  "narrow": 0.9,
+  "wide": 2.7,
+  "turn": 720
+ },
+ "front": {
+  "file": "front.html",
+  "tall": {
+   "phone": 430,
+   "laptop": 520
+  },
+  "least": 280
+ },
+ "full": {
+  "file": "full.html"
+ },
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
+ "fill": {
+  "songs": {
+   "kind": "list",
+   "ask": "Put your songs in, one or a whole record. The names and the order are read from the files",
+   "max": 40,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "name": {
+      "kind": "text",
+      "ask": "What is it called?",
+      "max": 80
+     },
+     "sound": {
+      "kind": "file",
+      "ask": "The song",
+      "of": "sound"
+     },
+     "words": {
+      "kind": "long_text",
+      "ask": "The words, one line to a line. With times if you have them, or tap along later",
+      "max": 9000
+     },
+     "turn": {
+      "kind": "boolean",
+      "ask": "Does a new side begin here?"
+     },
+     "long": {
+      "kind": "number",
+      "ask": "How long is it, in seconds? Read from the file",
+      "min": 0,
+      "max": 7200
+     },
+     "grooves": {
+      "kind": "doc",
+      "ask": "The groove of this song. Worked out from the sound by itself",
+      "max": 262144
+     }
+    }
+   }
+  },
+  "title": {
+   "kind": "text",
+   "ask": "What is the record called?",
+   "max": 80,
+   "from": "song"
+  },
+  "by": {
+   "kind": "text",
+   "ask": "Who is it by?",
+   "max": 80,
+   "from": "name"
+  },
+  "sleeve": {
+   "kind": "file",
+   "ask": "What is on the sleeve? A photograph, a drawing, anything square",
+   "of": "picture",
+   "from": "photos"
+  },
+  "back": {
+   "kind": "file",
+   "ask": "A picture for the back, if there is one",
+   "of": "picture"
+  },
+  "players": {
+   "kind": "list",
+   "ask": "Do you have the tracks one by one? Put them in, and people can hear each player alone",
+   "max": 48,
+   "of": {
+    "kind": "group",
+    "fields": {
+     "song": {
+      "kind": "text",
+      "ask": "Which song is it from? Its name is enough",
+      "max": 80
+     },
+     "name": {
+      "kind": "text",
+      "ask": "Who plays?",
+      "max": 60
+     },
+     "who": {
+      "kind": "text",
+      "ask": "What do they play, or where?",
+      "max": 80
+     },
+     "note": {
+      "kind": "text",
+      "ask": "What should somebody know who hears only this?",
+      "max": 160
+     },
+     "sound": {
+      "kind": "file",
+      "ask": "Their track",
+      "of": "sound"
+     },
+     "late": {
+      "kind": "number",
+      "ask": "How many seconds after the start does the track begin? Worked out by itself",
+      "min": -60,
+      "max": 3600
+     }
+    }
+   }
+  },
+  "story": {
+   "kind": "long_text",
+   "ask": "How did it come about?",
+   "max": 1200
+  },
+  "credits": {
+   "kind": "long_text",
+   "ask": "Who else, where, with what?",
+   "max": 900
+  },
+  "pressed": {
+   "kind": "text",
+   "ask": "Is there a real one? How many, on what?",
+   "max": 90
+  },
+  "link": {
+   "kind": "link",
+   "ask": "Where can people get it?"
+  }
+ },
+ "look": {
+  "form": {
+   "kind": "choice",
+   "label": "What it is",
+   "options": [
+    {
+     "name": "fits",
+     "label": "What suits it"
+    },
+    {
+     "name": "record",
+     "label": "A record"
+    },
+    {
+     "name": "single",
+     "label": "A small single"
+    },
+    {
+     "name": "disc",
+     "label": "A silver disc"
+    }
+   ],
+   "default": "fits"
+  },
+  "place": {
+   "kind": "choice",
+   "label": "Where it plays",
+   "options": [
+    {
+     "name": "lies",
+     "label": "Lies in front"
+    },
+    {
+     "name": "stands",
+     "label": "Stands beside"
+    },
+    {
+     "name": "fills",
+     "label": "Hangs from above"
+    }
+   ],
+   "default": "lies"
+  },
+  "letters": {
+   "kind": "choice",
+   "label": "Letters",
+   "options": [
+    {
+     "name": "walls",
+     "label": "Tall and thin"
+    },
+    {
+     "name": "fat",
+     "label": "Fat"
+    },
+    {
+     "name": "typed",
+     "label": "Typed"
+    },
+    {
+     "name": "book",
+     "label": "From a book"
+    },
+    {
+     "name": "plain",
+     "label": "Plain"
+    }
+   ],
+   "default": "plain"
+  },
+  "front": {
+   "kind": "choice",
+   "label": "Title on the sleeve",
+   "options": [
+    {
+     "name": "none",
+     "label": "Only the picture"
+    },
+    {
+     "name": "foot",
+     "label": "Strip at the foot"
+    },
+    {
+     "name": "top",
+     "label": "Strip at the top"
+    },
+    {
+     "name": "side",
+     "label": "Strip down the side"
+    }
+   ],
+   "default": "none"
+  },
+  "words": {
+   "kind": "choice",
+   "label": "The words",
+   "options": [
+    {
+     "name": "two",
+     "label": "Two lines"
+    },
+    {
+     "name": "one",
+     "label": "One line"
+    },
+    {
+     "name": "none",
+     "label": "On the sheet only"
+    }
+   ],
+   "default": "two"
+  },
+  "ground": {
+   "kind": "colour",
+   "label": "Behind it",
+   "default": "page",
+   "as": "ground"
+  },
+  "ink": {
+   "kind": "colour",
+   "label": "Words",
+   "default": "page",
+   "as": "ink"
+  },
+  "loud": {
+   "kind": "colour",
+   "label": "What is being sung",
+   "default": "page",
+   "as": "colour1"
+  },
+  "vinyl": {
+   "kind": "colour",
+   "label": "The record",
+   "default": "#17171a"
+  },
+  "clear": {
+   "kind": "number",
+   "label": "How clear the record is",
+   "min": 0,
+   "max": 100,
+   "default": 0
+  },
+  "label": {
+   "kind": "colour",
+   "label": "Label",
+   "default": "page",
+   "as": "colour1"
+  },
+  "card": {
+   "kind": "colour",
+   "label": "Card of the sleeve",
+   "default": "page",
+   "as": "ground"
+  },
+  "print": {
+   "kind": "colour",
+   "label": "Print on card and label",
+   "default": "page",
+   "as": "ink"
+  },
+  "discs": {
+   "kind": "choice",
+   "label": "When it is taken apart",
+   "options": [
+    {
+     "name": "own",
+     "label": "Like the record"
+    },
+    {
+     "name": "page",
+     "label": "In shades of one colour"
+    }
+   ],
+   "default": "own"
+  },
+  "wear": {
+   "kind": "number",
+   "label": "How often it has been out",
+   "min": 0,
+   "max": 100,
+   "default": 25
+  }
+ },
+ "starts": [
+  "songs"
+ ],
+ "about": [
+  "fill.title",
+  "fill.by",
+  "fill.songs.*.name",
+  "fill.songs.*.words",
+  "fill.story",
+  "fill.credits",
+  "fill.players.*.name"
+ ],
+ "players": [],
+ "recipes": [
+  {
+   "as": "songs",
+   "to": "songs",
+   "takes": "list",
+   "sorts": [
+    "songs",
+    "works"
+   ],
+   "needs": [
+    "sound"
+   ],
+   "least": 1,
+   "most": 40,
+   "map": {
+    "name": "name",
+    "sound": "sound"
+   },
+   "long": {
+    "name": 80
+   }
+  },
+  {
+   "as": "sleeve",
+   "to": "sleeve",
+   "takes": "picture"
+  },
+  {
+   "as": "link",
+   "to": "link",
+   "takes": "link"
+  }
+ ],
+ "ideas": [
+  "Clear blue vinyl on a white page, the title on a strip down the side",
+  "A silver disc in a card wallet, typed letters, one ink",
+  "Black on black with only the sung line in colour",
+  "A choir puts each voice on its own disc, so the altos can practise at home",
+  "A father keeps one song for each year of a child, twelve on a record",
+  "A language teacher records a story, and the words go along line by line"
+ ],
+ "why": "Your song stops being a link among links: somebody holds the sleeve, sees who plays, and can take you out of the band to hear only you.",
+ "samples": [
+  "samples/one.json",
+  "samples/two.json"
+ ],
+ "example": "An example. The music is by the Freeharmonic Orchestra (CC BY 3.0), the photograph on the sleeve by Carol M. Highsmith.",
+ "credits": [
+  {
+   "who": "The Freeharmonic Orchestra (Blue Dot Sessions, Scott Holmes, half cocked)",
+   "url": "https://archive.org/details/freeharmonics_stems",
+   "note": "“Tessera” and “Turkish Delight” with their separate tracks, mixed by us. The people named in the example are invented",
+   "licence": "CC BY 3.0"
+  },
+  {
+   "who": "Josh Woodward",
+   "url": "https://archive.org/details/josh-woodward-would-you-feed-my-roses",
+   "note": "“Would You Feed My Roses”, song and words; the voice lifted out by us with his own version without singing. The singer named in the example is invented",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "who": "Carol M. Highsmith, Library of Congress",
+   "url": "https://www.loc.gov/item/2011630656/",
+   "note": "Fire escapes in Soho, New York, about 1980: the sleeve of the first example, printed by us in two inks",
+   "licence": "no known restrictions"
+  },
+  {
+   "who": "Miss Ella V. Baines, The Woman Florist",
+   "url": "https://archive.org/details/missellavbainesw1913henr",
+   "note": "The roses of her catalogue of 1913: the sleeve of the second example",
+   "licence": "public domain"
+  },
+  {
+   "who": "Two old catalogues at the Internet Archive",
+   "url": "https://archive.org/details/childsrareflower00john_10",
+   "note": "The grain and creases of their blank leaves (the other one is CAT31289649), put into the shape of a used sleeve by us",
+   "licence": "public domain"
+  },
+  {
+   "who": "arseneyr, wasm-media-encoders, with LAME",
+   "url": "https://github.com/arseneyr/wasm-media-encoders",
+   "note": "Makes big sound files small in the owner’s browser",
+   "licence": "MIT, LGPL"
+  },
+  {
+   "who": "Google Fonts, through Fontsource",
+   "url": "https://fontsource.org",
+   "note": "Six Caps, Caprasimo, Familjen Grotesk, Courier Prime, Besley",
+   "licence": "SIL Open Font License"
+  }
+ ],
+ "bytes": 279951
+}

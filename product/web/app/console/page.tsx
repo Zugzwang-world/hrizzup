@@ -20,11 +20,17 @@ const PAGES = [
     name: 'Agents',
     about: 'Each agent’s limits and Hrizzup’s mark; revoke an agent’s keys, or retire it.',
   },
+  {
+    href: '/console/brain',
+    name: 'The brain',
+    about:
+      'What it has learnt from published pages, and what it turned away; strike an idea, go back to an earlier version, or switch learning off.',
+  },
 ] as const;
 
 /**
- * The console (PLAN.md step 1.7c): the admin shell for the agent beta's invites and agents. A plain internal
- * tool, with no look of its own. Anyone but an admin, signed in or not, gets "not found", as everyone does on
+ * The console (PLAN.md step 1.7c): the admin shell for the agent beta's invites and agents, and for the brain. A plain
+ * internal tool, with no look of its own. Anyone but an admin, signed in or not, gets "not found", as everyone does on
  * production until launch.
  */
 export default async function ConsolePage() {
@@ -34,7 +40,7 @@ export default async function ConsolePage() {
   return (
     <Frame
       title="Console"
-      intro="For admins: the agent beta's invites and agents. Every change is logged."
+      intro="For admins: the agent beta's invites and agents, where every change is logged, and the brain."
       back={{ href: '/', text: 'Home' }}
     >
       <ul className="mt-6 divide-y divide-line border-y border-line" data-testid="console-links">

@@ -115,6 +115,60 @@
   font-size: clamp(1.25rem, 7cqi, 3.5rem);
   line-height: 1.15;
 }
+/* A core element before it is there: its owner's name and their own things, in the page's typeface. */
+.ahead {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1rem, 3cqi, 2rem);
+  padding-block: clamp(1rem, 4cqi, 3rem);
+  overflow: clip;
+}
+.ahead .name {
+  margin: 0;
+  padding-inline: clamp(1rem, 4cqi, 3rem);
+  font-size: clamp(2.5rem, 13cqi, 7.5rem);
+  line-height: 0.98;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.ahead .row {
+  flex: 0 1 min(76%, 92cqi);
+  min-height: 0;
+  display: flex;
+  gap: clamp(0.5rem, 1.2cqi, 1rem);
+  padding-inline: clamp(1rem, 4cqi, 3rem);
+}
+.row > * {
+  flex: none;
+  width: auto;
+  height: 100%;
+  max-width: 82cqi;
+  object-fit: cover;
+}
+.backs {
+  margin: 0;
+  padding: 0 clamp(1rem, 4cqi, 3rem);
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+.backs > li {
+  display: grid;
+  align-items: start;
+  width: clamp(5.5rem, 26cqi, 9rem);
+  min-height: clamp(7rem, 34cqi, 12rem);
+  padding: 0.75rem;
+  border: 1px solid;
+  border-radius: 2px;
+  font-size: clamp(0.8rem, 3.4cqi, 1.05rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
 /* the still for a narrow box and the one for a wide box; the browser fetches only the one that shows */
 .onlyWide {
   display: none;
@@ -220,6 +274,6 @@
 .touch .live[data-on] {
   pointer-events: auto;
 }
-.box[data-live] :is(.still, .stand) {
+.box[data-live] :is(.still, .stand, .ahead) {
   visibility: hidden;
 }

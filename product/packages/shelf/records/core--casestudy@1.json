@@ -1,0 +1,471 @@
+{
+ "key": "core/casestudy",
+ "version": 1,
+ "plug": 1,
+ "name": "Case study",
+ "says": "One finished work that goes back to its first draft under the finger, with a few words on the very spot they are about.",
+ "group": "showing work",
+ "suits": [
+  "designer",
+  "type designer",
+  "illustrator",
+  "furniture maker",
+  "architect",
+  "app designer",
+  "ceramicist",
+  "tailor",
+  "painter",
+  "model maker",
+  "engineer",
+  "cook",
+  "restorer"
+ ],
+ "job": [
+  "what I make",
+  "what lies behind",
+  "my pictures"
+ ],
+ "kind": "paper",
+ "mood": [
+  "proud",
+  "tidy"
+ ],
+ "colour": [
+  "many"
+ ],
+ "goes": [
+  "making things",
+  "work and trade",
+  "pictures and drawing"
+ ],
+ "loud": "quiet",
+ "does": "Pull the finished work back to its first draft, and look closer at any spot",
+ "remix": "look",
+ "size": {
+  "narrow": 0.82,
+  "wide": 2,
+  "turn": 820,
+  "half": true
+ },
+ "heavy": true,
+ "front": {
+  "file": "front.html",
+  "tall": {
+   "phone": 700,
+   "laptop": 720
+  },
+  "least": 520
+ },
+ "full": {
+  "file": "full.html"
+ },
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
+ "fill": {
+  "title": {
+   "kind": "text",
+   "ask": "What is the work called?",
+   "max": 80,
+   "from": "title"
+  },
+  "what": {
+   "kind": "text",
+   "ask": "What is it, in one line?",
+   "max": 140,
+   "from": "line"
+  },
+  "stages": {
+   "kind": "list",
+   "ask": "Its stages, from the first draft to the finished work. Two are enough, six are plenty",
+   "max": 12,
+   "from": "photos",
+   "of": {
+    "kind": "group",
+    "fields": {
+     "picture": {
+      "kind": "file",
+      "of": "picture",
+      "ask": "A photograph, a scan or a screenshot of this stage"
+     },
+     "name": {
+      "kind": "text",
+      "ask": "What do you call this stage?",
+      "max": 50
+     },
+     "date": {
+      "kind": "text",
+      "ask": "When was that? 2026-03-14, or only 2026-03",
+      "max": 10
+     },
+     "words": {
+      "kind": "long_text",
+      "ask": "What changed here, and why?",
+      "max": 500
+     },
+     "fit": {
+      "kind": "group",
+      "ask": "How it lies over the finished work. We find that ourselves",
+      "fields": {
+       "x": {
+        "kind": "number",
+        "ask": "To the right"
+       },
+       "y": {
+        "kind": "number",
+        "ask": "Down"
+       },
+       "size": {
+        "kind": "number",
+        "ask": "Size"
+       },
+       "turn": {
+        "kind": "number",
+        "ask": "Turned by"
+       }
+      }
+     },
+     "photo": {
+      "kind": "file",
+      "of": "picture",
+      "ask": "The whole photograph, when only the sheet in it is shown"
+     },
+     "notes": {
+      "kind": "list",
+      "ask": "Something to say about one spot",
+      "max": 8,
+      "of": {
+       "kind": "group",
+       "fields": {
+        "x": {
+         "kind": "number",
+         "ask": "Across"
+        },
+        "y": {
+         "kind": "number",
+         "ask": "Down"
+        },
+        "text": {
+         "kind": "text",
+         "ask": "What is there to see here?",
+         "max": 240
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "client": {
+   "kind": "text",
+   "ask": "Who was it for?",
+   "max": 100
+  },
+  "with": {
+   "kind": "list",
+   "ask": "Who made it with you, and what did they do?",
+   "max": 12,
+   "of": {
+    "kind": "text",
+    "ask": "One person, and what they did",
+    "max": 120
+   }
+  },
+  "where": {
+   "kind": "text",
+   "ask": "Where can one see it now?",
+   "max": 120,
+   "from": "place"
+  },
+  "link": {
+   "kind": "link",
+   "ask": "A link to the finished work",
+   "from": "link"
+  }
+ },
+ "look": {
+  "place": {
+   "kind": "choice",
+   "label": "On a laptop",
+   "options": [
+    {
+     "name": "left",
+     "label": "The work, and the words beside it"
+    },
+    {
+     "name": "right",
+     "label": "The words first, then the work"
+    },
+    {
+     "name": "across",
+     "label": "The work across the whole width, the words under it"
+    }
+   ],
+   "default": "left"
+  },
+  "surface": {
+   "kind": "choice",
+   "label": "It lies on",
+   "options": [
+    {
+     "name": "board",
+     "label": "Board, in your colour"
+    },
+    {
+     "name": "light",
+     "label": "A light table"
+    },
+    {
+     "name": "wood",
+     "label": "An oak desk"
+    },
+    {
+     "name": "lino",
+     "label": "A dark desk"
+    },
+    {
+     "name": "linen",
+     "label": "Linen"
+    }
+   ],
+   "default": "board"
+  },
+  "ground": {
+   "kind": "colour",
+   "label": "Ground",
+   "default": "page",
+   "as": "ground"
+  },
+  "ink": {
+   "kind": "colour",
+   "label": "Writing",
+   "default": "page",
+   "as": "ink"
+  },
+  "mark": {
+   "kind": "colour",
+   "label": "Rings and the line on the calendar",
+   "default": "page",
+   "as": "colour1"
+  },
+  "type": {
+   "kind": "choice",
+   "label": "Letters",
+   "options": [
+    {
+     "name": "plain",
+     "label": "Plain"
+    },
+    {
+     "name": "book",
+     "label": "Like a book"
+    },
+    {
+     "name": "typed",
+     "label": "Typed"
+    },
+    {
+     "name": "tall",
+     "label": "Tall and narrow"
+    }
+   ],
+   "default": "plain"
+  },
+  "rule": {
+   "kind": "choice",
+   "label": "Under it",
+   "options": [
+    {
+     "name": "calendar",
+     "label": "The calendar, as long as it really took"
+    },
+    {
+     "name": "steps",
+     "label": "Only the stages, evenly"
+    }
+   ],
+   "default": "calendar"
+  },
+  "sheets": {
+   "kind": "choice",
+   "label": "The drafts lie",
+   "options": [
+    {
+     "name": "lying",
+     "label": "As sheets, as they were"
+    },
+    {
+     "name": "flush",
+     "label": "Cut to the edge of the finished work"
+    }
+   ],
+   "default": "lying"
+  },
+  "passing": {
+   "kind": "choice",
+   "label": "One stage becomes the next",
+   "options": [
+    {
+     "name": "ink",
+     "label": "Its dark lines run ahead"
+    },
+    {
+     "name": "soft",
+     "label": "Softly"
+    },
+    {
+     "name": "clean",
+     "label": "At a sharp edge"
+    }
+   ],
+   "default": "ink"
+  },
+  "rings": {
+   "kind": "choice",
+   "label": "Remarks are marked with",
+   "options": [
+    {
+     "name": "pencil",
+     "label": "A ring in pencil"
+    },
+    {
+     "name": "thin",
+     "label": "A thin ring"
+    },
+    {
+     "name": "number",
+     "label": "A number"
+    },
+    {
+     "name": "none",
+     "label": "Nothing, only below"
+    }
+   ],
+   "default": "pencil"
+  },
+  "margin": {
+   "kind": "choice",
+   "label": "Around the work",
+   "options": [
+    {
+     "name": "ample",
+     "label": "Room"
+    },
+    {
+     "name": "close",
+     "label": "As large as it will go"
+    }
+   ],
+   "default": "ample"
+  },
+  "opens": {
+   "kind": "choice",
+   "label": "At first one sees",
+   "options": [
+    {
+     "name": "half",
+     "label": "Half draft, half finished"
+    },
+    {
+     "name": "done",
+     "label": "The finished work"
+    }
+   ],
+   "default": "half"
+  },
+  "around": {
+   "kind": "boolean",
+   "label": "The other stages lie around it",
+   "default": true
+  }
+ },
+ "starts": [
+  "title",
+  "stages"
+ ],
+ "about": [
+  "fill.title",
+  "fill.what",
+  "fill.client",
+  "fill.stages.*.name",
+  "fill.stages.*.words"
+ ],
+ "players": [],
+ "recipes": [
+  {
+   "as": "stages",
+   "to": "stages",
+   "takes": "list",
+   "sorts": [
+    "works"
+   ],
+   "needs": [
+    "picture"
+   ],
+   "least": 2,
+   "most": 12,
+   "map": {
+    "picture": "picture",
+    "name": "name",
+    "date": "when",
+    "words": "note"
+   },
+   "long": {
+    "name": 50
+   }
+  },
+  {
+   "as": "drafts",
+   "to": "stages",
+   "takes": "pictures",
+   "least": 2,
+   "most": 12,
+   "map": {
+    "picture": "picture"
+   }
+  },
+  {
+   "as": "link",
+   "to": "link",
+   "takes": "link"
+  }
+ ],
+ "ideas": [
+  "A light table: tracing papers over one another, lit from below, thin rings instead of pencil",
+  "A dark desk, tall narrow letters, the finished work first and as large as it will go",
+  "An app’s screen from the first scribble on a napkin to the version of today, cut flush",
+  "A garden photographed from the kitchen window in March, May and August",
+  "A restored motorbike: as it was found, in pieces, in primer, on the road",
+  "A tattoo from the sketch to the healed skin, on linen"
+ ],
+ "why": "People believe in a finished work once they have held the drafts it came from, and they come to you for the way you get there.",
+ "samples": [
+  "samples/one.json",
+  "samples/two.json"
+ ],
+ "example": "An example, drawn by us. The ferry and its people are invented.",
+ "credits": [
+  {
+   "who": "ambientCG",
+   "url": "https://ambientcg.com/view?id=Paper001",
+   "note": "Paper of the drawings, and the corrugated card (Cardboard002, Cardboard004), CC0",
+   "licence": "CC0"
+  },
+  {
+   "who": "Poly Haven",
+   "url": "https://polyhaven.com/textures",
+   "note": "The desks: linoleum_brown, rough_linen, white_oak_veneer. In the samples’ photographs: oak_veneer_01, plywood, painted_brick, concrete_floor_worn_001, blue_metal_plate, rusty_painted_metal, brown_leather; light: carpentry_shop_02, kloofendal_overcast_puresky. CC0",
+   "licence": "CC0"
+  },
+  {
+   "who": "Google Fonts",
+   "url": "https://fonts.google.com",
+   "note": "Familjen Grotesk, Newsreader, Sometype Mono, Big Shoulders, SIL Open Font License 1.1",
+   "licence": "SIL Open Font License 1.1"
+  }
+ ],
+ "bytes": 374992
+}

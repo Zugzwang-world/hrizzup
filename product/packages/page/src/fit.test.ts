@@ -230,6 +230,13 @@ describe('the check on a page', () => {
     expect(isEmpty(empty, empty.things[0] as Thing, shelf)).toBe(true);
     expect(withoutEmpty(empty, shelf).things).toEqual([]);
 
+    const either: Records = { get: () => ({ ...board, starts: ['title|line'] }) };
+    const lined = page({
+      things: [thing('t_aaaaaaaa', { is: 'test/board', fill: { line: 'b' } })],
+    });
+    expect(isEmpty(lined, lined.things[0] as Thing, either)).toBe(false);
+    expect(isEmpty(empty, empty.things[0] as Thing, either)).toBe(true);
+
     const at = (x: number) => ({ phone: { x, y: 0, w: 100, h: 100, r: 0 } });
     const free = (x: number, is = 'own/picture') =>
       codes(

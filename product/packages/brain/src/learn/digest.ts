@@ -141,12 +141,14 @@ export function digest(
     steps: readonly StepLike[];
     /** The first step of whoever owns the page now: 0, or the one after it changed hands. */
     mine: number;
-    shelf: ShelfLike;
+    /** Asked by name and version only. */
+    shelf: Pick<ShelfLike, 'get'>;
     /** The things of a remix, when only those are offered. */
     only?: readonly string[];
   },
 ): Digest {
-  const { whole, shelf, only, mine } = how;
+  const { whole, only, mine } = how;
+  const shelf: ShelfLike = { cards: [], get: (is, ver) => how.shelf.get(is, ver) };
   const off = new Set(how.off);
   const kinds = new Map<string, Kind>();
   const kindOf = (is: string): Kind => {

@@ -1,0 +1,559 @@
+{
+ "key": "core/window",
+ "version": 1,
+ "plug": 1,
+ "name": "Shop window",
+ "says": "The real things a business sells, makes or mends, on a rail, a shelf or a table at their true size to each other, with the hours and the way there.",
+ "group": "selling",
+ "suits": [
+  "shop",
+  "second-hand clothes",
+  "repairs",
+  "antiques",
+  "maker",
+  "studio",
+  "repair service",
+  "market stall",
+  "café",
+  "bakery",
+  "florist"
+ ],
+ "job": [
+  "what I make",
+  "the way in",
+  "right now"
+ ],
+ "kind": "wall or shelf",
+ "mood": [
+  "proud",
+  "cheerful"
+ ],
+ "colour": [
+  "many"
+ ],
+ "goes": [
+  "shops and money",
+  "work and trade",
+  "clothes and beauty",
+  "food and drink"
+ ],
+ "loud": "in between",
+ "does": "Run a hand along the rail, take one thing out, look closer, ask about it",
+ "remix": "look",
+ "size": {
+  "narrow": 0.87,
+  "wide": 2.2,
+  "turn": 760,
+  "half": true
+ },
+ "heavy": true,
+ "front": {
+  "file": "front.html",
+  "tall": {
+   "phone": 620,
+   "laptop": 580
+  },
+  "least": 520
+ },
+ "full": {
+  "file": "full.html"
+ },
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
+ "fill": {
+  "name": {
+   "kind": "text",
+   "ask": "What is it called? As it stands over the door, or on the invoice",
+   "max": 60,
+   "from": "name"
+  },
+  "line": {
+   "kind": "text",
+   "ask": "What do you sell, make or mend, in a few words?",
+   "max": 90,
+   "from": "line"
+  },
+  "things": {
+   "kind": "list",
+   "ask": "What is in the window? Ten photographs are plenty",
+   "max": 40,
+   "from": "photos",
+   "of": {
+    "kind": "group",
+    "fields": {
+     "photos": {
+      "kind": "list",
+      "ask": "Photographs of it: the front first",
+      "max": 6,
+      "of": {
+       "kind": "file",
+       "of": "picture",
+       "ask": "A photograph of it"
+      }
+     },
+     "name": {
+      "kind": "text",
+      "ask": "What is it?",
+      "max": 60
+     },
+     "price": {
+      "kind": "text",
+      "ask": "What does it cost? With its sign, like £40",
+      "max": 24
+     },
+     "size": {
+      "kind": "text",
+      "ask": "Its size, if it has one",
+      "max": 40
+     },
+     "tall": {
+      "kind": "text",
+      "ask": "How tall or how long is it? 96 cm, or 3 ft 2",
+      "max": 20
+     },
+     "story": {
+      "kind": "long_text",
+      "ask": "What would you say about it to somebody who picks it up?",
+      "max": 400
+     },
+     "wear": {
+      "kind": "boolean",
+      "ask": "Is it something to wear, that hangs on a hanger?"
+     },
+     "sold": {
+      "kind": "boolean",
+      "ask": "Is it sold?"
+     },
+     "cut": {
+      "kind": "file",
+      "of": "picture",
+      "ask": "The thing by itself, without what was behind it. We make this from the photograph"
+     },
+     "back": {
+      "kind": "file",
+      "of": "picture",
+      "ask": "Its back, by itself, if you turned it over for a photograph"
+     }
+    }
+   }
+  },
+  "hours": {
+   "kind": "text",
+   "ask": "When are you open? As it stands on the door, like “Tue to Fri 10 to 5.30, Sat 9 to 4”",
+   "max": 200,
+   "from": "facts"
+  },
+  "address": {
+   "kind": "text",
+   "ask": "Where is it?",
+   "max": 160,
+   "from": "place"
+  },
+  "map": {
+   "kind": "link",
+   "ask": "A link to it on a map"
+  },
+  "phone": {
+   "kind": "text",
+   "ask": "What number do people ring?",
+   "max": 30
+  },
+  "photo": {
+   "kind": "file",
+   "of": "picture",
+   "ask": "A photograph of the place from the street"
+  }
+ },
+ "look": {
+  "arrange": {
+   "kind": "choice",
+   "label": "The things are",
+   "options": [
+    {
+     "name": "auto",
+     "label": "As suits them"
+    },
+    {
+     "name": "rail",
+     "label": "On a rail"
+    },
+    {
+     "name": "shelf",
+     "label": "On shelves"
+    },
+    {
+     "name": "table",
+     "label": "On a table"
+    }
+   ],
+   "default": "auto"
+  },
+  "ground": {
+   "kind": "colour",
+   "label": "Wall",
+   "default": "page",
+   "as": "ground"
+  },
+  "wall": {
+   "kind": "choice",
+   "label": "The wall is",
+   "options": [
+    {
+     "name": "plaster",
+     "label": "Plaster"
+    },
+    {
+     "name": "boards",
+     "label": "Boards"
+    },
+    {
+     "name": "tiles",
+     "label": "Tiles"
+    }
+   ],
+   "default": "plaster"
+  },
+  "ink": {
+   "kind": "colour",
+   "label": "Writing",
+   "default": "page",
+   "as": "ink"
+  },
+  "sign": {
+   "kind": "colour",
+   "label": "Shop front",
+   "default": "page",
+   "as": "colour1"
+  },
+  "name": {
+   "kind": "choice",
+   "label": "The name stands",
+   "options": [
+    {
+     "name": "board",
+     "label": "On a board over the window"
+    },
+    {
+     "name": "glass",
+     "label": "On the glass"
+    }
+   ],
+   "default": "board"
+  },
+  "letters": {
+   "kind": "choice",
+   "label": "Letters",
+   "options": [
+    {
+     "name": "fat",
+     "label": "Fat face"
+    },
+    {
+     "name": "script",
+     "label": "Joined up"
+    },
+    {
+     "name": "narrow",
+     "label": "Narrow capitals"
+    },
+    {
+     "name": "brush",
+     "label": "Painted with a brush"
+    },
+    {
+     "name": "quiet",
+     "label": "Quiet"
+    }
+   ],
+   "default": "fat"
+  },
+  "wood": {
+   "kind": "choice",
+   "label": "Shelf or table",
+   "options": [
+    {
+     "name": "light",
+     "label": "Light wood"
+    },
+    {
+     "name": "dark",
+     "label": "Dark wood"
+    },
+    {
+     "name": "slate",
+     "label": "Slate"
+    }
+   ],
+   "default": "light"
+  },
+  "rail": {
+   "kind": "choice",
+   "label": "Rail",
+   "options": [
+    {
+     "name": "chrome",
+     "label": "Chrome"
+    },
+    {
+     "name": "black",
+     "label": "Black"
+    }
+   ],
+   "default": "chrome"
+  },
+  "hanger": {
+   "kind": "choice",
+   "label": "Hangers",
+   "options": [
+    {
+     "name": "wood",
+     "label": "Wood"
+    },
+    {
+     "name": "grey",
+     "label": "Grey felt"
+    }
+   ],
+   "default": "wood"
+  },
+  "close": {
+   "kind": "boolean",
+   "label": "Hang them close together",
+   "default": true
+  },
+  "tags": {
+   "kind": "choice",
+   "label": "Price tags",
+   "options": [
+    {
+     "name": "cloth",
+     "label": "Cloth, with a string"
+    },
+    {
+     "name": "orange",
+     "label": "Orange"
+    },
+    {
+     "name": "white",
+     "label": "White"
+    }
+   ],
+   "default": "cloth"
+  },
+  "hand": {
+   "kind": "choice",
+   "label": "Who writes the prices",
+   "options": [
+    {
+     "name": "annie",
+     "label": "A clear hand"
+    },
+    {
+     "name": "again",
+     "label": "A quick hand"
+    },
+    {
+     "name": "dawning",
+     "label": "An old-fashioned hand"
+    },
+    {
+     "name": "nextdoor",
+     "label": "A round hand"
+    }
+   ],
+   "default": "annie"
+  },
+  "pen": {
+   "kind": "choice",
+   "label": "With",
+   "options": [
+    {
+     "name": "marker",
+     "label": "A marker"
+    },
+    {
+     "name": "ball",
+     "label": "A blue pen"
+    },
+    {
+     "name": "pencil",
+     "label": "A pencil"
+    }
+   ],
+   "default": "marker"
+  },
+  "lamp": {
+   "kind": "choice",
+   "label": "Light",
+   "options": [
+    {
+     "name": "hours",
+     "label": "On when you are open"
+    },
+    {
+     "name": "always",
+     "label": "Always on"
+    },
+    {
+     "name": "evening",
+     "label": "Always evening"
+    }
+   ],
+   "default": "hours"
+  }
+ },
+ "starts": [
+  "name",
+  "things"
+ ],
+ "about": [
+  "fill.name",
+  "fill.line",
+  "fill.things.*.name",
+  "fill.things.*.price",
+  "fill.things.*.story",
+  "fill.hours",
+  "fill.address",
+  "fill.phone"
+ ],
+ "players": [],
+ "recipes": [
+  {
+   "as": "things",
+   "to": "things",
+   "takes": "list",
+   "sorts": [
+    "sale",
+    "works"
+   ],
+   "needs": [
+    "picture"
+   ],
+   "least": 1,
+   "most": 40,
+   "map": {
+    "name": "name",
+    "price": "price",
+    "story": "note",
+    "photos": {
+     "of": "picture",
+     "as": "one"
+    }
+   },
+   "long": {
+    "name": 60
+   }
+  },
+  {
+   "as": "wall",
+   "to": "things",
+   "takes": "pictures",
+   "least": 3,
+   "most": 12,
+   "map": {
+    "photos": {
+     "of": "picture",
+     "as": "one"
+    }
+   }
+  },
+  {
+   "as": "place",
+   "to": "photo",
+   "takes": "picture"
+  }
+ ],
+ "ideas": [
+  "White tiles and dark shelves, with the name painted on the glass",
+  "Everything on a slate table, orange tags, the light always on",
+  "A studio with no street door: this month’s prints on a black rail, no hours, only a number",
+  "A café’s counter: today’s cakes on a slate table, each one “Sold” when the last slice goes",
+  "A tool library: the drills and ladders one can borrow, and until when it is open",
+  "A family that moves house shows what may be taken away, and by when"
+ ],
+ "why": "People see how large each thing really is beside the others, what it costs and whether you are open, so they come for one thing they have already chosen.",
+ "samples": [
+  "samples/one.json",
+  "samples/two.json"
+ ],
+ "example": "An example. The clothes are real ones, from the Smithsonian’s open collection. The business is invented.",
+ "credits": [
+  {
+   "who": "Smithsonian Open Access, National Museum of African American History and Culture",
+   "url": "https://www.si.edu/openaccess",
+   "note": "Photographs of the first shop’s clothes, front and back, CC0: 2007.3.368 (orange dress), 2007.3.855 (striped blouse), 2007.3.875 (patchwork coat), 2007.3.265a (tweed jacket), 2007.3.820 (yellow dress), 2007.3.938a (peacock shirt), 2007.3.823a (red coat dress), 2007.3.691 (eyelet dress), 2007.3.886 (corduroy top), 2007.3.456_2a (silk dress), 2007.3.926a (knitted dress), 2007.3.942a (tunic from Dakar). Cut out of their ground and evened by lib/darkroom.js. The shop, its prices and its stories are invented.",
+   "licence": "CC0"
+  },
+  {
+   "who": "Poly Haven",
+   "url": "https://polyhaven.com/models",
+   "note": "Cassette player, meter, kettle and lantern of the second shop: CC0 models, photographed from the front and the back. Walls and boards: white_planks_clean, beige_wall_001, long_white_tiles, wood_table_worn, plywood, CC0.",
+   "licence": "CC0"
+  },
+  {
+   "who": "Amazon Berkeley Objects",
+   "url": "https://amazon-berkeley-objects.s3.amazonaws.com/index.html",
+   "note": "The two hangers and the two rails, product photographs, CC BY 4.0 (Amazon.com), cut out",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "who": "Smithsonian Open Access",
+   "url": "https://postalmuseum.si.edu/object/npm_1988.0152.6",
+   "note": "The orange tag of 1937, its print taken off, CC0. The cloth tag with its string: the blank side of a parcel tag of 1914, 2010.6.106, CC0",
+   "licence": "CC0"
+  },
+  {
+   "who": "Flickr, Gary Pearce",
+   "url": "https://www.flickr.com/photos/pearciecouk/6034965717",
+   "note": "Folding camera, CC BY 2.0, cut out",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "who": "Flickr, AngryJulieMonday",
+   "url": "https://www.flickr.com/photos/angryjuliemonday/6409288333",
+   "note": "Sewing machine, CC BY 2.0, cut out",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "who": "Flickr, Andrés Cabanes",
+   "url": "https://www.flickr.com/photos/caban0es/5867470839",
+   "note": "Television, CC BY 2.0, cut out",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "who": "Flickr, Brad.K",
+   "url": "https://www.flickr.com/photos/stopbits/5384684136",
+   "note": "Boombox, CC BY 2.0, cut out",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "who": "Flickr, alexkerhead",
+   "url": "https://www.flickr.com/photos/alexkerhead/3607581577",
+   "note": "Valve radio, CC BY 2.0, cut out",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "who": "Flickr, Robert Couse-Baker",
+   "url": "https://www.flickr.com/photos/29233640@N07/6962251308",
+   "note": "Ribbon microphone, CC BY 2.0, cut out",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "who": "Flickr, Arend",
+   "url": "https://www.flickr.com/photos/vermazeren/4964144297/",
+   "note": "35 mm camera, CC BY 2.0, cut out",
+   "licence": "CC BY 2.0"
+  },
+  {
+   "who": "Flickr, Ralph Aichinger",
+   "url": "https://www.flickr.com/photos/sooperkuh/6351797260",
+   "note": "Coffee pot, CC BY 2.0, cut out",
+   "licence": "CC BY 2.0"
+  }
+ ],
+ "bytes": 447439
+}
