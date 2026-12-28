@@ -10,6 +10,7 @@ import {
   LIMITS,
   type Step,
 } from '@hrizzup/page';
+import { PERSON_BYTES } from './files.ts';
 import { isGone, isNotYours, Refusal } from './refusal.ts';
 import {
   type FileRow,
@@ -46,6 +47,7 @@ type Account = { name: string; page: string; v: number };
 
 const VERSIONS_KEPT = 20;
 const DRAFTS_EACH = 20;
+const FILES_WAITING = 40;
 /** Steps answered as steps; after more of them the whole page is shorter. */
 const STEPS_ANSWERED = 200;
 /** A screen that hasn't asked for this long has gone. */
@@ -280,15 +282,31 @@ export function memoryStore(folder: string): Store {
 
     files: {
       async add(me, { id, page, sort, bytes }) {
-        const had = known(me, [id])[id];
+        const kept = page === null ? null : mine(me, page);
+        const sent = [...waiting.values()].filter((one) => one.secret === me.secret);
+        const had = kept
+          ? kept.files.find((one) => one.id === id)
+          : sent.find((one) => one.file.id === id)?.file;
         if (had) return had.state;
+        const isTaken = [...pages.values()].some((one) => one.files.some((file) => file.id === id));
+        if (isTaken || waiting.has(id))
+          throw new Refusal('gone', 'This file is gone. Send it again.');
+        if (!kept && sent.length >= FILES_WAITING) {
+          throw new Refusal('full', 'Many files wait for a page already. Put those on one first.');
+        }
+        const own = [...pages.values()].filter((one) => holds(me, one)).flatMap((one) => one.files);
+        const all = new Map(
+          [...own, ...sent.map((one) => one.file)].map((one) => [one.id, one.bytes]),
+        );
+        if ([...all.values()].reduce((sum, one) => sum + one, bytes) > PERSON_BYTES) {
+          throw new Refusal('full', 'Your files weigh 100 MB together. Take one off first.');
+        }
         const file: FileRow = { id, sort, bytes, state: 'coming', facts: null };
-        if (page === null) {
-          waiting.set(id, { secret: me.secret, file });
-        } else {
-          const kept = mine(me, page);
+        if (kept) {
           kept.files.push(file);
           save(kept);
+        } else {
+          waiting.set(id, { secret: me.secret, file });
         }
         return file.state;
       },
@@ -297,11 +315,13 @@ export function memoryStore(folder: string): Store {
       },
       async here(me, { id, page }, facts) {
         const kept = page === null ? null : mine(me, page);
-        const file = kept ? kept.files.find((one) => one.id === id) : known(me, [id])[id];
-        if (!file) throw new Refusal('gone', 'This file is gone.');
+        const sent = waiting.get(id);
+        const file = kept
+          ? kept.files.find((one) => one.id === id)
+          : sent?.secret === me.secret && sent?.file;
+        if (!file) throw new Refusal('gone', 'This file is gone. Send it again.');
         if (file.facts) return file.facts;
-        file.state = 'here';
-        file.facts = facts;
+        Object.assign(file, { state: 'here', facts, bytes: facts.bytes });
         if (kept) save(kept);
         return facts;
       },
