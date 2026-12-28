@@ -13,14 +13,21 @@ import sharp from 'sharp';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { calls } from './calls/index.ts';
 import { DRAFT_COOKIE, handle, hashOf } from './handle.ts';
-import { asked, browserOn, good, studioInFolder } from './testing.ts';
+import {
+  asked,
+  browserOn,
+  good,
+  isOnDatabase,
+  type StudioTested,
+  studioForTests,
+} from './testing.ts';
 
-let studio: ReturnType<typeof studioInFolder>;
-beforeEach(() => {
-  studio = studioInFolder();
+let studio: StudioTested;
+beforeEach(async () => {
+  studio = await studioForTests();
 });
-afterEach(() => {
-  studio.away();
+afterEach(async () => {
+  await studio.away();
   vi.unstubAllEnvs();
   vi.restoreAllMocks();
 });
@@ -120,7 +127,7 @@ describe('the door', () => {
     );
   });
 
-  it('gives a browser one secret, and keeps only its hash', async () => {
+  it.skipIf(isOnDatabase)('gives a browser one secret, and keeps only its hash', async () => {
     const response = await ask('page.start', { page: start() });
     const cookie = response.headers.get('set-cookie') ?? '';
     expect(cookie).toMatch(
@@ -146,7 +153,7 @@ describe('a page', () => {
   it('starts, and is there for its owner alone', async () => {
     const { call, id } = await begun();
     const got = good(await call('page.get', { id }));
-    expect(got).toMatchObject({ id, rev: 0, steps: [], address: null, claimed: false });
+    expect(got).toMatchObject({ id, rev: 0, steps: [], address: null, claimed: true });
     expect(textOf(got.page)).toBe(textOf(start()));
     const other = browserOn(studio.set);
     good(await other.call('page.start', { page: start() }));
@@ -178,7 +185,8 @@ describe('a page', () => {
     expect(good(await call('page.mine', {})).pages).toEqual([]);
   });
 
-  it('is all there after a restart', async () => {
+  // Publishing and links come to the database with its next change.
+  it.skipIf(isOnDatabase)('is all there after a restart', async () => {
     const { call, id, jar } = await begun();
     good(await call('steps.add', { id, base: 0, steps: [step([name('Ada L')])] }));
     good(await call('page.publish', { id, name: 'ada' }));
@@ -301,28 +309,86 @@ describe('steps', () => {
       good(await call('steps.add', { id, base: sent, steps }));
       sent += count;
     }
-    const { steps } = await studio.set.store.steps.list(await owner(id), id);
-    expect([steps.length, steps[0]?.n]).toEqual([LIMITS.steps, over + 1]);
     const all: Step[] = [];
-    let first: Page | undefined;
-    for (let before: number | undefined; !first; before = all[0]?.n) {
+    for (;;) {
+      const before = all[0]?.n;
       const some = good(await call('steps.list', { id, ...(before ? { before } : {}) }));
       all.unshift(...some.steps);
-      first = some.start;
+      if (some.steps.length === 0) break;
+      expect(some.oldest).toBe(over + 1);
     }
-    expect(first.name).toBe(`N${over}`);
+    expect(all.map((made) => made.n)).toEqual(
+      Array.from({ length: LIMITS.steps }, (_, i) => over + 1 + i),
+    );
+    // The page now, walked back step by step, is the page before the oldest that is kept.
     const { page } = good(await call('page.get', { id }));
+    const first = all.reduceRight((on, one) => apply(on, one.back).page, page);
+    expect(first.name).toBe(`N${over}`);
     expect(textOf(all.reduce((on, one) => apply(on, one.ops).page, first))).toBe(textOf(page));
     const old = good(await call('steps.since', { id, rev: 3, screen: 's_screen01' }));
-    expect(old.steps).toEqual([]);
+    expect(old.steps.map((made) => made.n)).toEqual(all.slice(-100).map((made) => made.n));
     expect(textOf(old.page)).toBe(textOf(page));
   });
 
-  async function owner(id: string) {
-    const { readFileSync } = await import('node:fs');
-    const { secret } = JSON.parse(readFileSync(`${studio.folder}/pages/${id}.json`, 'utf8'));
-    return { secret, account: null };
-  }
+  it('answers news as steps while they are few, and as the page when they are many', async () => {
+    const { call, id } = await begun();
+    const steps = Array.from({ length: 250 }, (_, i) => step([name(`N${i + 1}`)]));
+    const sent = good(await call('steps.add', { id, base: 0, steps }));
+    expect([sent.rev, sent.page?.name]).toEqual([250, 'N250']);
+    const few = good(await call('steps.since', { id, rev: 60, screen: 's_screen01' }));
+    expect([few.steps.length, few.page]).toEqual([190, undefined]);
+    const many = good(await call('steps.since', { id, rev: 10, screen: 's_screen01' }));
+    expect([many.steps[0]?.n, many.steps.length]).toEqual([151, 100]);
+    expect([many.page?.name, many.rev]).toEqual(['N250', 250]);
+  });
+
+  it('says nothing is wrong with a step that was done before its answer got lost', async () => {
+    const { call, id } = await begun();
+    const drop: Op = { do: 'drop', in: 'things', id: 't_second00' };
+    const steps = [step([add('t_third000', 'New', 200)]), step([drop])];
+    good(await call('steps.add', { id, base: 0, steps }));
+    const more = [...steps, step([name('Ada L')]), step([drop])];
+    const again = good(await call('steps.add', { id, base: 0, steps: more }));
+    expect([again.rev, again.steps.length]).toEqual([3, 3]);
+    expect(again.refused.map((one) => one.ref)).toEqual([more[3]?.ref]);
+  });
+
+  it('mends a line that was cut through an emoji, and takes such a step back', async () => {
+    const { call, id } = await begun();
+    const long = `${'a'.repeat(68)}\u{1f33b} and more`;
+    const steps = [step([name('One')], `${'a'.repeat(79)}\ud83c`), step([name('Two')], long)];
+    const sent = good(await call('steps.add', { id, base: 0, steps: [...steps, step([], '\0')] }));
+    expect(sent.refused).toEqual([]);
+    expect(sent.steps.map((one) => one.says)).toEqual(['a'.repeat(79), long, 'Changed']);
+    const undone = good(await call('steps.undo', { id, base: 3, n: 2 }));
+    expect(undone.steps[0]?.says).toBe(`Took back: ${'a'.repeat(68)}`);
+    expect(good(await call('page.get', { id })).page.name).toBe('One');
+  });
+
+  it('refuses alone a change that names a file nobody sent, wherever it names it', async () => {
+    const { call, id } = await begun();
+    const [doc, file] = [`d_${'x'.repeat(16)}`, newId('file')];
+    const set = (to: string): Op => ({ do: 'set', at: 'things/t_first000/fill/more', to });
+    const steps = [step([set(doc)]), step([name('Ada L')]), step([set(file), set('words')])];
+    const answer = good(await call('steps.add', { id, base: 0, steps }));
+    expect(answer.refused.map(({ ref, why }) => [ref, why])).toEqual([
+      [steps[0]?.ref, 'gone'],
+      [steps[2]?.ref, 'gone'],
+    ]);
+    expect([answer.rev, answer.page?.name]).toEqual([1, 'Ada L']);
+  });
+
+  it('writes the rest when some of a long sending were there already', async () => {
+    const { call, id } = await begun();
+    const steps = Array.from({ length: 230 }, (_, i) =>
+      step([add(`t_${String(i).padStart(8, '0')}`, `${i}`, 200)].slice(0, i < 100 ? 1 : 0)),
+    );
+    good(await call('steps.add', { id, base: 0, steps: steps.slice(0, 210) }));
+    const answer = good(await call('steps.add', { id, base: 0, steps }));
+    expect([answer.rev, answer.refused]).toEqual([230, []]);
+    expect(answer.page?.things).toHaveLength(102);
+    expect(good(await call('steps.add', { id, base: 230, steps })).rev).toBe(230);
+  });
 });
 
 describe('files and long texts', () => {
@@ -368,18 +434,21 @@ describe('files and long texts', () => {
     expect(await no(call('files.send', { ...ask, bytes: 20 * 1024 * 1024 + 1 }))).toBe('full');
   });
 
-  it('keeps a long text for its owner until a published page names it', async () => {
-    const { call, id } = await begun();
-    const body = { b: [1, { z: 'long', a: 'text' }], a: null };
-    const { doc } = good(await call('docs.add', { id, body }));
-    expect(good(await call('docs.get', { doc })).body).toEqual(body);
-    const visitor = browserOn(studio.set);
-    expect(await no(visitor.call('docs.get', { doc }))).toBe('gone');
-    expect(await no(call('docs.add', { id, body: 'x'.repeat(LIMITS.docBytes) }))).toBe('full');
-  });
+  it.skipIf(isOnDatabase)(
+    'keeps a long text for its owner until a published page names it',
+    async () => {
+      const { call, id } = await begun();
+      const body = { b: [1, { z: 'long', a: 'text' }], a: null };
+      const { doc } = good(await call('docs.add', { id, body }));
+      expect(good(await call('docs.get', { doc })).body).toEqual(body);
+      const visitor = browserOn(studio.set);
+      expect(await no(visitor.call('docs.get', { doc }))).toBe('gone');
+      expect(await no(call('docs.add', { id, body: 'x'.repeat(LIMITS.docBytes) }))).toBe('full');
+    },
+  );
 });
 
-describe('publishing', () => {
+describe.skipIf(isOnDatabase)('publishing', () => {
   const change = (says: string): Op => ({
     do: 'set',
     at: 'things/t_first000/fill/text',
@@ -448,7 +517,7 @@ describe('publishing', () => {
   });
 });
 
-describe('links', () => {
+describe.skipIf(isOnDatabase)('links', () => {
   it('shows a private one without what it hides, and never says there is more', async () => {
     const { call, id } = await begun();
     const { link } = good(await call('links.make', { id, name: 'Family', hide: ['t_second00'] }));

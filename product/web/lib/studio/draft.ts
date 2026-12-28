@@ -2,6 +2,7 @@ import {
   apply,
   type By,
   bytesOf,
+  cut,
   type Files,
   LIMITS,
   lastGesture,
@@ -110,6 +111,16 @@ const inBrowser = (): Tools => {
     },
   };
 };
+
+/** The answers after which this page is never ours to change again. */
+const OVER: readonly string[] = ['gone', 'not-yours', 'sign-in'];
+
+/** The steps that lead to a revision with none missing between them: behind a gap, taking one back would take back the wrong one. */
+function withoutGap(steps: Step[], rev: number): Step[] {
+  let from = steps.length;
+  for (let n = rev; from > 0 && steps[from - 1]?.n === n; n--) from--;
+  return steps.slice(from);
+}
 
 type Waiting = Unsent & { by: By; back: Op[] };
 
@@ -288,7 +299,7 @@ export function openDraft(id: string, tools: Partial<Tools> = {}): Draft {
     if (isClosed) return;
     if (!answer.ok) {
       failed++;
-      isLost = ['gone', 'not-yours', 'sign-in'].includes(answer.why);
+      isLost = OVER.includes(answer.why);
       const wasOffline = isOffline;
       isOffline = answer.why === 'offline';
       setLive({ saved: saved() });
@@ -322,12 +333,11 @@ export function openDraft(id: string, tools: Partial<Tools> = {}): Draft {
     const arrived = new Set(next.steps.map((step) => step.ref));
     leaveQueue(queue.filter((step) => arrived.has(step.ref)));
     const last = base?.steps.at(-1)?.n ?? 0;
+    const steps = [...(base?.steps ?? []), ...next.steps.filter((step) => step.n > last)];
     base = {
       rev: next.rev,
       page: next.page,
-      steps: [...(base?.steps ?? []), ...next.steps.filter((step) => step.n > last)].slice(
-        -STEPS_KEPT,
-      ),
+      steps: withoutGap(steps, next.rev).slice(-STEPS_KEPT),
       files: { ...base?.files, ...next.files },
     };
     void use.box.keep(id, base);
@@ -378,8 +388,8 @@ export function openDraft(id: string, tools: Partial<Tools> = {}): Draft {
       }
       return;
     }
-    isLost = answer.why !== 'offline';
-    isOffline = !isLost;
+    isLost = OVER.includes(answer.why);
+    isOffline = answer.why === 'offline';
     if (!base) throw new Error(answer.says);
     say(answer.says);
   }
@@ -440,7 +450,7 @@ export function openDraft(id: string, tools: Partial<Tools> = {}): Draft {
       return lastUndo(steps()).length > 0;
     },
     do(ops, says, { of, now = false, by = HAND } = {}) {
-      const line = says.slice(0, LIMITS.says);
+      const line = cut(says, LIMITS.says);
       return put({ ref: newId('step'), says: line, ops, by, ...(of ? { of } : {}) }, now);
     },
     undo(ref) {

@@ -13,10 +13,11 @@ export async function PUT(
   { params }: { params: Promise<{ file: string }> },
 ): Promise<Response> {
   const set = studioEnabled() ? studio() : null;
-  if (!set || crossSiteWrite(request)) return notFound();
+  if (!set?.files || crossSiteWrite(request)) return notFound();
   try {
-    const row = await set.store.files.get(await meOf(request.headers, set), (await params).file);
-    if (row.state === 'here') return notFound();
+    const { file } = await params;
+    const row = (await set.store.files.known(await meOf(request.headers, set), [file]))[file];
+    if (row?.state !== 'coming') return notFound();
     const bytes = await readAtMost(request, row.bytes);
     if (bytes === null) return new Response(null, { status: 413 });
     await set.files.take(row.id, bytes);

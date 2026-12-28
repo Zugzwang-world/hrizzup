@@ -1,13 +1,13 @@
 import { apply, clean, emptyPage, type Op, type Page, textOf } from '@hrizzup/page';
 import { type Random, random, randomOp } from '@hrizzup/page/testing';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { type Draft, type News, openDraft } from './draft.ts';
 import { type DraftBox, memoryBox } from './draft-box.ts';
-import { browserOn, good, studioInFolder } from './testing.ts';
+import { browserOn, good, type StudioTested, studioForTests } from './testing.ts';
 
-let studio: ReturnType<typeof studioInFolder>;
-beforeAll(() => {
-  studio = studioInFolder();
+let studio: StudioTested;
+beforeAll(async () => {
+  studio = await studioForTests();
 });
 afterAll(() => studio.away());
 
@@ -140,10 +140,11 @@ describe('one page in two browsers', () => {
       const text = textOf(kept.page);
       expect(textOf(drafts[0].page), `one, seed ${seed}`).toBe(text);
       expect(textOf(drafts[1].page), `two, seed ${seed}`).toBe(text);
-      const { start: first, steps } = good(await browser.call('steps.list', { id }));
-      expect(textOf(steps.reduce((on, step) => apply(on, step.ops).page, first as Page))).toBe(
-        text,
-      );
+      const { steps, oldest } = good(await browser.call('steps.list', { id }));
+      expect(oldest).toBe(1);
+      const first = steps.reduceRight((on, step) => apply(on, step.back).page, kept.page);
+      expect(textOf(first)).toBe(textOf(page()));
+      expect(textOf(steps.reduce((on, step) => apply(on, step.ops).page, first))).toBe(text);
       expect(new Set(steps.map((step) => step.ref)).size).toBe(steps.length);
     }
   });
@@ -204,6 +205,59 @@ describe('one page in two browsers', () => {
 });
 
 describe('back and forth', () => {
+  it('never takes back the wrong change after another machine made very many', async () => {
+    const { browser, id } = await started(page());
+    const laptop = open(browser, id);
+    await laptop.ready;
+    laptop.do([{ do: 'set', at: 'name', to: 'Yesterday' }], 'Name');
+    await laptop.sync();
+    const phone = open(other(browser), id);
+    await phone.ready;
+    const many = (from: number) => {
+      for (let i = from; i < from + 210; i++) {
+        phone.do([{ do: 'set', at: 'name', to: `Phone ${i}` }], 'Name');
+      }
+    };
+    many(0);
+    await phone.sync();
+    // It hears of them as a whole page.
+    await laptop.sync();
+    laptop.undo();
+    expect(laptop.page?.name).toBe('Phone 208');
+    // The same when it hears of them in the answer to its own change.
+    await level(laptop, phone);
+    many(300);
+    await phone.sync();
+    laptop.do([{ do: 'set', at: 'name', to: 'Laptop' }], 'Name');
+    await laptop.sync();
+    expect(laptop.page?.name).toBe('Laptop');
+    laptop.undo();
+    expect(laptop.page?.name).toBe('Phone 509');
+    await level(laptop, phone);
+    expect(textOf(phone.page)).toBe(textOf(laptop.page));
+  });
+
+  it('goes on after the server was busy for a moment', async () => {
+    const { browser, id } = await started(page());
+    const box = memoryBox();
+    const before = open(browser, id, box);
+    await before.ready;
+    before.close();
+    const call = browser.call;
+    let isBusy = true;
+    const busy = (async (name, input) =>
+      isBusy
+        ? { ok: false, why: 'busy', says: 'Many changes at once.' }
+        : call(name, input)) as typeof call;
+    const draft = open({ ...browser, call: busy }, id, box);
+    await draft.ready;
+    await vi.waitFor(() => expect(draft.says).toHaveLength(1));
+    expect(draft.do([{ do: 'set', at: 'name', to: 'Still here' }], 'Name')).not.toBeNull();
+    isBusy = false;
+    await draft.sync();
+    expect(good(await call('page.get', { id })).page.name).toBe('Still here');
+  });
+
   it('takes back the last gesture and puts it on again, sent or not', async () => {
     const { browser, id } = await started(page());
     const one = open(browser, id);

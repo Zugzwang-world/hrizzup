@@ -22,6 +22,10 @@ export function isJson(value: unknown, deep = 0): value is Json {
   );
 }
 
+/** At most so many letters of a text, without a zero character or half of a two-part one: a cut can fall through an emoji. */
+export const cut = (text: string, most: number): string =>
+  text.slice(0, most).replaceAll(new RegExp(BROKEN_TEXT, 'gu'), '');
+
 /**
  * A copy with every object's keys in one order, so the same page is the same text wherever it was put together: in a phone, on the
  * server, or read back from a database that keeps keys in an order of its own. Fields that hold nothing (`undefined`) are left out.
