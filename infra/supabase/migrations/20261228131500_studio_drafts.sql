@@ -191,6 +191,11 @@ security definer
 set search_path = ''
 as $$
 begin
+  -- An example keeps its files, and strangers take them all the time: nobody waits for a draft made from it to go.
+  if exists (select 1 from studio.page_files pf join studio.pages p on p.id = pf.page_id
+             where pf.file_id = old.file_id and p.sort = 'example') then
+    return null;
+  end if;
   -- Hold the file before looking for other pages that have it: a page that is just taking it holds its row too (the foreign key),
   -- so the look comes after that page has it, or that page finds the file gone.
   perform 1 from studio.files f where f.id = old.file_id for update;
@@ -497,11 +502,13 @@ as $$
 declare
   fresh text[] := array(select distinct i from unnest(_take_files.files) i
                         where not exists (select 1 from studio.page_files pf where pf.page_id = p.id and pf.file_id = i));
+  held bigint;
 begin
   if cardinality(fresh) = 0 then
     return;
   end if;
   perform studio._hold_room(p.user_id, p.owner_hash);
+  select coalesce(sum(h.bytes), 0) into held from studio._files_held(p.user_id, p.owner_hash) h;
   begin
     insert into studio.page_files (page_id, file_id)
     select p.id, f.id
@@ -517,11 +524,14 @@ begin
              where not exists (select 1 from studio.page_files pf where pf.page_id = p.id and pf.file_id = i)) then
     raise exception 'No such file' using errcode = 'P0002', detail = 'file';
   end if;
-  perform studio._make_room(p.user_id, p.owner_hash, 0, _take_files.files);
+  -- What they hold already may stand on another page of theirs too, even when signing in brought them more than fits.
+  if (select sum(h.bytes) from studio._files_held(p.user_id, p.owner_hash) h) > held then
+    perform studio._make_room(p.user_id, p.owner_hash, 0, _take_files.files);
+  end if;
 end;
 $$;
 comment on function studio._take_files(studio.pages, text[], uuid, bytea) is
-  'Puts files on a page, those studio._may_use allows, if they fit beside what its owner holds. Refused: any other P0002 (detail `file`), no room HZB01 person_bytes.';
+  'Puts files on a page, those studio._may_use allows, if what is new to its owner fits beside what they hold. Refused: any other P0002 (detail `file`), no room HZB01 person_bytes.';
 
 
 -- 5. Pages ---------------------------------------------------------------------------------------------------------
@@ -588,7 +598,7 @@ $$;
 comment on function studio.page_start(text, bytea, text, jsonb, jsonb, text, text[]) is
   'Starts a page under an ID the caller made (sending it twice starts one): the signed-in person''s, or else this browser''s: {id, rev}. '
   'It holds the files its document names, and `files`: others sent for it. '
-  'Refused: a limit HZB01 pages | drafts, too many unsigned drafts everywhere HZB02 drafts_per_hour, a file that isn''t theirs P0002, 22023, 42501.';
+  'Refused: a limit HZB01 pages | drafts | person_bytes, too many unsigned drafts everywhere HZB02 drafts_per_hour, a file that isn''t theirs P0002, 22023, 42501.';
 
 -- `hold` keeps the page from anybody else until the transaction ends. Whatever reads a page to change it holds it, works the change
 -- out and writes it in that one transaction, so nobody ever has to start again.
@@ -703,6 +713,7 @@ declare
   pictures text[] := array(select s.name from studio.stills s where s.page_id = p.id);
   purge jsonb := studio._purge_page(p.id);
 begin
+  perform studio._hold_room(p.user_id, p.owner_hash);
   delete from studio.pages x where x.id = p.id;
   return jsonb_build_object(
     'deleted', p.id,
@@ -799,7 +810,7 @@ $$;
 comment on function studio.steps_write(text, bytea, bigint, jsonb, jsonb) is
   'Writes 1 to 200 steps ({ref, who, name, says, ops, back, of, undoes}) and the document they lead to, if `was_rev` is still the newest revision: {ok: true, rev, refs: {ref: number}}. '
   'Otherwise {ok: false, rev, refs, doc, files}: the page as it is, and which of the steps it holds already. '
-  'A file a step names comes onto the page with it, if its owner may use it. Refused: P0002 (detail `file`: one they may not), 42501, 22023, HZB01 page_bytes | step_bytes.';
+  'A file a step names comes onto the page with it, if its owner may use it. Refused: P0002 (detail `file`: one they may not), 42501, 22023, HZB01 page_bytes | step_bytes | person_bytes.';
 
 create function studio.steps_since(page text, owner bytea, after bigint)
 returns jsonb
@@ -921,7 +932,7 @@ begin
     raise exception 'That file is too big' using errcode = 'HZB01', detail = 'file_bytes', hint = cfg.file_bytes_max::text;
   end if;
   if file_add.page is not null then
-    p := studio._page(file_add.page, file_add.owner, false);
+    p := studio._page(file_add.page, file_add.owner, true);
     whose_user := p.user_id;
     whose_hash := p.owner_hash;
   elsif file_add.owner is null then
@@ -949,11 +960,7 @@ begin
   insert into studio.files (id, sort, bytes, sent_by)
   values (file_add.file, file_add.sort, file_add.bytes, case when p.id is null then file_add.owner end);
   if p.id is not null then
-    begin
-      insert into studio.page_files (page_id, file_id) values (p.id, file_add.file);
-    exception when foreign_key_violation then
-      raise exception 'No such page' using errcode = 'P0002';
-    end;
+    insert into studio.page_files (page_id, file_id) values (p.id, file_add.file);
   end if;
   return jsonb_build_object('file', file_add.file, 'state', 'coming');
 end;
@@ -978,7 +985,7 @@ declare
   more bigint;
 begin
   if file_here.page is not null then
-    p := studio._page(file_here.page, file_here.owner, false);
+    p := studio._page(file_here.page, file_here.owner, true);
     whose_user := p.user_id;
     whose_hash := p.owner_hash;
   elsif file_here.owner is null then

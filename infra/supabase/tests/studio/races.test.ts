@@ -470,6 +470,92 @@ describe('what somebody is just using is never thrown away', () => {
   });
 });
 
+describe('what two pages of one person hold together', () => {
+  it('two pictures placed at once where one fits: one comes, one is refused', async () => {
+    const pages = [pageId(640), pageId(641)];
+    const files = [fileId(640), fileId(641)];
+    for (const [n, page] of pages.entries()) {
+      await start(person(5), null, page);
+      await call(null, 'studio.file_add(null, $1, $2, $3, $4)', [
+        browser(640 + n),
+        files[n],
+        'picture',
+        600_000,
+      ]);
+    }
+    const place = (n: number) =>
+      [
+        'studio.steps_write($1, $2, 0, $3, $4)',
+        [pages[n], browser(640 + n), showing(files[n] as string), placing(files[n] as string)],
+      ] as const;
+    await withLimits({ person_bytes_max: 1_048_576 }, async () => {
+      const second = await whileHeld(
+        (client) => asApp(client, person(5), place(0)[0], [...place(0)[1]]),
+        () => Promise.allSettled([call(person(5), place(1)[0], [...place(1)[1]])]),
+      );
+      expect(refusals(second)).toEqual(['HZB01']);
+    });
+  });
+
+  it('two pages with the same two pictures, deleted at once: both go, and so do the pictures', async () => {
+    const [one, two] = [fileId(650), fileId(651)];
+    const both = { ...doc(), things: [one, two] };
+    await start(person(5), null, pageId(650));
+    for (const id of [one, two]) {
+      await call(person(5), 'studio.file_add($1, null, $2, $3, $4)', [
+        pageId(650),
+        id,
+        'picture',
+        10,
+      ]);
+    }
+    await call(person(5), 'studio.page_start($1, null, $2, $3, null, null, null)', [
+      pageId(651),
+      'mine',
+      both,
+    ]);
+    const results = await Promise.allSettled(
+      [650, 651].map((n) => call(person(5), 'studio.page_delete($1, null)', [pageId(n)])),
+    );
+    expect(refusals(results)).toEqual([]);
+    expect([await isThere('files', one), await isThere('files', two)]).toEqual([false, false]);
+  });
+});
+
+describe('an example lends its pictures to everybody', () => {
+  it('nobody who starts from it waits for a draft of somebody else that is just going', async () => {
+    const id = fileId(660);
+    await picture(browser(65), null, id);
+    await admin.query("insert into studio.pages (id, sort, doc) values ($1, 'example', $2)", [
+      pageId(660),
+      showing(id),
+    ]);
+    await admin.query('insert into studio.page_files (page_id, file_id) values ($1, $2)', [
+      pageId(660),
+      id,
+    ]);
+    const begin = (n: number) =>
+      [
+        'studio.page_start($1, $2, $3, $4, null, $5, null)',
+        [pageId(660 + n), browser(65 + n), 'mine', showing(id), pageId(660)],
+      ] as const;
+    await call(null, begin(1)[0], [...begin(1)[1]]);
+    const holder = new pg.Client({ connectionString: address });
+    await holder.connect();
+    try {
+      await holder.query('begin');
+      await holder.query('delete from studio.pages where id = $1', [pageId(661)]);
+      // While that transaction is open. Had the page to wait, this would never come back.
+      const answer = await call<{ rev: number }>(null, begin(2)[0], [...begin(2)[1]]);
+      expect(answer.rev).toBe(0);
+      await holder.query('commit');
+    } finally {
+      await holder.end();
+    }
+    expect(await isThere('files', id)).toBe(true);
+  });
+});
+
 describe('a sign-in deleted the way Supabase Auth deletes it', () => {
   it('takes its pages, files and stills along, as the role that may do nothing here itself', async () => {
     const id = fileId(700);

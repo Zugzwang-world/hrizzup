@@ -53,7 +53,7 @@ create function pg_temp.step(ref text, says text default 'Changed the name', ops
   select jsonb_build_object('ref', ref, 'who', 'hand', 'says', says, 'ops', ops, 'back', '[{"do": "set", "at": "name", "to": "y"}]'::jsonb) || more $$;
 create function pg_temp.write_sql(browser integer, page integer, was bigint, doc jsonb, variadic steps jsonb[]) returns text language sql as $$
   select format('studio.steps_write(%L, %s, %s, %L::jsonb, %L::jsonb)', pg_temp.pid(page), pg_temp.hq(browser), was, doc::text, to_jsonb(steps)::text) $$;
-select plan(218);
+select plan(221);
 
 insert into auth.users (id, email, email_confirmed_at)
 select pg_temp.uid(n)::uuid, 'person' || n || '@studio.test', now() from generate_series(1, 9) n;
@@ -266,6 +266,11 @@ select is(pg_temp.place(103, 2, 73), array['HZB01', 'person_bytes'], 'the third 
 select is(pg_temp.add(4, null, 36, pg_temp.fid(74), 1), array['ok', null, null], 'one is announced as a single byte');
 select is((pg_temp.here(4, null, 36, pg_temp.fid(74), 500000))[1:2], array['HZB01', 'person_bytes'], 'what arrives counts, not what was said');
 select is((pg_temp.here(4, null, 36, pg_temp.fid(74), 20971521))[1:2], array['HZB01', 'file_bytes'], 'and nothing bigger than a file may be is ever here');
+update studio.settings set person_bytes_max = 104857600;
+select is(pg_temp.place(103, 2, 73), array['ok', null], 'with more room it does');
+update studio.settings set person_bytes_max = 1048576;
+select is(pg_temp.start(4, null, 37, 'Another', jsonb_build_object('picture', pg_temp.fid(71))) ->> 'rev', '0', 'who holds more than fits still puts their own picture on another page: nothing grows');
+select is((pg_temp.add(4, null, 37, pg_temp.fid(75), 10))[1:2], array['HZB01', 'person_bytes'], 'and nothing new comes');
 update studio.settings set person_bytes_max = 104857600;
 
 -- A file goes with the last page that holds it; one owner's pages share, strangers' don't, an example lends to everybody.
