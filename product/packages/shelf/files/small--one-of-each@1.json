@@ -1,5 +1,5 @@
 [
-  ["index.html", 54683, "eeea781282337d84df5c16f296c56e2e722c9563d1cffe0f5aef7cb8257dc9c9"],
+  ["index.html", 55835, "89c5e17e94648adf09cbb94098372e14c9a8aa77bf07c12b5d2014808ee17e03"],
   ["pic/camera.webp", 20558, "fcff4e70c9769a93cd0151ee05bef558c93b4daf095df46ee9d2a5c797e1410e"],
   ["pic/cone.webp", 8482, "64cad5e0c1941567bc70f927bee43edb8383fd3bb11e823caf7dfc88cc8ba88d"],
   ["pic/d-chair.webp", 9370, "bc4ca3b7ad3c6b17a978ff832be83b10db9e9e8659d0ebd437c276f97d4aea24"],
@@ -28,5 +28,9 @@
   ["pic/thumb.webp", 1888, "c4ec09833bc852445569df2a6b5b7ce8bca93ec0e4035a07a48f2160f60f74e0"],
   ["pic/tray.webp", 69702, "911b7a0caed1d621e40f24874ee2a8d379cc5cd7ecaa4858f198ab45c48fc5d2"],
   ["snd/paper.mp3", 10081, "597be58b67869ef721f9304901e2ccef231caae42a6c3c3a89be229b07ea8058"],
-  ["snd/pen.mp3", 14940, "dccd0f9726bdec9a50377a6b298eb1aad46a155fdabcb5d007a62b99924d4b81"]
+  ["snd/pen.mp3", 14940, "dccd0f9726bdec9a50377a6b298eb1aad46a155fdabcb5d007a62b99924d4b81"],
+  ["still-big.webp", 450428, "aaf1df3a2477ff2be80ba1ae8765c0013b17bf442be091865d6bac3dacebeda7"],
+  ["still-narrow.avif", 45097, "4ae8723080c7b5eb152a2866f65940cdafcd8c26c5408659eed80a38f9f1a7ea"],
+  ["still-small.avif", 15742, "86f0001cbaf85a38f8d2e6000733c91584c8208001662423470b2d8b4406336e"],
+  ["still-wide.avif", 46578, "44c233cbc72a7c09bd770466667f8bc77c4206b2fa5b0daf8b8101099c645e63"]
 ]

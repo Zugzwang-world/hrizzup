@@ -11,8 +11,6 @@
   "small museum",
   "club",
   "dialect society",
-  "shop",
-  "record collector",
   "school class",
   "trade with its own words"
  ],
@@ -42,7 +40,7 @@
  "size": {
   "narrow": 0.537,
   "wide": 1.04,
-  "turn": 560,
+  "turn": 720,
   "most": 900,
   "half": true
  },
@@ -50,7 +48,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -58,7 +61,7 @@
     "label": {
      "kind": "text",
      "ask": "What is written on the front of the drawer?",
-     "from": "name",
+     "from": "title",
      "max": 14
     },
     "yours": {
@@ -90,7 +93,7 @@
       "kind": "text",
       "label": "The word",
       "need": true,
-      "max": 32
+      "max": 40
      },
      "means": {
       "kind": "text",
@@ -173,19 +176,22 @@
    "as": "cards",
    "to": "cards",
    "takes": "list",
+   "sorts": [
+    "words",
+    "loves"
+   ],
    "least": 1,
    "most": 120,
    "map": {
     "word": "name",
     "means": "note",
-    "red": "price",
     "year": "when",
-    "pic": "picture"
+    "pic": "picture",
+    "off": "off"
    },
    "long": {
-    "word": 32,
+    "word": 40,
     "means": 90,
-    "red": 28,
     "year": 18
    }
   },
@@ -208,5 +214,5 @@
   "A kitchen's recipe box of words for how much: a knob, a glug, a Nana spoon"
  ],
  "why": "",
- "bytes": 390287
+ "bytes": 531344
 }

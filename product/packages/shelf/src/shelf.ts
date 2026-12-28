@@ -1,4 +1,4 @@
-import type { Card, ElementRecord } from './types.ts';
+import type { Card, ElementRecord, Recipe } from './types.ts';
 
 export const nameOf = (key: string, version: number) => `${key}@${version}`;
 
@@ -69,6 +69,18 @@ export function shelfOf(records: Iterable<ElementRecord>, cards?: readonly Card[
   };
 }
 
+const shortOf = (record: ElementRecord, sort: Recipe['takes']) =>
+  (record.recipes ?? [])
+    .filter((recipe) => recipe.takes === sort)
+    .map(({ as, to, least, most, needs, sorts }) => ({
+      as,
+      to,
+      ...(least === undefined ? {} : { least }),
+      ...(most === undefined ? {} : { most }),
+      ...(needs?.length ? { needs } : {}),
+      ...(sorts?.length ? { sorts } : {}),
+    }));
+
 export function cardOf(record: ElementRecord): Card {
   const { key, version, name, says } = record;
   const kept = {
@@ -90,16 +102,13 @@ export function cardOf(record: ElementRecord): Card {
     waits: record.waits,
     bytes: record.bytes,
   };
-  const lists = (record.recipes ?? [])
-    .filter((recipe) => recipe.takes === 'list')
-    .map(({ as, to, least, most, needs, sorts }) => ({
-      as,
-      to,
-      ...(least === undefined ? {} : { least }),
-      ...(most === undefined ? {} : { most }),
-      ...(needs?.length ? { needs } : {}),
-      ...(sorts?.length ? { sorts } : {}),
-    }));
+  const lists = shortOf(record, 'list');
+  const pictures = shortOf(record, 'pictures');
+  const words = record.fill.words?.kind === 'group' ? record.fill.words.fields : {};
+  const sign = Math.max(
+    0,
+    ...Object.values(words).map((one) => (one.from === 'name' && 'max' in one && one.max) || 0),
+  );
   return {
     key,
     version,
@@ -110,6 +119,9 @@ export function cardOf(record: ElementRecord): Card {
     ) as typeof kept),
     pours: (record.recipes ?? []).map((recipe) => `${recipe.takes}:${recipe.as}`),
     ...(lists.length > 0 ? { lists } : {}),
+    ...(pictures.length > 0 ? { pictures } : {}),
+    ...(record.starts.length === 0 ? { whole: true as const } : {}),
+    ...(sign > 0 ? { sign } : {}),
   };
 }
 

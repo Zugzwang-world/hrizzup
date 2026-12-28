@@ -1,6 +1,6 @@
 [
   ["font/oswald.woff2", 12248, "e902b779e43944c300cf8ae5e4a1affa68cb8a823fd263dd2f479c4cdfbd213c"],
-  ["index.html", 59951, "117accf941e631bbd88758fffd6fb3ca8d6a4c050dfaab0fec07105a278906c4"],
+  ["index.html", 59881, "ab3ad4e24886f2af29efeb753e5f3d5628f9536844338cd7785c7794fa662f51"],
   ["pic/bead.webp", 502, "55ee97411d66799d72730af8707da97b1a23ab864c2cdfb7fb0ccfa6c317dd92"],
   ["pic/bell.webp", 14708, "f01fc720669401ca8a0dbf5b74c315511c85c5517ae4ef31a2f51e4f62b1c3f1"],
   ["pic/board-tall.webp", 130560, "e313e8c4c5b3e300a710b414d7fe9a51bbd2ecf0c81118ef33b3a591a7bda557"],
@@ -30,5 +30,9 @@
   ["pic/shop.webp", 18190, "50016dbf5ffa36d714dc37aab622a71d197ac4624177d3b65f33b7d84c6e99d5"],
   ["pic/stamper.webp", 9188, "4784c8f2f2ef059de50aab0d9b307eae352b65bdb06b4cdc570a8ba2be517c2e"],
   ["pic/wall-school.webp", 82278, "d36408a278375830094d225b388c9a45873f480951ff527376b14e099b872e5d"],
-  ["pic/wall.webp", 55240, "41fafe5732670cc0018b99d4cfbb37785752ca95c778edfbfe5774f7e9330dfd"]
+  ["pic/wall.webp", 55240, "41fafe5732670cc0018b99d4cfbb37785752ca95c778edfbfe5774f7e9330dfd"],
+  ["still-big.webp", 553886, "b1e5fc4207e444b2b73e097b839e2563b2e73d46227130641c363db521946b30"],
+  ["still-narrow.avif", 34475, "9f5217d4da8a36dea3f8658a9c2717e2b2142efff5c8860fcf4c383d238e97d8"],
+  ["still-small.avif", 17822, "39d9837ff7342c5cf479f05ef5817bb6b10c919c9b57064bfe61b96013237e1f"],
+  ["still-wide.avif", 55453, "cdde2733ef2c9eef6426157bae460023f43065d9b88fc38a62c3d36486eeb3c3"]
 ]

@@ -36,17 +36,22 @@
  ],
  "loud": "in between",
  "era": "1950s",
- "does": "Press a name, or say how long you have",
+ "does": "Press a name, and the way there lights up",
  "remix": "all",
  "size": {
   "narrow": 0.467,
   "wide": 1.778,
-  "turn": 620
+  "turn": 720
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -331,6 +336,10 @@
    "as": "stations",
    "to": "stations",
    "takes": "list",
+   "sorts": [
+    "places",
+    "days"
+   ],
    "least": 1,
    "most": 60,
    "map": {
@@ -391,5 +400,5 @@
   "a shipping office chart where pins and string show the way to each letter"
  ],
  "why": "",
- "bytes": 727904
+ "bytes": 830832
 }

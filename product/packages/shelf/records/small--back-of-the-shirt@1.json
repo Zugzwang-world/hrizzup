@@ -48,7 +48,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -280,12 +285,21 @@
     "town": 60,
     "note": 90,
     "when": 24
-   }
+   },
+   "sorts": [
+    "days",
+    "places",
+    "songs",
+    "works"
+   ]
   },
   {
    "as": "photographs",
    "to": "dates",
    "takes": "pictures",
+   "needs": [
+    "name"
+   ],
    "least": 1,
    "most": 40,
    "map": {
@@ -338,5 +352,5 @@
   "a circus tent flap with the towns painted on, the past ones rained off"
  ],
  "why": "",
- "bytes": 470556
+ "bytes": 557615
 }

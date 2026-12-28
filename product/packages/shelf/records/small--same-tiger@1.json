@@ -48,7 +48,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -186,5 +191,5 @@
   "A garden bed photographed from one window every week for two years."
  ],
  "why": "",
- "bytes": 588593
+ "bytes": 733803
 }

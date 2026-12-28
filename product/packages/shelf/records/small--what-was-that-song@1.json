@@ -4,7 +4,7 @@
  "plug": 1,
  "small": true,
  "name": "What was that song?",
- "says": "Say when you heard it, or what you remember of it, and the paper runs back to that song.",
+ "says": "Write what you remember of a song, and the paper runs back to it.",
  "group": "music",
  "suits": [
   "radio show",
@@ -42,12 +42,17 @@
  "size": {
   "narrow": 0.467,
   "wide": 1.778,
-  "turn": 560
+  "turn": 720
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "air": {
    "kind": "group",
@@ -285,6 +290,9 @@
    "as": "played",
    "to": "played",
    "takes": "list",
+   "sorts": [
+    "songs"
+   ],
    "least": 1,
    "most": 120,
    "map": {
@@ -322,5 +330,5 @@
   "a roll from a baby's room: every waking through the night and what worked to get them back to sleep"
  ],
  "why": "",
- "bytes": 709301
+ "bytes": 816047
 }

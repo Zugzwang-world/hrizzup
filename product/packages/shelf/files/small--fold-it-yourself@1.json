@@ -2,7 +2,7 @@
   ["font/alfa-slab-one.woff2", 19052, "48a110c7fda81f9921a6437e1a813dcea56df5a9f52f778c7b2f2151e36e4f2c"],
   ["font/bebas-neue.woff2", 13768, "a7c90c89240c134f7fdd33d40c000ec90b79d675ea53e8cc5a6d423c073de412"],
   ["font/special-elite.woff2", 53296, "770493d84cbb753cd0573d0f014550583138f40469d137e310d239593a1949d8"],
-  ["index.html", 60058, "c7398e6ddd5c7ae660841c40dbb96f07616acf8323624028f84a0cadab863db8"],
+  ["index.html", 61648, "f74e40a343ae7dc2f43b2fd516f1a8cbf1ce202a11dee949a0a0647b98c58fce"],
   ["pic/cap.webp", 1736, "63f4ab177b80c06070e99846d6daf27f5edca73bbe29a2a1a1be7aa4725df770"],
   ["pic/copy-bus.webp", 117590, "44ed61c211772373d4d8aeab73b76e6b01f0aaed54b52a6099bceb042df764ca"],
   ["pic/copy-chair.webp", 22994, "ede8562fee907ef7484cc828662575b94e51f68257a5c866f50c4d584703f02a"],
@@ -22,5 +22,9 @@
   ["pic/sheet.webp", 4466, "6b5b23554c7c7a3f63a8764dc44ff6ec01e6ded1aef6ce3fdd1b8c7dd08782a7"],
   ["pic/stamp.webp", 14936, "38b6e9a9084d840165b346e1edf32c32d788a9db584f78a221f2221a692399e3"],
   ["pic/stapler.webp", 14372, "0c91c9a69b4c91a8d6329e153a3f3cbb1b2dc44bf1f5da202a68b27f997ca9ad"],
-  ["pic/strip.webp", 978, "614fff02dc8aafc5e4e377bf260041f4b17dfdb312b852f9067be0aedc6df272"]
+  ["pic/strip.webp", 978, "614fff02dc8aafc5e4e377bf260041f4b17dfdb312b852f9067be0aedc6df272"],
+  ["still-big.webp", 676890, "a962338f551cfc921b3b857bb4aa35ceaa4be670f117cff45655d9bb0df70b54"],
+  ["still-narrow.avif", 38150, "19e61ac274aa367a981de119ce3efd82820b4c71a0894a6c88b7dcaee87cf0cc"],
+  ["still-small.avif", 21730, "9657ae4acebdfa92175f89309e9a114c0d9bd05619c13ce8a03efc597cefbde8"],
+  ["still-wide.avif", 65232, "8c041d3744df4d2b3f1dc1dde46149c284e37dd3dc1145169b5ec5f1ae3f8ba2"]
 ]

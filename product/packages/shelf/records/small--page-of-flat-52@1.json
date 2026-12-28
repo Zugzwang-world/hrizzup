@@ -4,7 +4,7 @@
  "plug": 1,
  "small": true,
  "name": "The page with the arches",
- "says": "A whole page cut from a painted book: prices on a counter, a week of small windows, and a parrot who comments.",
+ "says": "A whole page cut from a painted book: prices on a counter, your free hours as small windows, and a parrot.",
  "group": "selling",
  "suits": [
   "hairdresser",
@@ -39,15 +39,24 @@
  ],
  "loud": "in between",
  "era": "before 1900",
- "does": "Pick something, open an hour, write your name",
+ "does": "Pick something, say when, write your name",
  "remix": "all",
  "size": {
   "page": true
  },
  "front": {
-  "file": "index.html"
+  "file": "index.html",
+  "tall": {
+   "phone": 2490,
+   "laptop": 2306
+  }
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -445,5 +454,5 @@
   "a village library: books to borrow under the arches, the monkey keeps the fines"
  ],
  "why": "",
- "bytes": 721381
+ "bytes": 991431
 }

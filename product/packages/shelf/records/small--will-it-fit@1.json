@@ -4,7 +4,7 @@
  "plug": 1,
  "small": true,
  "name": "Will it fit?",
- "says": "The open back of a van. Push things in until it is full, shut the doors and send me the load.",
+ "says": "The open back of a van. Push things in until it is full, shut the doors and send the list.",
  "group": "selling",
  "suits": [
   "movers",
@@ -36,18 +36,23 @@
  ],
  "loud": "in between",
  "era": "today",
- "does": "Load the van, shut the doors, send it",
+ "does": "Load the van, shut the doors, send the list",
  "remix": "all",
  "size": {
   "narrow": 0.4667,
   "wide": 1.778,
-  "turn": 600,
+  "turn": 820,
   "half": true
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -420,5 +425,5 @@
   "one suitcase on a bed and a scale under it: pack until the airline says no"
  ],
  "why": "",
- "bytes": 828590
+ "bytes": 929591
 }

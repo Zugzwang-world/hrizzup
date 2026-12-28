@@ -41,12 +41,17 @@
  "size": {
   "narrow": 0.467,
   "wide": 1.778,
-  "turn": 560
+  "turn": 720
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "night": {
    "kind": "group",
@@ -313,7 +318,7 @@
    "to": "requests",
    "takes": "list",
    "least": 1,
-   "most": 40,
+   "most": 9,
    "map": {
     "song": "name",
     "answer": "note",
@@ -323,7 +328,10 @@
    "long": {
     "song": 70,
     "answer": 44
-   }
+   },
+   "sorts": [
+    "songs"
+   ]
   },
   {
    "as": "sign",
@@ -353,5 +361,5 @@
   "A library's asking slips in the returns box, stamped with the shelf where it was found, or never had it."
  ],
  "why": "",
- "bytes": 447419
+ "bytes": 556778
 }

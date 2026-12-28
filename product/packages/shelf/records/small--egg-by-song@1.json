@@ -40,14 +40,19 @@
  "does": "Boil an egg to a song",
  "remix": "all",
  "size": {
-  "narrow": 0.467,
+  "narrow": 0.4393,
   "wide": 1.778,
-  "turn": 560
+  "turn": 700
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -323,7 +328,10 @@
      "saturate(.95) brightness(1.06)",
      "hue-rotate(-30deg) saturate(.75) brightness(1.05)"
     ]
-   }
+   },
+   "sorts": [
+    "songs"
+   ]
   },
   {
    "as": "tape",
@@ -348,5 +356,5 @@
   "a parking meter that runs out when the last song of a mixtape does"
  ],
  "why": "",
- "bytes": 1069439
+ "bytes": 1029965
 }

@@ -42,12 +42,17 @@
  "size": {
   "narrow": 0.467,
   "wide": 1.778,
-  "turn": 560
+  "turn": 820
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -306,7 +311,11 @@
     "title": 44,
     "text": 1800,
     "mood": 28
-   }
+   },
+   "sorts": [
+    "songs",
+    "words"
+   ]
   },
   {
    "as": "aside",
@@ -328,5 +337,5 @@
   "a play with parts: each actor's lines in their own colour, and the page follows whoever speaks"
  ],
  "why": "",
- "bytes": 729546
+ "bytes": 845996
 }

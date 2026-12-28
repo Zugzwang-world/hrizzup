@@ -47,7 +47,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -353,5 +358,5 @@
   "a tin box of shop bells for a market stall, one for each thing to be ordered"
  ],
  "why": "",
- "bytes": 648638
+ "bytes": 795774
 }

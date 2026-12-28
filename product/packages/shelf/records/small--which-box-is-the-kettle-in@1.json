@@ -48,7 +48,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -254,6 +259,9 @@
    "as": "photographs",
    "to": "things",
    "takes": "pictures",
+   "needs": [
+    "name"
+   ],
    "least": 1,
    "most": 45,
    "map": {
@@ -289,5 +297,5 @@
   "a lending library in a van: who has the pressure washer"
  ],
  "why": "",
- "bytes": 822030
+ "bytes": 919885
 }

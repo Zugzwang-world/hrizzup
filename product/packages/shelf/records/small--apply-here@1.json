@@ -51,7 +51,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -300,7 +305,14 @@
     "say": 90,
     "when": 30,
     "price": 14
-   }
+   },
+   "sorts": [
+    "sale",
+    "days",
+    "places",
+    "works",
+    "wanted"
+   ]
   },
   {
    "as": "stamp",
@@ -317,5 +329,5 @@
   "a godmother wanted: questions from a two-year-old, typed by the parents"
  ],
  "why": "",
- "bytes": 285460
+ "bytes": 423372
 }

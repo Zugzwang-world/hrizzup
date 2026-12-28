@@ -1,5 +1,5 @@
 [
-  ["index.html", 49047, "b0b3dd06ed4621a01fbb5cb00f5a65f20dc894bff9eb8b1335b6653ff7b7e12a"],
+  ["index.html", 49062, "1d708a947bd2b03131bffc6389a4ad56018e2bb14ef5a06b1e2e889a7d7f9b2d"],
   ["pic/alu.webp", 104828, "efcd6e3260fd231e0066a6fce50c80b30b58cf1963ed7b45a7fa3e7fa350a167"],
   ["pic/bez-brass.webp", 7512, "aad4896126b438f723bf015c037a284b99d0bb168991fed06ecac1edebc08cc6"],
   ["pic/bez.webp", 7326, "f52fcb8014119995a5838e4b1db51a50ebff1e78c55905eb47ce9dddc45b3998"],
@@ -34,5 +34,9 @@
   ["snd/bell.mp3", 12162, "51d7806b98661e3827d5ad15fd3e68bb3b1141e82f1db5a3b55fdfef36e138ca"],
   ["snd/kettle.mp3", 42813, "976e723925e69b218e516af98b79e049d031a51b4a6acbebfdb9fbb0cd1b4fb4"],
   ["snd/letter.mp3", 11701, "d2b76e4b88f4796d7785c760bde417840a6a41e23950cf30a8246e5efdddb6f3"],
-  ["snd/stairs.mp3", 42815, "0f990f8da281c7b5ffedabef5375003dc8ea25b27553abfab709a01d56aed247"]
+  ["snd/stairs.mp3", 42815, "0f990f8da281c7b5ffedabef5375003dc8ea25b27553abfab709a01d56aed247"],
+  ["still-big.webp", 338394, "ef1346687b84841d5d7bbd38a017ed608b8fc8948e338ac4f4d90d2144f6a2b4"],
+  ["still-narrow.avif", 33736, "1c6f2e6db78eb076a4c5d4ab8309d52c9d4dd6a11db08fb1e13c0817ebadc9e7"],
+  ["still-small.avif", 38577, "96b00629f17047c73ee6f9a896634eb9e0815093f8bda0dea87169579e180a24"],
+  ["still-wide.avif", 74808, "884e38aa66a31eb08d5fa4650e1b9922e6e9a9656b99ee8df7d3dca359f08676"]
 ]

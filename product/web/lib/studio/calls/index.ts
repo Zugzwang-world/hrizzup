@@ -6,9 +6,10 @@ import { c } from './c.ts';
 import { d } from './d.ts';
 import { e } from './e.ts';
 import { f } from './f.ts';
+import { g } from './g.ts';
 
 /** Every call of the builder, one table for each part of it. Server only: a browser takes the types from here and nothing else. */
-export const calls = { ...a, ...b, ...c, ...d, ...e, ...f };
+export const calls = { ...a, ...b, ...c, ...d, ...e, ...f, ...g };
 
 export type Calls = typeof calls;
 export type CallName = keyof Calls;

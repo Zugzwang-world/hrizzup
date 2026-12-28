@@ -49,7 +49,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -201,15 +206,16 @@
     "thing": "name",
     "label": "note",
     "found": "when",
-    "truth": "price",
     "pic": "picture"
    },
    "long": {
     "what": 30,
     "label": 90,
-    "found": 24,
-    "truth": 24
-   }
+    "found": 24
+   },
+   "needs": [
+    "picture"
+   ]
   },
   {
    "as": "photographs",
@@ -244,7 +250,10 @@
    "long": {
     "what": 34,
     "badly": 22
-   }
+   },
+   "sorts": [
+    "wanted"
+   ]
   },
   {
    "as": "plate",
@@ -265,5 +274,5 @@
   "A seed cabinet: drawers of what grew, empty ones labelled with what is still wanted"
  ],
  "why": "",
- "bytes": 538041
+ "bytes": 641896
 }
