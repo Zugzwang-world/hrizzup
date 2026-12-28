@@ -605,7 +605,8 @@ describe('publishing at the same moment', () => {
       publish(5, pageId(820), 0, names.five),
       publish(5, pageId(821), 0, names.five),
     ]);
-    expect(refusals(results)).toHaveLength(1);
+    // It is their own address by then, so they are asked whether to replace what stands there; it isn't "taken".
+    expect(refusals(results)).toEqual(['HZB03']);
     const { rowCount } = await admin.query('select 1 from studio.live where page_id = any ($1)', [
       [pageId(820), pageId(821)],
     ]);

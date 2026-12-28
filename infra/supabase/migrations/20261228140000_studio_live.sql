@@ -15,6 +15,10 @@
 --
 -- Refusals, besides those of the drafts: HZB03 another page stands at this address (detail: its ID); HZB04 this page stands at
 -- another address (detail: which); and those of identity.create_account (HZI01, HZI03, HZI04).
+--
+-- Locks, always in this order: the page, the person's right to make accounts, the account, what stands at it. Deleting a sign-in
+-- takes the account and the pages in another order, so one of two at the same moment may be told to try again (40P01), which the
+-- site does by itself.
 
 -- 1. Limits --------------------------------------------------------------------------------------------------------
 
@@ -63,6 +67,7 @@ create table studio.live (
   account_id uuid primary key references identity.accounts (id) on delete cascade,
   page_id text not null references studio.pages (id) on delete cascade,
   v integer not null,
+  rev bigint not null,
   off boolean not null default false,
   at timestamptz not null default clock_timestamp(),
   constraint live_page_once unique (page_id),
@@ -71,6 +76,8 @@ create table studio.live (
 );
 comment on table studio.live is
   'Which page, and which of its versions, stands at an account''s address. An account with a row here is answered from the studio alone; without one, by identity.';
+comment on column studio.live.rev is
+  'The newest revision of the draft that visitors see: its version''s, or a later one that led to the same page.';
 comment on column studio.live.off is 'Taken off by its owner: neither the address nor any private link opens it.';
 
 create function studio._link_keys_ok(keys text[])
@@ -79,7 +86,7 @@ language sql
 immutable
 set search_path = ''
 as $$
-  select cardinality(_link_keys_ok.keys) <= 2000
+  select coalesce(array_ndims(_link_keys_ok.keys), 1) = 1 and cardinality(_link_keys_ok.keys) <= 2000
          and not exists (select 1 from unnest(_link_keys_ok.keys) k where k is null or k !~ '^[A-Za-z0-9_-]{1,60}(/[A-Za-z0-9_-]{1,60})?$')
 $$;
 comment on function studio._link_keys_ok(text[]) is 'At most 2,000 switches, each an ID or two with a slash between: a room, a band, a thing, thing/item, list/item or facts/name.';
@@ -137,10 +144,9 @@ language sql
 stable
 set search_path = ''
 as $$
-  select jsonb_build_object('username', identity._current_name(l.account_id), 'account', l.account_id, 'v', l.v, 'rev', v.rev,
+  select jsonb_build_object('username', identity._current_name(l.account_id), 'account', l.account_id, 'v', l.v, 'rev', l.rev,
                             'at', private.utc(l.at), 'off', l.off)
-  from studio.live l join studio.versions v on v.page_id = l.page_id and v.v = l.v
-  where l.page_id = _live_view.page
+  from studio.live l where l.page_id = _live_view.page
 $$;
 comment on function studio._live_view(text) is
   'Where a page stands for visitors: {username, account, v, rev, at, off}, or null when it stands nowhere. `rev` is the draft''s revision they see.';
@@ -206,7 +212,28 @@ $$;
 comment on function studio._account_at(text, uuid) is
   'The account at a username, for somebody who runs it (locked), or null when the name is nobody''s. Refused: somebody else''s HZI01 taken, an editor 42501.';
 
--- Puts one version of a page at an account's address. What stood there is taken down, with its private links, and answered.
+-- Whoever makes visitors see more at an address must run it now: a page's owner may have run it when it was published, and have been
+-- taken off the account since. Taking away is always the page's owner's to do.
+create function studio._runs_address(page text, who uuid)
+returns void
+language plpgsql
+set search_path = ''
+as $$
+declare
+  acct uuid;
+begin
+  select l.account_id into acct from studio.live l where l.page_id = _runs_address.page;
+  if acct is not null then
+    perform identity._lock_account(acct);
+    perform identity._require(acct, _runs_address.who, 'admin');
+  end if;
+end;
+$$;
+comment on function studio._runs_address(text, uuid) is
+  'Refuses (42501) somebody who doesn''t run the address where this page stands, as an owner or admin (the account is locked); nothing when it stands nowhere.';
+
+-- Puts one version of a page at an account's address. What stood there is taken down, with its private links, and answered. A page
+-- of format 1 that was published there is unpublished for good, so it never comes back when the studio's page goes.
 create function studio._put_live(page text, v integer, account uuid, replace boolean)
 returns jsonb
 language plpgsql
@@ -215,6 +242,7 @@ as $$
 declare
   here studio.live;
   elsewhere uuid;
+  new_rev bigint;
 begin
   select l.account_id into elsewhere from studio.live l where l.page_id = _put_live.page and l.account_id <> _put_live.account;
   if elsewhere is not null then
@@ -224,10 +252,15 @@ begin
   if here.page_id <> _put_live.page and not coalesce(_put_live.replace, false) then
     raise exception 'Another page stands at this address' using errcode = 'HZB03', detail = here.page_id;
   end if;
-  insert into studio.live as l (account_id, page_id, v)
-  values (_put_live.account, _put_live.page, _put_live.v)
+  if here.account_id is null then
+    perform identity.unpublish(gen_random_uuid(), i.id)
+    from (select x.id from identity.pages x where x.account_id = _put_live.account and x.live_version_id is not null order by x.id) i;
+  end if;
+  select x.rev into new_rev from studio.versions x where x.page_id = _put_live.page and x.v = _put_live.v;
+  insert into studio.live as l (account_id, page_id, v, rev)
+  values (_put_live.account, _put_live.page, _put_live.v, new_rev)
   on conflict on constraint live_pkey do update
-    set page_id = excluded.page_id, v = excluded.v, off = false, at = pg_catalog.clock_timestamp();
+    set page_id = excluded.page_id, v = excluded.v, rev = excluded.rev, off = false, at = pg_catalog.clock_timestamp();
   return case when here.page_id <> _put_live.page then jsonb_build_object('page', here.page_id, 'v', here.v) end;
 end;
 $$;
@@ -263,6 +296,9 @@ begin
   if page_publish.request_id is null then
     raise exception 'A request ID is required' using errcode = 'invalid_parameter_value';
   end if;
+  if char_length(page_publish.says) > 200 then
+    raise exception 'What changed is said in 200 characters' using errcode = 'invalid_parameter_value';
+  end if;
   who := identity._session_user();
   params := jsonb_build_object('page', page_publish.page, 'rev', page_publish.rev, 'username', page_publish.username,
                                'replace', page_publish.replace);
@@ -284,23 +320,29 @@ begin
   end if;
   acct := studio._account_at(page_publish.username, who);
   if acct is null then
+    -- One at a time for one person, as identity makes accounts: another page of theirs may be taking the name at this moment.
+    perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('identity:accounts:' || who::text, 0));
+    acct := studio._account_at(page_publish.username, who);
+  end if;
+  if acct is null then
     -- Its own request ID: this call's is remembered under this call.
     acct := (identity.create_account(gen_random_uuid(), p.doc ->> 'kind', page_publish.username, p.doc ->> 'name') #>> '{account,id}')::uuid;
     made := true;
   end if;
 
+  -- Each piece of the document is read once, into its own variable: inside the query it would be unpacked again for every file.
+  named := studio._file_ids(p.doc::text);
+  select coalesce(jsonb_object_agg(f.id, f.facts || jsonb_build_object('sort', f.sort, 'bytes', f.bytes)), '{}'::jsonb) into facts
+  from studio.page_files pf join studio.files f on f.id = pf.file_id
+  where pf.page_id = p.id and f.state = 'here' and f.id = any (named);
   select l.* into here from studio.live l where l.account_id = acct;
   if here.page_id = p.id then
-    select v.doc = p.doc into same from studio.versions v where v.page_id = p.id and v.v = here.v;
+    -- A file that has arrived since is something new to publish, though the document names it as before.
+    select v.doc = p.doc and v.files = facts into same from studio.versions v where v.page_id = p.id and v.v = here.v;
   end if;
   if same then
-    update studio.live l set off = false where l.account_id = acct and l.off;
+    update studio.live l set off = false, rev = p.rev where l.account_id = acct and (l.off or l.rev <> p.rev);
   else
-    -- Each piece of the document is read once, into its own variable: inside the query it would be unpacked again for every file.
-    named := studio._file_ids(p.doc::text);
-    select coalesce(jsonb_object_agg(f.id, f.facts || jsonb_build_object('sort', f.sort, 'bytes', f.bytes)), '{}'::jsonb) into facts
-    from studio.page_files pf join studio.files f on f.id = pf.file_id
-    where pf.page_id = p.id and f.state = 'here' and f.id = any (named);
     select coalesce(max(v.v), 0) + 1 into new_v from studio.versions v where v.page_id = p.id;
     insert into studio.versions (page_id, v, rev, doc, files, says)
     values (p.id, new_v, p.rev, p.doc, facts, nullif(page_publish.says, ''));
@@ -336,6 +378,7 @@ begin
     raise exception 'No such version' using errcode = 'P0002', detail = 'version';
   end if;
   if page_back.username is null then
+    perform studio._runs_address(p.id, who);
     select l.account_id into acct from studio.live l where l.page_id = p.id;
   else
     acct := studio._account_at(page_back.username, who);
@@ -362,6 +405,9 @@ begin
   if page_hide.off is null then
     raise exception 'Say whether it is taken off' using errcode = 'invalid_parameter_value';
   end if;
+  if not page_hide.off then
+    perform studio._runs_address(p.id, studio._who());
+  end if;
   update studio.live l set off = page_hide.off where l.page_id = p.id;
   if not found then
     raise exception 'This page stands nowhere' using errcode = 'P0002', detail = 'live';
@@ -370,7 +416,7 @@ begin
 end;
 $$;
 comment on function studio.page_hide(text, bytea, boolean) is
-  'Takes a page off its address and closes its private links, or opens all of it again: {live, purge}. Refused: it stands nowhere P0002, 42501.';
+  'Takes a page off its address and closes its private links, or opens all of it again: {live, purge}. Refused: it stands nowhere P0002, 42501 (also to open it at an address somebody no longer runs).';
 
 create function studio.page_versions(page text, owner bytea)
 returns jsonb
@@ -454,7 +500,7 @@ begin
     values (link_make.link, p.id, 'private', link_make.name, link_make.code, coalesce(link_make.show, '{}'),
             coalesce(link_make.hide, '{}'), 'hide', link_make.ends_at)
     returning * into k;
-  exception when check_violation or not_null_violation or unique_violation then
+  exception when check_violation or not_null_violation or unique_violation or data_exception then
     raise exception 'A private link has an ID, a name of 1 to 60 characters, a new code and its switches' using errcode = 'invalid_parameter_value';
   end;
   return jsonb_build_object('link', studio._link_view(k));
@@ -486,9 +532,15 @@ begin
   if k.id is null then
     raise exception 'No such link' using errcode = 'P0002', detail = 'link';
   end if;
+  if k.sort = 'main' and (link_set.changes ?| array['show', 'new_things'] or link_set.changes -> 'off' = 'false'::jsonb) then
+    perform studio._runs_address(p.id, studio._who());
+  end if;
   begin
     turned_on := array(select jsonb_array_elements_text(coalesce(link_set.changes -> 'show', '[]'::jsonb)));
     turned_off := array(select jsonb_array_elements_text(coalesce(link_set.changes -> 'hide', '[]'::jsonb)));
+    if array_position(turned_on || turned_off, null) is not null then
+      raise exception 'A switch is an ID' using errcode = 'invalid_parameter_value';
+    end if;
     update studio.links x set
       show = array(select i from unnest(x.show || turned_on) i where i <> all (turned_off) group by i order by i),
       hide = array(select i from unnest(x.hide || turned_off) i where i <> all (turned_on) or i = any (turned_off) group by i order by i),
@@ -499,8 +551,7 @@ begin
       code = case when link_set.changes ? 'code' then link_set.changes ->> 'code' else x.code end
     where x.id = k.id
     returning x.* into k;
-  exception when check_violation or not_null_violation or unique_violation or invalid_parameter_value
-                 or invalid_text_representation or invalid_datetime_format or datetime_field_overflow then
+  exception when check_violation or not_null_violation or unique_violation or data_exception then
     raise exception 'That can''t be set on this link' using errcode = 'invalid_parameter_value';
   end;
   return jsonb_build_object('link', studio._link_view(k),
@@ -508,7 +559,7 @@ begin
 end;
 $$;
 comment on function studio.link_set(text, bytea, text, jsonb) is
-  'Changes a link: {name, show: [switched on], hide: [switched off], new_things, ends_at, off, code}, any of them: {link, purge}. The main link has no code and no end. Holds for visitors at once, without publishing. Refused: P0002, 42501, 22023.';
+  'Changes a link: {name, show: [switched on], hide: [switched off], new_things, ends_at, off, code}, any of them: {link, purge}. The main link has no code and no end. Holds for visitors at once, without publishing. Refused: P0002, 42501 (also to show more at an address somebody no longer runs), 22023.';
 
 create function studio.link_drop(page text, owner bytea, link text)
 returns jsonb

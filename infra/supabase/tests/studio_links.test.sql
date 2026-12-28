@@ -53,7 +53,7 @@ create function pg_temp.step(ref text, says text default 'Changed the name', ops
   select jsonb_build_object('ref', ref, 'who', 'hand', 'says', says, 'ops', ops, 'back', '[{"do": "set", "at": "name", "to": "y"}]'::jsonb) || more $$;
 create function pg_temp.write_sql(browser integer, page integer, was bigint, doc jsonb, variadic steps jsonb[]) returns text language sql as $$
   select format('studio.steps_write(%L, %s, %s, %L::jsonb, %L::jsonb)', pg_temp.pid(page), pg_temp.hq(browser), was, doc::text, to_jsonb(steps)::text) $$;
-select plan(125);
+select plan(152);
 insert into auth.users (id, email, email_confirmed_at)
 select pg_temp.uid(n)::uuid, 'person' || n || '@studio.test', case when n = 9 then null else now() end from generate_series(1, 9) n;
 
@@ -113,6 +113,13 @@ select is((pg_temp.err(2, pg_temp.pub(2, null, 3, 0, 'mali', true)))[1:2], array
 select pg_temp.start(3, null, 4, 'Editor');
 select is(pg_temp.code(3, pg_temp.pub(3, null, 4, 0, 'shop')), '42501', 'nor does an editor');
 
+-- What was changed and changed back is nothing new, and it is seen that nothing waits.
+select pg_temp.q(2, pg_temp.pub(2, null, 3, 0, 'tom'));
+select pg_temp.q(2, pg_temp.write_sql(null, 3, 0, pg_temp.doc('Tommy'), pg_temp.step('tom_1')));
+select pg_temp.q(2, pg_temp.write_sql(null, 3, 1, pg_temp.doc('Tom'), pg_temp.step('tom_2')));
+select is((select array[a ->> 'unchanged', a #>> '{live,v}', a #>> '{live,rev}'] from (select pg_temp.q(2, pg_temp.pub(2, null, 3, 2, 'tom')) as a) x), array['true', '1', '2'], 'the same page again: no version, and the draft has nothing left to publish');
+select is(pg_temp.code(2, pg_temp.pub(2, null, 3, 2, 'tom', says => repeat('x', 201))), '22023', 'what changed is said in 200 characters');
+
 -- Taken off, and opened again.
 select is(pg_temp.q(1, format('studio.page_hide(%L, null, true)', pg_temp.pid(1))) #> '{live,off}', 'true', 'taken off');
 select is(pg_temp.q(null, 'studio.public_page(''mali'', null)'), '{"found": false, "reason": "unpublished"}', 'the address is as if nothing had been published');
@@ -140,6 +147,9 @@ select pg_temp.q(1, format('studio.file_add(%L, null, %L, ''picture'', 500)', pg
 select pg_temp.q(1, pg_temp.write_sql(null, 2, 0, pg_temp.doc('Shop', jsonb_build_object('things', jsonb_build_array(pg_temp.fid(1), pg_temp.fid(2), pg_temp.fid(3)))), pg_temp.step('files_1')));
 select pg_temp.q(1, pg_temp.pub(1, null, 2, 1, 'shop'));
 select is((select files from studio.versions where page_id = pg_temp.pid(2) order by v desc limit 1), jsonb_build_object(pg_temp.fid(1), '{"sort": "picture", "wide": 9, "bytes": 400}'::jsonb), 'those that are there; not one still coming, nor one that isn''t the page''s');
+select pg_temp.q(1, format('studio.file_here(%L, null, %L, 300, ''{"wide": 7}''::jsonb, array[''studio/%s/320''])', pg_temp.pid(2), pg_temp.fid(2), pg_temp.fid(2)));
+select is((select array[a ->> 'unchanged', a #>> '{live,v}'] from (select pg_temp.q(1, pg_temp.pub(1, null, 2, 1, 'shop')) as a) x), array['false', '3'], 'a picture that has arrived since is something new, though the page names it as before');
+select is((select array_agg(k order by k) from studio.versions v cross join lateral jsonb_object_keys(v.files) k where v.page_id = pg_temp.pid(2) and v.v = 3), array[pg_temp.fid(1), pg_temp.fid(2)], 'and visitors get it');
 select pg_temp.q(1, pg_temp.write_sql(null, 2, 1, pg_temp.doc('Shop without'), pg_temp.step('files_2')));
 update studio.files set created_at = now() - interval '2 hours';
 update studio.settings set person_bytes_max = 1048576;
@@ -173,6 +183,12 @@ select is(pg_temp.set_link('k_000000000001', '{"name": "For Anna"}') -> 'purge',
 select is(pg_temp.set_link(pg_temp.main(1), '{"hide": ["t_a"]}') #> '{purge,names}', '["mali"]', 'the main one has');
 select is(pg_temp.set_code('k_000000000001', '{"show": ["a b"]}'), '22023', 'a switch is an ID');
 select is(pg_temp.set_code('k_000000000001', '{"show": "t_a"}'), '22023', 'in a list');
+select is(pg_temp.set_code('k_000000000001', '{"show": [null]}'), '22023', 'not nothing, which would empty the other list');
+select is(pg_temp.set_code('k_000000000001', '{"hide": ["t_a", null]}'), '22023', 'in neither of them');
+select is((select array[show, hide]::text from (select array_to_string(show, ',') as show, array_to_string(hide, ',') as hide from studio.links where id = 'k_000000000001') x), (select array[show, hide]::text from (select 'l_x/i_3,t_a,t_b,t_c' as show, 't_z' as hide) x), 'and both are as they were');
+select is(pg_temp.set_code('k_000000000001', '{"ends_at": "infinity-1"}'), '22023', 'no odd moment');
+select is(pg_temp.set_code('k_000000000001', '{"off": "maybe"}'), '22023', 'open or closed, nothing else');
+select is(pg_temp.code(1, format('studio.link_make(%L, null, ''k_000000000003'', ''x'', %L, array[[''t_a''], [''t_b'']], null, null)', pg_temp.pid(1), pg_temp.code22(3))), '22023', 'switches in one row');
 select is(pg_temp.set_code('k_000000000001', '{"colour": "red"}'), '22023', 'nothing else can be set');
 select is(pg_temp.set_code('k_000000000001', '{"ends_at": "soon"}'), '22023', 'an end is a moment');
 select is(pg_temp.set_code('k_000000000001', '{"code": null}'), '22023', 'a private link keeps a code');
@@ -230,6 +246,26 @@ insert into identity.usernames (name, account_id, state) select 'new_name', id, 
 insert into identity.usernames (name, account_id, state, held_until) select 'old_name', id, 'held', now() + interval '1 day' from identity.accounts where display_name = 'Old';
 select is(pg_temp.q(null, 'studio.public_page(''old_name'', null)'), '{"found": false, "redirect": {"username": "new_name", "link": null}}', 'a held name leads on');
 
+-- Somebody who was taken off an account no longer shows anything at its address, and may still take their own page away.
+insert into identity.account_members (account_id, account_kind, user_id, role) select id, 'business', pg_temp.uid(5)::uuid, 'admin' from identity.accounts where display_name = 'Old';
+select pg_temp.start(5, null, 6, 'By an admin');
+select is(pg_temp.q(5, pg_temp.pub(5, null, 6, 0, 'new_name')) -> 'ok', 'true', 'an admin of a business publishes at its address');
+create temp table asks (what text, sql text);
+insert into asks select * from (values
+  ('publishing', pg_temp.pub(5, null, 6, 0, 'new_name')),
+  ('an earlier version', format('studio.page_back(%L, null, 1, null, null)', pg_temp.pid(6))),
+  ('opening it again', format('studio.page_hide(%L, null, false)', pg_temp.pid(6))),
+  ('showing more', format('studio.link_set(%L, null, %L, ''{"show": ["t_a"]}''::jsonb)', pg_temp.pid(6), pg_temp.main(6))),
+  ('opening the main link', format('studio.link_set(%L, null, %L, ''{"off": false}''::jsonb)', pg_temp.pid(6), pg_temp.main(6)))) x;
+grant select on asks to public;
+select is(pg_temp.code(5, a.sql), 'ok', a.what || ', while they run it') from asks a where a.what <> 'publishing';
+update identity.account_members m set role = 'editor' from identity.accounts a where a.id = m.account_id and a.display_name = 'Old' and m.user_id = pg_temp.uid(5)::uuid;
+select is(pg_temp.code(5, a.sql), '42501', a.what || ', made an editor') from asks a;
+delete from identity.account_members m using identity.accounts a where a.id = m.account_id and a.display_name = 'Old' and m.user_id = pg_temp.uid(5)::uuid;
+select is(array_agg(distinct (pg_temp.err(5, a.sql))[1]), array['42501', 'HZI01'], 'all of it, taken off the account') from asks a;
+select is(pg_temp.code(5, format('studio.link_set(%L, null, %L, ''{"hide": ["t_b"], "off": true}''::jsonb)', pg_temp.pid(6), pg_temp.main(6))), 'ok', 'showing less is theirs to do');
+select is(pg_temp.q(5, format('studio.page_hide(%L, null, true)', pg_temp.pid(6))) #> '{live,off}', 'true', 'and so is taking it off');
+
 -- D. Who listens to studio.live hears of every page that stops standing at its address (the brain forgets by it) -------------------------
 create temp table told (n serial, page_id text);
 create function pg_temp.tell() returns trigger language plpgsql as $$ begin insert into pg_temp.told (page_id) values (old.page_id); return null; end $$;
@@ -246,6 +282,16 @@ select is(pg_temp.q(1, format('studio.page_delete(%L, null)', pg_temp.pid(5))) #
 select is((select array_agg(page_id) from told), array[pg_temp.pid(5)], 'who listens hears that it is gone');
 select is(pg_temp.open(7), '{"found": false}', 'its links are nobody''s');
 select is(pg_temp.q(null, 'studio.public_page(''mali'', null)'), '{"found": false, "reason": "unpublished"}', 'its address is empty');
+-- A page of format 1 that stood at the address never comes back when the studio's page goes.
+create temp table f1 as select pg_temp.q(6, 'identity.create_account(gen_random_uuid(), ''business'', ''format_one'', ''One'')') as a;
+grant select on f1 to public;
+select is((select pg_temp.q(6, format('identity.publish(gen_random_uuid(), %L, %s)', x.id, x.draft_revision)) ->> 'unchanged'
+           from identity.pages x where x.account_id = (select (a #>> '{account,id}')::uuid from f1)), 'false', 'a page of format 1');
+select is(pg_temp.q(null, 'studio.public_page(''format_one'', null)') -> 'found', 'true', 'is seen');
+select pg_temp.start(6, null, 7, 'Format two');
+select is(pg_temp.q(6, pg_temp.pub(6, null, 7, 0, 'format_one')) -> 'ok', 'true', 'a page of the studio takes its place');
+select pg_temp.q(6, format('studio.page_delete(%L, null)', pg_temp.pid(7)));
+select is(pg_temp.q(null, 'studio.public_page(''format_one'', null)'), '{"found": false, "reason": "unpublished"}', 'and when that is deleted, the old one doesn''t come back');
 set constraints all immediate;
 select ok(true, 'and nothing is left pointing at it');
 select * from finish();
