@@ -6,9 +6,8 @@ import type { Start } from '@/components/studio/open.ts';
 import { isTrial, trialId } from '@/components/studio/try/ids.ts';
 import { trials } from '@/components/studio/try/starts.ts';
 import { siteOrigin, studioEnabled } from '@/lib/env.ts';
-import { visitor } from '@/lib/studio/allow.ts';
 import { calls } from '@/lib/studio/calls/index.ts';
-import { meOf } from '@/lib/studio/handle.ts';
+import { contextOf, meOf } from '@/lib/studio/handle.ts';
 import { Refusal } from '@/lib/studio/refusal.ts';
 import { studio } from '@/lib/studio/server.ts';
 
@@ -63,7 +62,7 @@ async function asking() {
   const from = await headers();
   const me = await meOf(from, set);
   // A page can't set a cookie; the next call from the browser keeps the draft for longer.
-  return { ...set, me, origin: siteOrigin(), from: visitor(from), own: () => me.secret ?? '' };
+  return contextOf(set, from, me, () => me.secret ?? '');
 }
 
 /** Everything somebody has made, there with the screen itself. Null when it can't be said here: then the browser asks. */
