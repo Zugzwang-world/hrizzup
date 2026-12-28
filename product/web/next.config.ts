@@ -27,6 +27,8 @@ const config: NextConfig = {
     '@hrizzup/api',
     '@hrizzup/db',
     '@hrizzup/elements',
+    '@hrizzup/letters',
+    '@hrizzup/remix',
     '@hrizzup/social',
   ],
   poweredByHeader: false,

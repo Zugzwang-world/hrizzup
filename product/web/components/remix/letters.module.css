@@ -1,0 +1,140 @@
+.title {
+  display: block;
+  width: 100%;
+  margin: 0;
+  container-type: inline-size;
+  font: inherit;
+  text-align: left;
+  --cap: clamp(1.625rem, 8.4cqi, 3.375rem);
+}
+.title[data-size="small"] {
+  --cap: clamp(1.125rem, 5.4cqi, 1.875rem);
+}
+.title[data-size="big"] {
+  --cap: clamp(2.5rem, 14cqi, 7rem);
+}
+.title[data-align="middle"] {
+  text-align: center;
+}
+.title[data-align="right"] {
+  text-align: right;
+}
+
+/* the words themselves: read aloud, found and copied, not seen */
+.said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* a drawing is as wide as its capitals ask for, and never wider than its room */
+.both,
+.narrow,
+.wide {
+  display: inline-block;
+  vertical-align: top;
+  max-width: 100%;
+  width: calc(var(--cap) * var(--page-jump, 1) / var(--share));
+}
+.title[data-size="huge"] :is(.both, .narrow, .wide) {
+  width: min(100%, calc(76svh * var(--ratio)));
+}
+.both svg,
+.narrow svg,
+.wide svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.wide {
+  display: none;
+}
+@container (min-width: 620px) {
+  .narrow {
+    display: none;
+  }
+  .wide {
+    display: inline-block;
+  }
+}
+
+.plain {
+  display: block;
+  font-family: var(--page-text, inherit);
+  font-weight: var(--page-weight, 700);
+  font-size: calc(var(--cap) * 1.32 * var(--page-jump, 1));
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.title[data-size="huge"] .plain {
+  font-size: clamp(3rem, 21cqi, 13rem);
+  line-height: 0.94;
+}
+
+.title [class~="hz-relief"] {
+  mix-blend-mode: hard-light;
+}
+
+/* bulbs that run one after the other, glitter that catches the light: only where movement is welcome */
+@media (prefers-reduced-motion: no-preference) {
+  .title [class~="hz-bulb"] {
+    animation: run 1.8s steps(1) infinite;
+  }
+  .title [class~="hz-bulb1"] {
+    animation-delay: -0.6s;
+  }
+  .title [class~="hz-bulb2"] {
+    animation-delay: -1.2s;
+  }
+  .title [class~="hz-spark"] {
+    animation: turn 2.4s steps(1) infinite;
+  }
+  .title [class~="hz-star"] {
+    animation: catch 2.8s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .title [class~="hz-star1"] {
+    animation-delay: -0.9s;
+  }
+  .title [class~="hz-star2"] {
+    animation-delay: -1.9s;
+  }
+}
+@keyframes run {
+  0% {
+    opacity: 1;
+  }
+  66% {
+    opacity: 0.35;
+  }
+}
+@keyframes turn {
+  0% {
+    transform: none;
+  }
+  25% {
+    transform: translate(37px, 61px);
+  }
+  50% {
+    transform: translate(-53px, 29px);
+  }
+  75% {
+    transform: translate(19px, -47px);
+  }
+}
+@keyframes catch {
+  0%,
+  60%,
+  100% {
+    transform: scale(0);
+  }
+  76% {
+    transform: scale(1) rotate(20deg);
+  }
+}

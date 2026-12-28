@@ -1,6 +1,7 @@
 import type { Environment } from '@hrizzup/core';
 import { elementPages } from './pages/elements.ts';
 import { identityPages } from './pages/identity.ts';
+import { remixPages } from './pages/remix.ts';
 import { consoleSocialPages } from './pages/social/console.ts';
 import { socialPages } from './pages/social/index.ts';
 
@@ -137,6 +138,7 @@ export const pages: readonly Page[] = [
   ...socialPages,
   ...elementPages,
   ...identityPages,
+  ...remixPages,
 ];
 
 /** The pages that exist in an environment (staging, previews and this Mac have them all). */
