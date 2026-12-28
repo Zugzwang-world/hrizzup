@@ -31,17 +31,53 @@ function wideOf(letter: string, even: boolean): number {
   return even ? 1 : Number.parseInt(WIDE[plain.charCodeAt(0) - 32] ?? 'b', 36) / 10;
 }
 
-/**
- * How wide a text is, against the size it is set in: `whole`, or by its longest word. A title is fitted by it, so no word of it breaks
- * and none is smaller than it has to be, with no code in the visitor's browser.
- */
-export function widthOf(text: string, face: TextFace, whole = false): number {
-  const even = face === 'mono' || face === 'typewriter';
-  const wide = (letters: readonly string[]) =>
-    letters.reduce((sum, letter) => sum + wideOf(letter, even), 0) * LETTER[face];
-  if (whole) return Math.max(LETTER[face], wide([...text]));
-  const words = text
+const isEven = (face: TextFace) => face === 'mono' || face === 'typewriter';
+const wide = (letters: readonly string[], face: TextFace) =>
+  letters.reduce((sum, letter) => sum + wideOf(letter, isEven(face)), 0) * LETTER[face];
+const wordsOf = (text: string): string[][] =>
+  text
     .split(/\s+/)
+    .filter(Boolean)
     .map((word) => (SQUARE.test(word) ? [...word].slice(0, 4) : [...word]));
-  return Math.max(LETTER[face], ...words.map(wide));
+
+/**
+ * How wide the longest word of a text is, against the size it is set in. A title is fitted by it, so no word of it breaks, with no code
+ * in the visitor's browser.
+ */
+export const widthOf = (text: string, face: TextFace): number =>
+  Math.max(LETTER[face], ...wordsOf(text).map((word) => wide(word, face)));
+
+/** The narrowest a text can be on one line, on two, on three, and so on to `most`. */
+export function widthsOf(text: string, face: TextFace, most: number): number[] {
+  const words = wordsOf(text).map((word) => wide(word, face));
+  const space = wide([' '], face);
+  const line = (from: number, to: number) =>
+    words.slice(from, to).reduce((sum, word) => sum + word + space, -space);
+  // `best[n]`: the first n words on as many lines as there have been rounds.
+  let best = words.map((_, at) => line(0, at + 1));
+  const all = [best.at(-1) ?? LETTER[face]];
+  while (all.length < Math.min(most, words.length)) {
+    const before = best;
+    best = words.map((_, at) =>
+      Math.min(
+        before[at] ?? 0,
+        ...before.slice(0, at).map((width, cut) => Math.max(width, line(cut + 1, at + 1))),
+      ),
+    );
+    all.push(best.at(-1) ?? 0);
+  }
+  return all;
+}
+
+/**
+ * The size of a title that is as big as it goes: on as many lines as let it be largest, with the whole of it on one screen. A short one
+ * stays on one line.
+ */
+export function asBigAsItGoes(text: string, face: TextFace): string {
+  const lines = widthsOf(text, face, [...text].length <= 14 ? 1 : 8);
+  const sizes = lines.map((width, at) => {
+    const high = 0.9 * (at + 1) + 0.38;
+    return `min(97cqi / ${width.toFixed(2)}, var(--screen) * ${(0.8 / high).toFixed(3)})`;
+  });
+  return sizes.length > 1 ? `max(${sizes.join(', ')})` : (sizes[0] ?? '');
 }

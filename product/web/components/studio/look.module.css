@@ -13,6 +13,16 @@
   cursor: pointer;
 }
 
+.colour b {
+  font-weight: inherit;
+}
+
+.colour small {
+  display: block;
+  color: var(--soft);
+  font-size: 0.8125rem;
+}
+
 .colour span {
   width: 40px;
   height: 40px;

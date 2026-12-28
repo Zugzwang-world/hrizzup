@@ -110,7 +110,9 @@ export const says = {
   all: 'Everything on this page',
   look: {
     title: 'How your page looks',
+    here: 'The part you see stands on',
     colours: 'Its five colours',
+    used: 'Under the part you see',
     five: ['The ground', 'Paper', 'Words', 'The first accent', 'The second accent'],
     other: 'Another',
     written: 'Written in',
@@ -124,7 +126,6 @@ export const says = {
       typewriter: 'Typewriter',
       news: 'Newspaper',
     },
-    ground: 'What it stands on',
   },
   photo: {
     lost: 'One photo didn’t arrive. Add it once more.',

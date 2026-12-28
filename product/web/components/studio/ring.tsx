@@ -86,13 +86,24 @@ export function Ring({
       };
       put(node, `[data-${chosen.sort}="${chosen.id}"]`);
       put(seams.current, `[data-band="${band}"]`);
+      const rect = node.getBoundingClientRect();
+      const others = [
+        ...root.querySelectorAll(`[data-thing]:not([data-thing="${chosen.id}"])`),
+      ].map((one) => one.getBoundingClientRect());
+      const covers = (from: number) =>
+        others.some((one) => one.height > 0 && one.top < from + WORDS && one.bottom > from);
+      freer = chosen.sort === 'thing' && covers(rect.bottom) && !covers(rect.top - WORDS);
       side();
     };
-    // Low on the screen its few words stand above it: below there is no room, and they would lie on what they speak of.
+    let freer = false;
+    // Its few words stand under it; above it where there is no room below, or where they would hide something that nothing hides above.
     const side = () => {
       const rect = node.getBoundingClientRect();
       const { bar, floor } = roomOf();
-      node.toggleAttribute('data-above', rect.bottom + WORDS > floor && rect.top - WORDS > bar);
+      node.toggleAttribute(
+        'data-above',
+        (freer || rect.bottom + WORDS > floor) && rect.top - WORDS > bar,
+      );
       const words = node.querySelector<HTMLElement>('[role="toolbar"]');
       if (!words) return;
       // In the middle under the thing, but never off the screen, and beside the round plus where there is room for both.

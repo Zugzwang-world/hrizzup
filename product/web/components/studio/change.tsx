@@ -16,6 +16,7 @@ import fieldStyles from './fields.module.css';
 import { FieldEdit, ThingFields } from './fields.tsx';
 import { fetchKnown } from './known.ts';
 import { type Fields, recordOf } from './records.ts';
+import { StandsOn } from './stands-on.tsx';
 import { useWide } from './use-wide.ts';
 import { WayPicture } from './way-picture.tsx';
 
@@ -117,9 +118,6 @@ const WAYS = Object.keys(ways) as Band['way'][];
 export function ChangeBand({ band }: { band: Band }) {
   const { page, step, setOpen, choose, sheet } = useDesk();
   const things = thingsOf(page, band.id);
-  const { colours } = page.look;
-  const names = ['ground', 'paper', 'ink', 'accent', 'second'] as const;
-  const stands = band.ground?.sort === 'plain' ? (band.ground.is ?? 'ground') : band.ground?.sort;
   return (
     <div className={fieldStyles.all}>
       <fieldset className={styles.ways}>
@@ -155,29 +153,7 @@ export function ChangeBand({ band }: { band: Band }) {
           }
         />
       )}
-      <fieldset className={fieldStyles.colours}>
-        <legend>{says.band.ground}</legend>
-        <div>
-          <button
-            type="button"
-            className={styles.same}
-            aria-pressed={!band.ground}
-            onClick={() => band.ground && step(setBand(band.id, 'ground', null))}
-          >
-            {says.band.same}
-          </button>
-          {names.map((name, at) => (
-            <button
-              key={name}
-              type="button"
-              style={{ backgroundColor: colours[at] }}
-              aria-label={says.look.five[at]}
-              aria-pressed={stands === name}
-              onClick={() => step(setBand(band.id, 'ground', { sort: 'plain', is: name }))}
-            />
-          ))}
-        </div>
-      </fieldset>
+      <StandsOn band={band} label={says.band.ground} />
       <Pick
         label={says.band.air}
         name={`${band.id}-air`}

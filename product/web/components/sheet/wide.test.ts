@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { widthOf } from './wide.ts';
+import { asBigAsItGoes, widthOf, widthsOf } from './wide.ts';
 
 describe('how wide a title is', () => {
   it('counts what stands there, not how many letters there are', () => {
@@ -7,9 +7,21 @@ describe('how wide a title is', () => {
     expect(widthOf('WOW', 'news')).toBeGreaterThan(widthOf('oils', 'news'));
   });
 
-  it('goes by the longest word, or by the whole', () => {
+  it('goes by the longest word, or by as many lines as there are', () => {
     expect(widthOf('The Radio Bench', 'serif')).toBe(widthOf('Bench', 'serif'));
-    expect(widthOf('Our shop', 'serif', true)).toBeGreaterThan(widthOf('Our shop', 'serif'));
+    const [one, two, three, ...none] = widthsOf('The Radio Bench', 'serif', 8);
+    expect(one).toBeGreaterThan(two ?? 0);
+    expect(two).toBeGreaterThan(three ?? 0);
+    expect(three).toBe(widthOf('Bench', 'serif'));
+    expect(none).toEqual([]);
+  });
+
+  it('fits a huge title to the screen by the lines that let it be largest, and leaves a short one on one', () => {
+    expect(asBigAsItGoes('The Radio Bench', 'serif').match(/min/g)).toHaveLength(3);
+    expect(asBigAsItGoes('Our shop', 'serif')).toMatch(
+      /^min\(97cqi \/ [\d.]+, var\(--screen\) \* [\d.]+\)$/,
+    );
+    expect(asBigAsItGoes('', 'serif')).toMatch(/^min/);
   });
 
   it('gives an accent no room, and every letter the same in a typewriter', () => {
