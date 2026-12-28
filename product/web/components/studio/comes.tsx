@@ -1,6 +1,7 @@
 'use client';
 
 import { Component, type ReactNode, Suspense } from 'react';
+import { useOnline } from '@/components/ui/offline.tsx';
 import { Failed, Wait } from '@/components/ui/states.tsx';
 import { says } from '@/content/words/studio.ts';
 
@@ -25,6 +26,10 @@ export class Comes extends Component<{ children: ReactNode }, { failed: boolean 
         />
       );
     }
-    return <Suspense fallback={<Wait says={says.wait} />}>{this.props.children}</Suspense>;
+    return <Suspense fallback={<OnItsWay />}>{this.props.children}</Suspense>;
   }
+}
+
+function OnItsWay() {
+  return useOnline() ? <Wait says={says.wait} /> : <p role="status">{says.waitsForNet}</p>;
 }

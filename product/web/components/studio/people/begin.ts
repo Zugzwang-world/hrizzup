@@ -1,32 +1,11 @@
-import { type Files, filesOf, type Json, type Page } from '@hrizzup/page';
+import { type Files, filesOf, type Page } from '@hrizzup/page';
 import { type Answer, ask } from '../calls.ts';
 import type { Start } from '../open.ts';
 import { type Ready, ready } from '../photos.ts';
 import { travelBox } from '../travel-box.ts';
+import { withFiles } from './with-files.ts';
 
 type Named = { page: Page; mine: Ready[] };
-
-/** The same page with other files in it. A file that has no other goes, and so does an entry of a list that was about nothing else. */
-export function withFiles(page: Page, other: (file: string) => string | undefined): Page {
-  const files = new Set(filesOf(page));
-  const isFile = (value: Json | undefined): value is string =>
-    typeof value === 'string' && files.has(value);
-  const walk = (value: Json): Json | undefined => {
-    if (isFile(value)) return other(value);
-    if (Array.isArray(value)) return value.map(walk).filter((one) => one !== undefined);
-    if (value === null || typeof value !== 'object') return value;
-    const held = Object.entries(value).filter(([, one]) => one !== undefined) as [string, Json][];
-    const kept = held.flatMap(([key, one]) => {
-      const now = walk(one);
-      return now === undefined ? [] : [[key, now] as const];
-    });
-    const isEntry = 'id' in value && !('fill' in value);
-    if (isEntry && held.some(([, one]) => isFile(one) && other(one) === undefined))
-      return undefined;
-    return Object.fromEntries(kept);
-  };
-  return walk(page as unknown as Json) as unknown as Page;
-}
 
 async function pictureFrom(files: Files, id: string): Promise<Ready | null> {
   const from = files[id];

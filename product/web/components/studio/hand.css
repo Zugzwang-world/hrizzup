@@ -88,6 +88,11 @@
   cursor: grab;
 }
 
+/* The keyboard goes from thing to thing: each comes to stand clear of the bars. */
+[data-stage] [data-thing] {
+  scroll-margin-block: 72px 112px;
+}
+
 [data-stage] [data-lifted] {
   opacity: 0.22;
 }
@@ -129,4 +134,16 @@
   [data-comes]::after {
     transition: none;
   }
+}
+
+/* What is said at the lower edge stands above the tools on a phone, never on them. */
+@media (max-width: 899px) {
+  :root:has([data-aside="tools"]) {
+    --toast-up: 72px;
+  }
+}
+
+/* The line that says there is no connection stands under the bar. */
+:root:has([data-aside="top"]) {
+  --net-top: calc(56px + env(safe-area-inset-top, 0px));
 }

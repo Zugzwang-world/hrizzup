@@ -1,6 +1,7 @@
 'use client';
 
-import { type Band, type Thing, thingsOf } from '@hrizzup/page';
+import { type Band, type Json, type Thing, thingsOf } from '@hrizzup/page';
+import { embedAt } from '@hrizzup/shelf';
 import { lazy, useEffect, useRef, useState } from 'react';
 import { ways } from '@/components/sheet/ways.ts';
 import { Pick } from '@/components/ui/pick.tsx';
@@ -9,39 +10,58 @@ import { Switch } from '@/components/ui/switch.tsx';
 import { says } from '@/content/words/studio.ts';
 import { fieldWords } from '@/content/words/studio-fields.ts';
 import { copyBand, lie, setBand, span, takeBandOff } from './acts.ts';
-import { useDesk } from './desk.ts';
+import { type Desk, DeskContext, useDesk } from './desk.ts';
 import styles from './drawers.module.css';
 import { FactsEdit } from './facts-edit.tsx';
 import fieldStyles from './fields.module.css';
-import { FieldEdit, ThingFields } from './fields.tsx';
+import { FieldEdit, ItsFolder, ThingFields } from './fields.tsx';
+import { fetchFirst, grounded, isStillThere } from './first-words.ts';
 import { fetchKnown } from './known.ts';
+import { patient } from './patient.ts';
 import { Quietly } from './quietly.tsx';
-import { type Fields, recordOf } from './records.ts';
+import { type Fields, type Rec, recordOf } from './records.ts';
 import { StandsOn } from './stands-on.tsx';
 import { useWide } from './use-wide.ts';
 import { WayPicture } from './way-picture.tsx';
 
-const OwnLook = lazy(() => import('./own-look.tsx').then((one) => ({ default: one.OwnLook })));
+const OwnLook = lazy(() =>
+  patient(() => import('./own-look.tsx')).then((one) => ({ default: one.OwnLook })),
+);
 
 /** Everything a thing holds, to write and to pick. `field` is what was tapped: a place in the thing, as its element says it. */
 export function ChangeThing({ thing, field }: { thing: Thing; field: string | undefined }) {
-  const { page, step } = useDesk();
+  const desk = useDesk();
+  const { page, step } = desk;
   const record = useRecord(thing);
+  const first = useFirst(record);
   const all = useRef<HTMLDivElement>(null);
-  useTapped(all, field, record !== undefined);
-  if (record === undefined) return <Wait says={says.wait} />;
+  useTapped(all, field, first !== undefined);
+  if (record === undefined || first === undefined) return <Wait says={says.wait} />;
   if (record === null) return <Empty title={fieldWords.fields.notHere} />;
   const band = page.bands.find((one) => one.id === thing.band);
-  const [own, pieces] = looksOf(record.look);
-  const looks = Object.keys(own).length > 0;
+  const [looked, pieces] = looksOf(record.look);
+  const looks = Object.keys(looked).length > 0;
   const beside = band && ways[band.way].beside;
   const columns = band ? ways[band.way].columns(thingsOf(page, band.id).length, band.wide) : 1;
+  // The first word somebody writes over an example takes what stands beside it along.
+  const own: Desk = {
+    ...desk,
+    step: ({ ops, says: line }, how) =>
+      step({ ops: grounded(desk.draft.page, thing, first, ops), says: line }, how),
+  };
   return (
     <div className={fieldStyles.all} ref={all}>
-      <ThingFields thing={thing} side="fill" fields={record.fill} open={field} />
+      {isStillThere(first, thing.fill as Json) && (
+        <p className={fieldStyles.examples}>{fieldWords.fields.examples}</p>
+      )}
+      <DeskContext value={own}>
+        <ItsFolder value={record.front ? embedAt(record.key, record.version, '') : null}>
+          <ThingFields thing={thing} side="fill" fields={record.fill} shows={first} open={field} />
+        </ItsFolder>
+      </DeskContext>
       {thing.is === 'own/facts' && <FactsEdit />}
       {(looks || beside) && <h3>{fieldWords.fields.looks}</h3>}
-      {looks && <ThingFields thing={thing} side="look" fields={own} open={field} />}
+      {looks && <ThingFields thing={thing} side="look" fields={looked} open={field} />}
       {beside && columns > 1 && (
         <Pick
           label={says.width}
@@ -70,6 +90,25 @@ export function ChangeThing({ thing, field }: { thing: Thing; field: string | un
     </div>
   );
 }
+
+type First = Awaited<ReturnType<typeof fetchFirst>>;
+
+/** What an element says before anybody has written anything. Our own things ask and say nothing. */
+function useFirst(record: Rec | null | undefined): First | undefined {
+  const [first, setFirst] = useState<First>();
+  useEffect(() => {
+    if (!record?.front) return;
+    let over = false;
+    void fetchFirst(record)
+      .catch(() => ({}))
+      .then((one) => !over && setFirst(one));
+    return () => {
+      over = true;
+    };
+  }, [record]);
+  return record && !record.front ? NOTHING : record === null ? NOTHING : first;
+}
+const NOTHING: First = {};
 
 /** What an element is drawn with. Whoever only fills it in never needs them, and there can be twenty. */
 const PIECES = ['pictures', 'swaps'];

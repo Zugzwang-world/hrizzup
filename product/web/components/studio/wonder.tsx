@@ -6,9 +6,14 @@ import { remix } from '@/content/words/studio-remix.ts';
 import { Comes } from './comes.tsx';
 import { useDesk, type Wondering } from './desk.ts';
 import { Ideas } from './ideas/ideas.tsx';
+import { patient } from './patient.ts';
 
-const Cards = lazy(() => import('./remix.tsx').then((one) => ({ default: one.Cards })));
-const PourOver = lazy(() => import('./remix.tsx').then((one) => ({ default: one.PourOver })));
+const Cards = lazy(() =>
+  patient(() => import('./remix.tsx')).then((one) => ({ default: one.Cards })),
+);
+const PourOver = lazy(() =>
+  patient(() => import('./remix.tsx')).then((one) => ({ default: one.PourOver })),
+);
 
 /** What else the page could be, in three ways: ideas for it, a card from the pile, one thing poured into another. */
 export function Wonder({ what }: { what: Wondering }) {

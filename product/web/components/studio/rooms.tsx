@@ -1,6 +1,6 @@
 'use client';
 
-import { newId, type Op } from '@hrizzup/page';
+import { isRoomWord, newId, type Op, roomWord } from '@hrizzup/page';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button.tsx';
 import { Field } from '@/components/ui/field.tsx';
@@ -11,26 +11,16 @@ import styles from './rooms.module.css';
 /** At most this many further pages. */
 export const MOST_ROOMS = 8;
 
-/** A name as the last part of an address: small letters, digits and hyphens. */
-export const asWord = (name: string): string =>
-  name
-    .normalize('NFKD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 40)
-    .replace(/-+$/, '');
-
 /** A further page, or the one that is open now: its name and the word in its address. */
 export function RoomForm({ id }: { id?: string }) {
   const { page, step, setRoom, setOpen } = useDesk();
   const now = page.rooms.find((room) => room.id === id);
   const [name, setName] = useState(now?.name ?? '');
   const [word, setWord] = useState<string | null>(now?.word ?? null);
-  const shown = word ?? asWord(name);
-  const taken = page.rooms.some((room) => room.word === shown && room.id !== id);
-  const right = name.trim().length > 0 && /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/.test(shown) && !taken;
+  const others = page.rooms.filter((room) => room.id !== id).map((room) => room.word);
+  const shown = word ?? (name.trim() ? roomWord(name, others) : '');
+  const taken = others.includes(shown);
+  const right = name.trim().length > 0 && isRoomWord(shown) && !taken;
 
   const keep = () => {
     if (!right) return;
@@ -70,10 +60,12 @@ export function RoomForm({ id }: { id?: string }) {
       <Field
         label={says.rooms.word}
         help={says.rooms.wordHelp}
-        wrong={taken ? says.rooms.taken : undefined}
+        wrong={
+          taken ? says.rooms.taken : shown && !isRoomWord(shown) ? says.rooms.notThis : undefined
+        }
         before="/"
         value={shown}
-        maxLength={40}
+        maxLength={30}
         autoCapitalize="none"
         spellCheck={false}
         onChange={(event) => setWord(event.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))}

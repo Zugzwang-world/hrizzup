@@ -5,7 +5,7 @@ import type { Why } from './refusal.ts';
 export type NotDone = { ok: false; why: Why | 'offline'; says: string };
 export type Done<N extends CallName> = ({ ok: true } & CallOut<N>) | NotDone;
 
-const OFFLINE: NotDone = {
+export const OFFLINE: NotDone = {
   ok: false,
   why: 'offline',
   says: "No connection. Everything you do is kept here and sent when you're back.",

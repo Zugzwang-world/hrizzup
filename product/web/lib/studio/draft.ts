@@ -417,10 +417,12 @@ export function openDraft(id: string, tools: Partial<Tools> = {}): Draft {
     say(answer.says);
   }
 
-  /** This phone's copy first, so the page stands there without a connection; then the server's. */
+  /** The newest copy first, so the page stands there without a connection; then the server's. */
   async function open() {
-    const [kept, unsent] = await Promise.all([use.start ?? use.box.page(id), use.box.unsent(id)]);
+    const [here, unsent] = await Promise.all([use.box.page(id), use.box.unsent(id)]);
     if (isClosed) return;
+    // Without a connection the screen itself is a copy, and what this phone heard since then is newer.
+    const kept = use.start && !(here && here.rev > use.start.rev) ? use.start : here;
     queue = unsent.map((step) => ({ ...step, by: step.by ?? HAND, back: [] }));
     if (kept) take(kept);
     const go = () => {

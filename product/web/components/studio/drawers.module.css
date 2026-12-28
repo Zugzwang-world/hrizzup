@@ -7,7 +7,7 @@
 }
 
 .lines button,
-.all button {
+.all li > button:first-child {
   min-height: 52px;
   padding: 8px;
   border: 0;
@@ -25,7 +25,7 @@
 
 @media (hover: hover) {
   .lines button:hover,
-  .all button:hover {
+  .all li > button:first-child:hover {
     background: var(--tray);
   }
 }
@@ -130,8 +130,27 @@
   overflow-wrap: anywhere;
 }
 
-.all button {
-  width: 100%;
+.all li {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.all li > button:first-child {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+
+.all li[data-hidden] > button:first-child {
+  color: var(--faint);
+}
+
+.all small {
+  display: block;
+  color: var(--soft);
+  font-size: 0.875rem;
 }
 
 /* Add */

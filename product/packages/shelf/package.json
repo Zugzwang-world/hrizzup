@@ -3,6 +3,7 @@
   "private": true,
   "description": "The shelf: one record for every element (what a person can put in, how it can look, what it needs, every file with its hash), and how a list is poured into one. The elements' files never lie here: the server takes a file only if its hash stands in a record.",
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
     "./all": "./src/all.ts",

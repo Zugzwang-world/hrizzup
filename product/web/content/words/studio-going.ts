@@ -30,20 +30,38 @@ export const goingWords = {
     message: 'How it looks in a message',
     look: 'Worth a look first',
     showMe: 'Show me',
+    write: 'Write in it',
+    keep: 'Show it as it is',
     mend: {
       empty: 'Take it off',
       gone: 'Take it off',
       covered: 'Put it beside',
+      example: 'Take out the examples',
       other: 'Put it right',
     } as Readonly<Record<string, string>>,
     why: 'So that this address belongs to you, and nobody else can change your page.',
     safe: 'Your page is kept as it is.',
+    /** Another page of theirs stands at this address. */
+    instead: 'Another page of yours stands here',
+    insteadSays: (name: string) =>
+      `At ${name} people see another page you made. If this one takes its place, that one stays with your pages, and nobody sees it until you publish it again.`,
+    insteadAct: 'Put this one there',
+    insteadKeep: 'Leave it as it is',
+    own: 'This is your address. The page goes there.',
+    there: 'Publish it there',
     note: 'Everybody with the address can see it then. You can close it again at any time.',
+    without: (many: number) =>
+      many === 1
+        ? 'One photo or sound never arrived here. Add it again on your page, or publish without it.'
+        : `${many} photos or sounds never arrived here. Add them again on your page, or publish without them.`,
+    goWithout: (many: number) => (many === 1 ? 'Publish without it' : 'Publish without them'),
+    wentWithout: 'Took out what never arrived',
     going: 'Going live',
     again: 'Publish what’s new',
     live: 'It’s live',
     older: 'Older versions',
     noOlder: 'Nothing older yet',
+    newest: 'These are the newest ones.',
     liveNow: 'This is what everybody sees now.',
     bring: 'Bring this back',
     brought: 'It’s back. Publish it when it’s right.',

@@ -14,7 +14,6 @@ import {
 import { flushSync } from 'react-dom';
 import { type Around, AroundElements } from '@/components/sheet/around.ts';
 import { Sheet } from '@/components/sheet/sheet.tsx';
-import { Offline } from '@/components/ui/offline.tsx';
 import { toast } from '@/components/ui/toast.ts';
 import { says } from '@/content/words/studio.ts';
 import { useGuest } from './ai/use-guest.ts';
@@ -24,6 +23,8 @@ import { fetchGrip, grip, liftWithGrip, withGrip } from './grip.ts';
 import { hand, type Target } from './hand.ts';
 import type { Guide, Standing as Shown } from './ideas/use-guide.ts';
 import { type Standing, type Start, useDraft } from './open.ts';
+import { takeBack } from './page-of.ts';
+import { patient } from './patient.ts';
 import { Quietly } from './quietly.tsx';
 import { type Places, places, slide } from './slide.ts';
 import styles from './studio.module.css';
@@ -39,23 +40,33 @@ import { thingOf } from './thing.ts';
 import type { Typing } from './typing.ts';
 import type { Holds } from './writing.ts';
 
-const drawers = () => import('./drawers.tsx');
+const drawers = () => patient(() => import('./drawers.tsx'));
 const Drawers = lazy(() => drawers().then((one) => ({ default: one.Drawers })));
-const ring = () => import('./ring.tsx');
+const ring = () => patient(() => import('./ring.tsx'));
 const Ring = lazy(() => ring().then((one) => ({ default: one.Ring })));
-const guide = () => import('./ideas/guiding.tsx');
+const guide = () => patient(() => import('./ideas/guiding.tsx'));
 const Guiding = lazy(() => guide().then((one) => ({ default: one.Guiding })));
-const Here = lazy(() => import('./ai/here.tsx').then((one) => ({ default: one.Here })));
-const Draw = lazy(() => import('./draw.tsx').then((one) => ({ default: one.Draw })));
+const Keys = lazy(() => patient(() => import('./keys.tsx')).then((one) => ({ default: one.Keys })));
+const Here = lazy(() =>
+  patient(() => import('./ai/here.tsx')).then((one) => ({ default: one.Here })),
+);
+const FirstLine = lazy(() =>
+  patient(() => import('./first-line.tsx')).then((one) => ({ default: one.FirstLine })),
+);
+const Draw = lazy(() => patient(() => import('./draw.tsx')).then((one) => ({ default: one.Draw })));
 
+/** Whoever only looks at the page gets what a hand needs after this long. */
+const READS = 10_000;
 /** The guide is fetched after this long, or at the first touch. */
 const GUIDED = 30_000;
+/** Whoever comes sees the page first, and then the one line about it. */
+const GREETED = 2500;
 
 export type StudioProps = {
   id: string;
   start: Start;
   /** The drawer that stands open at first: `/studio/ai` is the studio with "Your AI" open. */
-  openAt?: 'ai' | 'share';
+  openAt?: 'ai' | 'share' | 'change';
   /** What is chosen at first: whoever comes from "Show me" stands before it. */
   at?: string;
 };
@@ -187,7 +198,7 @@ function AtWork({ draft, isOpen, openAt, at }: StudioProps & { draft: Standing; 
       } else does();
       const made = ref ?? undefined;
       if (how.undo && made) {
-        toast({ says: how.undo, act: { says: says.undo, do: () => draft.undo(made) } });
+        toast({ says: how.undo, act: { says: says.undo, do: () => takeBack(draft.id, made) } });
       }
     },
     [draft, sheet],
@@ -251,19 +262,24 @@ function AtWork({ draft, isOpen, openAt, at }: StudioProps & { draft: Standing; 
   const [opened] = useState(Date.now);
   const [isTouched, setTouched] = useState(false);
   const [isGuided, setGuided] = useState(false);
+  const [isGreeted, setGreeted] = useState(false);
   useEffect(() => {
+    const soon = setTimeout(() => setGreeted(true), GREETED);
     const later = setTimeout(() => setGuided(true), GUIDED);
-    return () => clearTimeout(later);
+    return () => {
+      clearTimeout(soon);
+      clearTimeout(later);
+    };
   }, []);
 
   useHand(stage, live, typing, elements, line, off);
-  useKeys(live, typing);
+  useKeys(live);
   useIncoming(stage, live, line);
   // What opens in the studio is fetched once somebody touches it: no tap waits, and only looking costs little. Without a connection
   // each says so itself when it is opened.
-  useTouched(() => {
+  useTouched((byHand) => {
     setTouched(true);
-    setGuided(true);
+    if (byHand) setGuided(true);
     void Promise.all([
       ring(),
       fetchGrip(),
@@ -271,8 +287,11 @@ function AtWork({ draft, isOpen, openAt, at }: StudioProps & { draft: Standing; 
       isTrial(draft.id) && import('./try/rules.ts'),
       // Which links there are: whoever adds something is told what they show of it.
       import('./links/store.ts').then(({ linksOf }) => linksOf(draft.id).load()),
-    ]).catch(() => {});
-  });
+    ])
+      .then(() => import('./copy-here.ts'))
+      .then((one) => one.copyHere())
+      .catch(() => {});
+  }, READS);
   const isAiHere = useSomebodysAi(draft, open?.what === 'ai' && !isTrial(draft.id));
 
   const empty = bandsOf(page, room).length === 0;
@@ -301,7 +320,6 @@ function AtWork({ draft, isOpen, openAt, at }: StudioProps & { draft: Standing; 
         inert={!isOpen}
         aria-busy={!isOpen}
       >
-        <Offline says={says.offline} />
         <Bars view={view} setView={setView} />
         {page.gift && (
           <p className={styles.ribbon} dir="auto">
@@ -309,6 +327,11 @@ function AtWork({ draft, isOpen, openAt, at }: StudioProps & { draft: Standing; 
           </p>
         )}
         <div ref={stage} className={styles.stage} data-stage="" data-view={view}>
+          {isTouched && (
+            <Quietly>
+              <Keys stage={stage} typing={typing} />
+            </Quietly>
+          )}
           {drawn}
           {now && !standing && (
             <Quietly>
@@ -326,8 +349,13 @@ function AtWork({ draft, isOpen, openAt, at }: StudioProps & { draft: Standing; 
         <div ref={off} className={styles.off} data-aside="off" aria-hidden="true">
           {says.off}
         </div>
-        {(open || isTouched) && (
+        {isGreeted && !standing && (
           <Quietly>
+            <FirstLine />
+          </Quietly>
+        )}
+        {(open || isTouched) && (
+          <Quietly asked={open !== null}>
             <Drawers />
           </Quietly>
         )}
@@ -469,8 +497,8 @@ function useHand(
   }, [stage, live, typing, elements, line, off]);
 }
 
-/** The same without a finger: arrows move, Delete takes off, Escape lets go. */
-function useKeys(live: React.RefObject<Desk>, typing: React.RefObject<Typing | null>) {
+/** Two keys that work from the first moment: undo, and letting go. The others come with `keys.tsx`. */
+function useKeys(live: React.RefObject<Desk>) {
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
       const at = event.target instanceof HTMLElement ? event.target : null;
@@ -483,16 +511,17 @@ function useKeys(live: React.RefObject<Desk>, typing: React.RefObject<Typing | n
         else desk.draft.undo();
         return;
       }
+      if (event.ctrlKey && event.key.toLowerCase() === 'y') {
+        event.preventDefault();
+        desk.draft.redo();
+        return;
+      }
       if (event.key === 'Escape') {
         if (desk.open) desk.setOpen(null);
         else desk.choose(null);
-        return;
       }
-      // What stands there now may only be tried on: words written into it would go with it.
-      if (event.key === 'Enter' && goesOn(desk.open?.what)) return;
-      grip()?.key(event, desk, typing);
     };
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
-  }, [live, typing]);
+  }, [live]);
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { type Json, newId, type Op, type Thing } from '@hrizzup/page';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button.tsx';
 import { Field as Line } from '@/components/ui/field.tsx';
 import { Pick } from '@/components/ui/pick.tsx';
@@ -14,7 +14,8 @@ import { called } from './called.ts';
 import { Crop } from './crop.tsx';
 import { useDesk } from './desk.ts';
 import styles from './fields.module.css';
-import { asLink } from './links.ts';
+import { isItsOwn } from './first-words.ts';
+import { asLink, asRead, leadsTo } from './links.ts';
 import { type Field, type Fields, itemFields } from './records.ts';
 import { Rows } from './rows-edit.tsx';
 import { alsoIn, look, sourceOf } from './source.ts';
@@ -64,7 +65,27 @@ export function useWriter(at: string, line: string) {
   };
 }
 
-type EditProps = { at: string; value: Json | undefined; field: Field; ask: string; line: string };
+type EditProps = {
+  at: string;
+  value: Json | undefined;
+  /** What the element shows here as long as nobody has written anything: an example, to be changed (`first-words.ts`). */
+  shows?: Json | undefined;
+  field: Field;
+  ask: string;
+  line: string;
+};
+
+/** Marks what is only an example. Whoever goes there writes over it with the first letter, or puts the cursor in and changes it. */
+const example = (value: Json | undefined, shows: Json | undefined) =>
+  value === undefined && shows !== undefined ? { 'data-example': '' } : {};
+/** The whole example is chosen when somebody goes there. Safari puts the cursor where the finger was a moment later, so it is chosen twice. */
+export function overIt(input: HTMLInputElement | HTMLTextAreaElement): void {
+  if (!('example' in input.dataset)) return;
+  input.select();
+  const again = () => setTimeout(() => input.select());
+  input.addEventListener('pointerup', again, { once: true });
+  setTimeout(() => input.removeEventListener('pointerup', again), 600);
+}
 
 const words = (value: Json | undefined) =>
   typeof value === 'string' ? value : typeof value === 'number' ? String(value) : '';
@@ -72,6 +93,7 @@ const words = (value: Json | undefined) =>
 function TextEdit({
   at,
   value,
+  shows,
   field,
   ask,
   line,
@@ -79,11 +101,16 @@ function TextEdit({
 }: EditProps & { field: Extract<Field, { kind: 'text' | 'long_text' }>; first?: boolean }) {
   const { write, done } = useWriter(at, line);
   const [own, setOwn] = useState<string | null>(null);
-  const shown = own ?? words(value);
+  const now = words(value ?? shows);
+  const shown = own ?? now;
   const shared = {
     label: ask,
     value: shown,
-    onFocus: () => setOwn(words(value)),
+    ...example(value, shows),
+    onFocus: (event: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      setOwn(now);
+      overIt(event.currentTarget);
+    },
     onBlur: () => {
       done();
       setOwn(null);
@@ -117,45 +144,76 @@ function TextEdit({
   );
 }
 
-function LinkEdit({ at, value, ask, line }: EditProps) {
+function LinkEdit({ at, value, shows, ask, line }: EditProps) {
+  const { facts } = useDesk().page;
   const { write, done } = useWriter(at, line);
   const [own, setOwn] = useState<string | null>(null);
   const [wrong, setWrong] = useState(false);
+  const now = asRead(words(value ?? shows));
+  // In the thing itself, not in a list, it can follow what the page says already.
+  const mine = at.startsWith('things/') ? facts : {};
+  const offers = [
+    { says: fieldWords.fields.myPhone, to: mine.phone },
+    { says: fieldWords.fields.myMail, to: mine.mail },
+  ].flatMap(({ says, to }) => (to && to !== now && asLink(to) ? [{ says, to }] : []));
   return (
-    <Line
-      label={ask}
-      value={own ?? words(value)}
-      inputMode="url"
-      autoCapitalize="none"
-      spellCheck={false}
-      placeholder="https://"
-      wrong={wrong ? fieldWords.fields.notALink : undefined}
-      onFocus={() => setOwn(words(value))}
-      onChange={(event) => {
-        setOwn(event.target.value);
-        setWrong(false);
-      }}
-      onBlur={(event) => {
-        const link = asLink(event.target.value);
-        if (link === null) {
-          setWrong(true);
-          return;
-        }
-        setOwn(null);
-        if (link !== words(value)) write(link, 0);
-        done();
-      }}
-    />
+    <>
+      <Line
+        label={ask}
+        value={own ?? now}
+        inputMode="url"
+        autoCapitalize="none"
+        spellCheck={false}
+        placeholder="https://"
+        wrong={wrong ? fieldWords.fields.notALink : undefined}
+        {...example(value, shows)}
+        onFocus={(event) => {
+          setOwn(now);
+          overIt(event.currentTarget);
+        }}
+        onChange={(event) => {
+          setOwn(event.target.value);
+          setWrong(false);
+        }}
+        onBlur={(event) => {
+          const link = asLink(event.target.value);
+          if (link === null) {
+            setWrong(true);
+            return;
+          }
+          setOwn(null);
+          if (event.target.value.trim() !== now) write(leadsTo(link, mine), 0);
+          done();
+        }}
+      />
+      {offers.length > 0 && (
+        <div className={styles.offers}>
+          {offers.map(({ says, to }) => (
+            <Button
+              key={says}
+              onClick={() => {
+                setWrong(false);
+                write(leadsTo(asLink(to) ?? '', mine), 0);
+                done();
+              }}
+            >
+              {says}
+            </Button>
+          ))}
+        </div>
+      )}
+    </>
   );
 }
 
-function DateEdit({ at, value, ask, line }: EditProps) {
+function DateEdit({ at, value, shows, ask, line }: EditProps) {
   const { write, done } = useWriter(at, line);
   return (
     <Line
       label={ask}
       type="date"
-      value={words(value)}
+      value={words(value ?? shows)}
+      {...example(value, shows)}
       onChange={(event) => write(event.target.value, 0)}
       onBlur={done}
     />
@@ -164,7 +222,8 @@ function DateEdit({ at, value, ask, line }: EditProps) {
 
 function NumberEdit({
   at,
-  value,
+  value: kept,
+  shows,
   field,
   ask,
   line,
@@ -172,6 +231,7 @@ function NumberEdit({
   const { write, done } = useWriter(at, line);
   const [own, setOwn] = useState<string | null>(null);
   const { min, max } = field;
+  const value = kept ?? shows;
   if (field.label && min !== undefined && max !== undefined) {
     return (
       <Slider
@@ -191,7 +251,11 @@ function NumberEdit({
       label={ask}
       inputMode="decimal"
       value={own ?? words(value)}
-      onFocus={() => setOwn(words(value))}
+      {...example(kept, shows)}
+      onFocus={(event) => {
+        setOwn(words(value));
+        overIt(event.currentTarget);
+      }}
       onChange={(event) => {
         setOwn(event.target.value);
         const to = Number(event.target.value.replace(',', '.'));
@@ -247,14 +311,17 @@ function ColourEdit({ at, value, ask, line }: EditProps) {
 function FileEdit({
   at,
   value,
+  shows,
   field,
   ask,
   line,
 }: EditProps & { field: Extract<Field, { kind: 'file' }> }) {
   const { files, bring, step } = useDesk();
+  const itsOwn = useItsOwn();
   const chooser = useRef<HTMLInputElement>(null);
   const [wait, setWait] = useState(false);
-  const file = files[words(value)];
+  const now = words(value ?? shows);
+  const file = files[now] ?? itsOwn(now);
   const sound = field.of === 'sound';
   return (
     <div className={styles.file}>
@@ -270,7 +337,16 @@ function FileEdit({
               : fieldWords.fields.choosePhoto}
         </Button>
         {file && !field.need && (
-          <Button kind="quiet" onClick={() => step({ ops: [{ do: 'cut', at }], says: line })}>
+          <Button
+            kind="quiet"
+            // The element's own picture is taken off by saying that there is none.
+            onClick={() =>
+              step({
+                ops: [shows === undefined ? { do: 'cut', at } : { do: 'set', at, to: '' }],
+                says: line,
+              })
+            }
+          >
             {says.off}
           </Button>
         )}
@@ -300,12 +376,13 @@ function FileEdit({
 function ChoiceEdit({
   at,
   value,
+  shows,
   field,
   ask,
   line,
 }: EditProps & { field: Extract<Field, { kind: 'choice' }> }) {
   const { step } = useDesk();
-  const now = value ?? field.default ?? field.options[0]?.name ?? '';
+  const now = value ?? shows ?? field.default ?? field.options[0]?.name ?? '';
   return (
     <Pick
       label={ask}
@@ -332,7 +409,7 @@ export const askOf = (field: Field, key = ''): string =>
 
 /** One field, asked in its record's own words. `at` is where it writes, `value` what stands there. */
 export function FieldEdit(props: EditProps & { first?: boolean }) {
-  const { field, at, value, ask, line } = props;
+  const { field, at, value, shows, ask, line } = props;
   const { step } = useDesk();
   switch (field.kind) {
     case 'text':
@@ -354,7 +431,7 @@ export function FieldEdit(props: EditProps & { first?: boolean }) {
       return (
         <Switch
           label={ask}
-          checked={typeof value === 'boolean' ? value : (field.default ?? false)}
+          checked={(value ?? shows ?? field.default ?? false) === true}
           onChange={(event) =>
             step({ ops: [{ do: 'set', at, to: event.target.checked }], says: line })
           }
@@ -364,11 +441,11 @@ export function FieldEdit(props: EditProps & { first?: boolean }) {
       return (
         <fieldset className={styles.group}>
           <legend>{ask}</legend>
-          <Group at={at} value={value} fields={field.fields} line={line} />
+          <Group at={at} value={value} shows={shows} fields={field.fields} line={line} />
         </fieldset>
       );
     case 'list':
-      return <Rows at={at} value={value} field={field} ask={ask} line={line} />;
+      return <Rows {...props} field={field} />;
     default:
       return null;
   }
@@ -378,12 +455,14 @@ export function FieldEdit(props: EditProps & { first?: boolean }) {
 export function Group({
   at,
   value,
+  shows,
   fields,
   line,
   but = [],
 }: {
   at: string;
   value: Json | undefined;
+  shows?: Json | undefined;
   fields: Fields;
   line: string;
   but?: readonly string[];
@@ -395,6 +474,7 @@ export function Group({
         <FieldEdit
           at={`${at}/${key}`}
           value={look(value, [key])}
+          shows={look(shows, [key])}
           field={field}
           ask={askOf(field, key)}
           line={line}
@@ -416,11 +496,14 @@ export function ThingFields({
   thing,
   side,
   fields,
+  shows,
   open,
 }: {
   thing: Thing;
   side: 'fill' | 'look';
   fields: Fields;
+  /** What it shows where nobody has written anything yet. */
+  shows?: { [key: string]: Json } | undefined;
   /** The field that was tapped. */
   open?: string | undefined;
 }) {
@@ -438,12 +521,14 @@ export function ThingFields({
         list && field.kind === 'list'
           ? { ...field, max: 60, of: { kind: 'group', fields: itemFields } }
           : field;
-      const others = from ? alsoIn(page, from, thing.id) : [];
+      const others = from && field.kind !== 'link' ? alsoIn(page, from, thing.id) : [];
       return (
         <div key={at} className={styles.one} data-at={at}>
           <FieldEdit
-            at={at}
+            // Where a button leads is the button's own: another number there never changes the page's.
+            at={field.kind === 'link' ? ['things', thing.id, side, key].join('/') : at}
             value={value}
+            shows={from ? undefined : shows?.[key]}
             field={shown}
             ask={ask}
             line={line}
@@ -464,5 +549,12 @@ export function ThingFields({
 }
 
 const unique = <T,>(one: T, at: number, all: readonly T[]) => all.indexOf(one) === at;
+
+/** A picture that lies in an element's own folder, by its name there. Nothing for anything else. */
+export const ItsFolder = createContext<string | null>(null);
+export function useItsOwn(): (name: string) => { url: string; sizes?: undefined } | undefined {
+  const folder = useContext(ItsFolder);
+  return (name) => (folder && isItsOwn(name) ? { url: `${folder}${name}` } : undefined);
+}
 
 export type { Op };

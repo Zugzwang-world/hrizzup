@@ -12,15 +12,19 @@ const listen = (changed: () => void) => {
   };
 };
 
-/** A thin line at the top while there is no connection. `says` is what is safe on this screen. */
-export function Offline({ says }: { says: string }) {
-  const on = useSyncExternalStore(
+/** Whether there is a connection, as far as the browser knows. */
+export const useOnline = () =>
+  useSyncExternalStore(
     listen,
     () => navigator.onLine,
     () => true,
   );
+
+/** A thin line at the top while there is no connection. `says` is what is safe on this screen. */
+export function Offline({ says }: { says: string }) {
+  const on = useOnline();
   return (
-    <div role="status">
+    <div role="status" className={styles.net}>
       {!on && (
         <p className={styles.offline}>
           <strong>No connection.</strong> {says}

@@ -25,9 +25,13 @@ import {
   switchThings,
   type Turned,
 } from './shows.ts';
+import { useSize } from './size.tsx';
 import { isOver, nameOf } from './standing.ts';
 import { linksOf } from './store.ts';
 import { GUTTER, Switches } from './switches.tsx';
+
+/** How they looked at the last link: the next one opens the same way. */
+let looked: 'page' | 'list' = 'page';
 
 /** Behind one link: the page itself with a switch on every part. */
 export function OneLink({
@@ -35,6 +39,7 @@ export function OneLink({
   page,
   files,
   link,
+  off,
   back,
   code,
 }: {
@@ -42,12 +47,14 @@ export function OneLink({
   page: Page;
   files: Files;
   link: Link;
+  /** The whole page is off: no link opens it. */
+  off: boolean;
   back: () => void;
   code: () => void;
 }) {
   const store = linksOf(id);
   const { state } = useSyncExternalStore(store.listen, store.now, store.now);
-  const [view, setView] = useState<'page' | 'list'>('page');
+  const [view, setView] = useState(looked);
   const [room, setRoom] = useState('');
   const [lines, setLines] = useState<string | null>(null);
   const [about, setAbout] = useState(false);
@@ -63,12 +70,13 @@ export function OneLink({
     return () => watch.disconnect();
   }, []);
 
+  const { size, at, choose } = useSize();
   const change = (turned: Turned) => store.change(link.id, turned);
   const { isOn } = seenBy(page, link);
   const fresh = freshOn(page, link).map((one) => one.id);
-  const { shown, all } = countOn(page, link);
+  const { shown, all, lines: without } = countOn(page, link);
   const inside = lines ? page.things.find((one) => one.id === lines) : undefined;
-  const live = Boolean(link.address) && !link.off && !isOver(link);
+  const live = Boolean(link.address) && !off && !link.off && !isOver(link);
 
   return (
     <>
@@ -79,7 +87,7 @@ export function OneLink({
           <p role="status" data-state={state}>
             {(state === 'kept' && link.sort === 'main'
               ? linkWords.keptMain
-              : linkWords.state[state]) || linkWords.shows(shown, all)}
+              : linkWords.state[state]) || linkWords.shows(shown, all, without)}
           </p>
         </div>
       </header>
@@ -102,7 +110,10 @@ export function OneLink({
               className={styles.views as string}
               label={says.views}
               value={view}
-              onChange={(to) => setView(to as typeof view)}
+              onChange={(to) => {
+                looked = to as typeof view;
+                setView(looked);
+              }}
               items={[
                 { id: 'page', says: linkWords.page },
                 { id: 'list', says: linkWords.list },
@@ -123,6 +134,7 @@ export function OneLink({
           <AsList page={page} files={files} link={link} change={change} openLines={setLines} />
         </div>
         <div className={styles.whole}>
+          {choose}
           {page.rooms.length > 0 && (
             <Tabs
               label={linkWords.page}
@@ -137,12 +149,13 @@ export function OneLink({
           <div ref={stage} className={styles.stage}>
             {wide > 0 && (
               <Switches
-                key={room}
+                key={`${room} ${size}`}
                 page={page}
                 room={room}
                 files={files}
                 link={link}
-                width={Math.min(wide - GUTTER, 440)}
+                width={size === 'laptop' ? wide - GUTTER : Math.min(wide - GUTTER, 440)}
+                at={at}
                 change={change}
                 openLines={setLines}
               />
@@ -217,7 +230,7 @@ export function OneLink({
         )}
       </Drawer>
       <Drawer open={about} onClose={() => setAbout(false)} title={linkWords.about}>
-        <About id={id} link={link} gone={back} close={() => setAbout(false)} />
+        <About id={id} link={link} off={off} gone={back} close={() => setAbout(false)} />
       </Drawer>
     </>
   );

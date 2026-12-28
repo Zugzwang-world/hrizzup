@@ -169,6 +169,29 @@ describe('one page in two browsers', () => {
     expect(good(await browser.call('page.get', { id })).rev).toBe(1);
   });
 
+  it('opens with what this phone heard last when the screen itself is an old copy', async () => {
+    const { browser, id } = await started(page());
+    const box = memoryBox();
+    const old = good(await browser.call('page.get', { id }));
+    const draft = open(browser, id, box);
+    await draft.ready;
+    draft.do([{ do: 'set', at: 'things/t_first000/fill/text', to: 'Newer' }], 'Wrote');
+    await draft.sync();
+    draft.close();
+    browser.line.isUp = false;
+    const again = openDraft(id, {
+      call: browser.call,
+      box,
+      later: () => () => undefined,
+      isHidden: () => false,
+      onBack: () => () => undefined,
+      start: { rev: old.rev, page: old.page, steps: old.steps, files: old.files },
+    });
+    await again.ready;
+    expect(wordsOn(again, 't_first000')).toBe('Newer');
+    again.close();
+  });
+
   it('says what could not be kept', async () => {
     const { browser, id } = await started(page());
     const one = open(browser, id);

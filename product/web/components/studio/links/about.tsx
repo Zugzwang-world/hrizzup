@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Dialog } from '@/components/ui/dialog.tsx';
 import { Field } from '@/components/ui/field.tsx';
@@ -8,7 +9,7 @@ import { Switch } from '@/components/ui/switch.tsx';
 import { toast } from '@/components/ui/toast.ts';
 import { says } from '@/content/words/studio.ts';
 import { linkWords } from '@/content/words/studio-links.ts';
-import type { Link } from '../calls.ts';
+import { ask, type Link } from '../calls.ts';
 import styles from './links.module.css';
 import { stands } from './standing.ts';
 import { linksOf } from './store.ts';
@@ -20,16 +21,20 @@ const LASTS = { day: 1, week: 7, month: 30 } as const;
 export function About({
   id,
   link,
+  off,
   gone,
   close,
 }: {
   id: string;
   link: Link;
+  /** The whole page is off already. */
+  off: boolean;
   gone: () => void;
   close: () => void;
 }) {
   const store = linksOf(id);
-  const [asks, setAsks] = useState<'renew' | 'away' | null>(null);
+  const router = useRouter();
+  const [asks, setAsks] = useState<'renew' | 'away' | 'hide' | null>(null);
   const [wait, setWait] = useState(false);
   const main = link.sort === 'main';
   const left = link.ends ? (Date.parse(link.ends) - Date.now()) / DAY : null;
@@ -86,6 +91,50 @@ export function About({
           </div>
         </>
       )}
+      {main && link.address && !off && (
+        <div className={styles.rows}>
+          <button type="button" data-stop="" onClick={() => setAsks('hide')}>
+            {linkWords.hide}
+          </button>
+        </div>
+      )}
+      <Dialog
+        open={asks === 'hide'}
+        onClose={() => setAsks(null)}
+        title={linkWords.hide}
+        keep={linkWords.keepIt}
+        act={{
+          says: linkWords.hideAct,
+          kind: 'stop',
+          wait,
+          do: async () => {
+            setWait(true);
+            const answer = await ask('page.hide', { id, off: true });
+            setWait(false);
+            setAsks(null);
+            if (!answer.ok) {
+              toast({ says: answer.says || says.lost, kind: 'wrong' });
+              return;
+            }
+            close();
+            // The screen says what the server knows: that no link opens anything now.
+            router.refresh();
+            toast({
+              says: answer.note ?? linkWords.hidden,
+              act: {
+                says: says.undo,
+                do: () =>
+                  void ask('page.hide', { id, off: false }).then((back) => {
+                    if (!back.ok) toast({ says: back.says || says.lost, kind: 'wrong' });
+                    router.refresh();
+                  }),
+              },
+            });
+          },
+        }}
+      >
+        {linkWords.hideSays}
+      </Dialog>
       <Dialog
         open={asks === 'renew'}
         onClose={() => setAsks(null)}
@@ -102,7 +151,7 @@ export function About({
             setAsks(null);
             toast(
               answer.ok
-                ? { says: linkWords.renewed }
+                ? { says: answer.note ?? linkWords.renewed }
                 : { says: answer.says || says.lost, kind: 'wrong' },
             );
           },

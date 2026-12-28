@@ -1,5 +1,6 @@
 import type { Lifted } from './hand.ts';
 import type * as Lifting from './lifting.ts';
+import { patient } from './patient.ts';
 import type * as Writing from './writing.ts';
 
 type Grip = typeof Lifting & typeof Writing;
@@ -14,7 +15,9 @@ export const grip = (): Grip | undefined => there;
 
 export async function fetchGrip(): Promise<void> {
   if (there) return;
-  const [lifting, writing] = await Promise.all([import('./lifting.ts'), import('./writing.ts')]);
+  const [lifting, writing] = await patient(() =>
+    Promise.all([import('./lifting.ts'), import('./writing.ts')]),
+  );
   there = { ...lifting, ...writing };
 }
 

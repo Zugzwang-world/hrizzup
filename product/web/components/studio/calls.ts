@@ -121,15 +121,28 @@ export type Calls = {
       off?: boolean;
       renew?: true;
     },
-    { link: Link },
+    { link: Link; note?: string },
   ];
-  /** With `away` it is gone for good; without, only closed. */
-  'links.off': [{ id: string; link: string; away: true }, object];
+  /** Throws a private link away for good. The main one can only be closed. */
+  'links.off': [{ id: string; link: string }, object];
   'name.free': [{ name: string }, { free: boolean; others: string[] }];
-  /** The name is only chosen the first time. */
-  'page.publish': [{ id: string; name?: string }, { address: string; v: number }];
-  'page.versions': [{ id: string }, { versions: Version[] }];
-  'page.back': [{ id: string; base: number; v: number }, object];
+  /**
+   * The name is only chosen the first time; left out, it is where the page stands or the person's own address. `replace`: they said yes
+   * to taking down the other page that stands there (`why: 'taken'`). `note`: a line for the person.
+   */
+  'page.publish': [
+    { id: string; name?: string; replace?: boolean },
+    { name: string; address: string; v: number; at: string; note?: string },
+  ];
+  /** The newest ones. `more`: there are older ones that aren't here. */
+  'page.versions': [{ id: string }, { versions: Version[]; more: boolean }];
+  /** One step, so it can be undone like any other. `refused` names what couldn't come back. */
+  'page.back': [
+    { id: string; base: number; v: number },
+    { steps: { ref: string }[]; refused: { says: string }[] },
+  ];
+  /** Takes the whole page off its address, and with it what every link opens; or puts it back. */
+  'page.hide': [{ id: string; off: boolean }, { note?: string }];
   /**
    * A code for the page that is open here. It stays the same as long as somebody is let in with it. `zone`: the time this browser runs
    * on, such as Europe/London, which hours an AI writes down are meant in.

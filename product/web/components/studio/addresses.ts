@@ -4,3 +4,6 @@ export const studioAt = (
   screen: '' | `/${string}` = '',
   more: Readonly<Record<string, string>> = {},
 ) => `/studio${screen}?${new URLSearchParams({ page, ...more })}`;
+
+/** Whether there is a screen to print from yet. Until then nothing leads to it. */
+export const PRINTS: boolean = false;

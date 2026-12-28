@@ -9,9 +9,17 @@ The builder's two-day run, 28 to 30 December 2026. This lane is what a person bu
 - **The studio** (`product/web/components/studio`): tap a thing and change it where it stands, move it, take it back; Add, Look, Ideas, Your AI, Share; photos that travel by themselves and go on after a lost connection; publishing; messages, gifts, people met. It opens at `/studio` with lane A's drafts, and at `/studio/try` with pages to try things on, which stay in the browser and need no account and no store.
 - **The links screen** (`/studio/links`): one page, as many links as somebody likes, each with a switch on every part, on the page itself or as a list. It can be tried on the pages under `/studio/try` too.
 
+- **Publishing and links on the finished calls:** what still stands empty or is only an example is said before a page goes live, with one tap that takes the examples out; older versions can be looked at and taken back. A journey (`e2e/journeys/studio-share.spec.ts`) publishes a page, makes a second link that shows one thing, closes the main link, and reads both as a visitor.
+- **Changing words shows what stands there now,** in a list's lines as well, quieter until it is changed. "Try it" is said once.
+- **The whole studio by keyboard,** a list of the keys behind `?`, focus that comes back to where it was, and on a laptop the right edge of a thing to pull.
+- **What still shows only its example** has three ways before the page goes live: write in it, show it as it is (the example becomes the owner's own words, one step to undo), take it off.
+- **The page as on a laptop** on the links screen and under "It's live", with the phone beside it to choose; a link says how many things and lines it hides.
+- **A person's own AI** comes in through lane G's door: the code, the knock, what it is doing, its question, pause and end.
+- **Without a connection** the studio says so once, keeps what is written, and goes on when it is back.
+
 ## Next
 
-- Lane D's looks and dials, lane E's shelf, flyer and card, lane C's elements, each inside the studio. The visitor's side of a gift, a code to scan and a private link, with lane A's calls. Paper to page, scissors, colours out of a photograph, a song, a sound. Keyboard, screen reader, every state.
+- Elements in "Add", the flyer and the card, and ideas out of the library, once lane E's marketplace is in. Paper to page, scissors, colours out of a photograph, a song, a sound. Messages, gifts and people met with lane A's calls.
 
 ## Decisions
 
@@ -37,9 +45,11 @@ The builder's two-day run, 28 to 30 December 2026. This lane is what a person bu
 - **Look begins with the part one is looking at** when that part stands on a colour of its own, and says which of the five that is.
 - **Words being written when a window closes are kept** in the browser at the last instant, and sent when the page is opened again.
 - **An idea that has nothing to show yet has a lamp** in place of an empty picture.
+- **A photograph that had arrived when the page was left is asked for before it is sent again,** so nothing waits for a file that is there.
+- **A photograph waits in the browser as bytes:** Safari keeps no file in a private window, and what hadn't arrived was gone with the screen. One that never came is named before publishing, and the page can go live without it, in one step to undo.
+- **An element's own example words are never mistaken for the person's:** they stand quieter in the fields, and publishing names them.
 - **The checks walk through it once on a phone and once on a laptop** (`e2e/journeys/studio.spec.ts`): choose a start, change words, add a list, undo, reload, open it again.
 
 ## Open
 
-- The invented page `/sandbox/remix` (lane D's) went over its load budget on #267. Lane D's own mending (#263: it begins with a look that needs no photograph) is in it as well, word for word.
 - A page with an element loads about 35 KB more, most of it the frame's rules for messages. They could wait until the element wakes (lane C's).

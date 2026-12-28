@@ -1,6 +1,6 @@
 import { LIMITS, type Thing } from '@hrizzup/page';
 import { says } from '@/content/words/studio.ts';
-import { nudge, takeOff } from './acts.ts';
+import { takeOff } from './acts.ts';
 import type { Desk } from './desk.ts';
 import { recordOf } from './records.ts';
 import { sourceOf } from './source.ts';
@@ -101,26 +101,3 @@ const short = (text: string) => {
   const line = text.replace(/\s+/g, ' ').trim();
   return line.length > 40 ? `${line.slice(0, 39).trimEnd()}…` : line;
 };
-
-/** What a key does to the thing that is chosen: arrows move it, Delete takes it off, Enter writes its words. */
-export function key(event: KeyboardEvent, desk: Desk, typing: { current: Typing | null }): void {
-  const { chosen, page } = desk;
-  if (!chosen || chosen.sort !== 'thing') return;
-  const thing = thingOf(page, chosen.id);
-  if (!thing) return;
-  if (event.key === 'Delete' || event.key === 'Backspace') {
-    event.preventDefault();
-    desk.choose(null);
-    desk.step(takeOff(page, thing.id), { glide: true, undo: says.offed });
-  } else if (event.key === 'Enter' && !(event.metaKey || event.ctrlKey)) {
-    const field = desk
-      .sheet()
-      ?.querySelector<HTMLElement>(`[data-thing="${thing.id}"] [data-field]`);
-    event.preventDefault();
-    if (!field || !writeAt(desk, typing, thing, field)) desk.setOpen({ what: 'change' });
-  } else if (event.altKey && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
-    event.preventDefault();
-    const act = nudge(page, thing, event.key === 'ArrowUp' ? -1 : 1);
-    desk.step(act, { glide: true });
-  }
-}

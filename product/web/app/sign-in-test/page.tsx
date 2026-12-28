@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { EmailCodeRequest } from '@/components/email-code-request.tsx';
+import { SignOut } from '@/components/sign-out.tsx';
 import { SiteFooter, SiteHeader } from '@/components/site-shell.tsx';
 import { whoAmI } from '@/lib/api/server.ts';
 import {
@@ -111,14 +112,14 @@ export default async function SignInTestPage({ searchParams }: Props) {
               <dt className="text-sm text-muted">Signed in with</dt>
               <dd className="min-w-0 break-words">{SIGNED_IN_WITH[user.signedInWith]}</dd>
             </dl>
-            <form action="/auth/sign-out" method="post" className="mt-6">
+            <SignOut className="mt-6">
               <button
                 type="submit"
                 className="min-h-11 rounded-md border border-line px-5 font-medium hover:bg-note"
               >
                 Sign out
               </button>
-            </form>
+            </SignOut>
           </section>
         ) : (
           <section

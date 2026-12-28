@@ -66,7 +66,7 @@ export function ChatGPT() {
 function ComesIn() {
   const { draft } = useDesk();
   const [added, setAdded] = useKept('hz-chatgpt-in');
-  const { code, lost, again } = useInvite(draft.id);
+  const { code, lost, again } = useInvite(draft.id, draft);
   const [wish, setWish] = useState<string | null>(null);
   const whole = guide.find((one) => one.id === 'chatgpt')?.ways[1];
   // Only how it gets into ChatGPT. The line to say there, and letting it in, come here by themselves.

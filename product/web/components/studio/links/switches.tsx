@@ -19,6 +19,7 @@ export function Switches({
   files,
   link,
   width,
+  at,
   change,
   openLines,
 }: {
@@ -27,6 +28,8 @@ export function Switches({
   files: Readonly<Record<string, FileFacts>>;
   link: Link;
   width: number;
+  /** The window it is laid out for, in pixels. */
+  at: number;
   change: (turned: Turned) => void;
   openLines: (thing: string) => void;
 }) {
@@ -52,7 +55,7 @@ export function Switches({
 
   return (
     <div className={styles.switches} style={{ width: width + GUTTER }}>
-      <SmallPage page={seen} room={room} files={files} width={width} veil={veil}>
+      <SmallPage page={seen} room={room} files={files} width={width} at={at} veil={veil}>
         {(inner, by) => (
           <Over
             inner={inner}

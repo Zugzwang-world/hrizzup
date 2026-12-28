@@ -8,7 +8,8 @@ import { says } from '@/content/words/studio.ts';
 import { fieldWords } from '@/content/words/studio-fields.ts';
 import { useDesk } from './desk.ts';
 import styles from './fields.module.css';
-import { askOf, Group, useWriter } from './fields.tsx';
+import { askOf, Group, overIt, useItsOwn, useWriter } from './fields.tsx';
+import { isLineOf } from './first-words.ts';
 import type { Field, Fields } from './records.ts';
 import { readRows } from './rows.ts';
 
@@ -32,18 +33,23 @@ const rowsOf = (value: Json | undefined): Row[] =>
  */
 export function Rows({
   at,
-  value,
+  value: kept,
+  shows,
   field,
   ask,
   line,
 }: {
   at: string;
   value: Json | undefined;
+  /** The lines an element shows as an example. The first change makes them the page's own (`grounded`). */
+  shows?: Json | undefined;
   field: Extract<Field, { kind: 'list' }>;
   ask: string;
   line: string;
 }) {
   const { step, bring } = useDesk();
+  const value = kept ?? shows;
+  const isExample = kept === undefined && shows !== undefined;
   const rows = rowsOf(value);
   const [open, setOpen] = useState<string | null>(null);
   const [focus, setFocus] = useState<string | null>(null);
@@ -58,14 +64,19 @@ export function Rows({
   }, [focus]);
 
   // Lists of bare words or numbers have no ids to keep and no rows to open: they are written in one go.
-  if (field.of.kind !== 'group') return <Bare at={at} value={value} ask={ask} line={line} />;
+  if (field.of.kind !== 'group')
+    return <Bare at={at} value={value} ask={ask} line={line} isExample={isExample} />;
   const fields: Fields = field.of.fields;
   const names = Object.keys(fields);
   const main =
     names.find(
       (name) => ['name', 'says', 'title', 'words', 'text'].includes(name) && isText(fields[name]),
     ) ?? names.find((name) => isText(fields[name]));
-  const price = fields.price?.kind === 'text' ? 'price' : undefined;
+  const costs = fields.price?.kind === 'text';
+  // Every list of ours has prices. An element's list has them in its rows only where one is written: trains have none, and it stands
+  // among the rest of the line for whoever wants it.
+  const price =
+    costs && (!shows || [...rows, ...rowsOf(shows)].some((row) => row.price)) ? 'price' : undefined;
   const picture = names.find((name) => {
     const one = fields[name];
     return one?.kind === 'file' && one.of === 'picture' && one.need;
@@ -92,6 +103,7 @@ export function Rows({
           <OneRow
             key={row.id}
             row={row}
+            isExample={isLineOf(shows, row)}
             at={`${at}/${row.id}`}
             fields={fields}
             main={main}
@@ -116,7 +128,7 @@ export function Rows({
               const made = read.map(({ id, name, price: cost }) => ({
                 id,
                 [main]: name as Json,
-                ...(price && cost ? { price: cost } : {}),
+                ...(costs && cost ? { price: cost } : {}),
               }));
               const empty = !String(row[main] ?? '').trim();
               add(row.id, made);
@@ -191,6 +203,7 @@ const isText = (field: Field | undefined) => field?.kind === 'text' || field?.ki
 
 function OneRow({
   row,
+  isExample,
   at,
   fields,
   main,
@@ -207,6 +220,8 @@ function OneRow({
   onMove,
 }: {
   row: Row;
+  /** Nobody has changed it yet: it stands there as the element brought it. */
+  isExample: boolean;
   at: string;
   fields: Fields;
   main: string | undefined;
@@ -223,7 +238,9 @@ function OneRow({
   onMove: (by: number) => void;
 }) {
   const { files } = useDesk();
-  const shown = picture ? files[String(row[picture] ?? '')] : undefined;
+  const itsOwn = useItsOwn();
+  const named = picture ? String(row[picture] ?? '') : '';
+  const shown = files[named] ?? itsOwn(named);
   const but = [main, price].filter((name) => name !== undefined);
   const more = Object.keys(fields).some((name) => !but.includes(name));
   const text = main ? String(row[main] ?? '') : '';
@@ -236,6 +253,7 @@ function OneRow({
           <Cell
             at={`${at}/${main}`}
             value={text}
+            isExample={isExample}
             label={askOf(fields[main] as Field)}
             most={(fields[main] as { max?: number }).max ?? 200}
             line={line}
@@ -248,6 +266,7 @@ function OneRow({
           <Cell
             at={`${at}/${price}`}
             value={String(row[price] ?? '')}
+            isExample={isExample}
             label={askOf(fields[price] as Field)}
             hint={fieldWords.fields.price}
             most={24}
@@ -267,7 +286,14 @@ function OneRow({
       </div>
       {open && (
         <div className={styles.inside}>
-          <Group at={at} value={row} fields={fields} line={line} but={but} />
+          <Group
+            at={at}
+            value={isExample ? undefined : row}
+            shows={isExample ? row : undefined}
+            fields={fields}
+            line={line}
+            but={but}
+          />
           <div className={styles.rowActs}>
             <IconButton
               label={says.band.up}
@@ -294,6 +320,7 @@ function OneRow({
 function Cell({
   at,
   value,
+  isExample,
   label,
   hint,
   most,
@@ -305,6 +332,7 @@ function Cell({
 }: {
   at: string;
   value: string;
+  isExample: boolean;
   label: string;
   hint?: string;
   most: number;
@@ -326,7 +354,11 @@ function Cell({
       enterKeyHint="next"
       maxLength={most}
       value={shown}
-      onFocus={() => setOwn(value)}
+      data-example={isExample || undefined}
+      onFocus={(event) => {
+        setOwn(value);
+        overIt(event.currentTarget);
+      }}
       onChange={(event) => {
         setOwn(event.target.value);
         write(event.target.value);
@@ -360,11 +392,13 @@ function Cell({
 function Bare({
   at,
   value,
+  isExample,
   ask,
   line,
 }: {
   at: string;
   value: Json | undefined;
+  isExample: boolean;
   ask: string;
   line: string;
 }) {
@@ -377,6 +411,7 @@ function Bare({
       <textarea
         rows={4}
         value={own ?? now}
+        data-example={isExample || undefined}
         onFocus={() => setOwn(now)}
         onChange={(event) => setOwn(event.target.value)}
         onBlur={() => {

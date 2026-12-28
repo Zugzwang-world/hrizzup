@@ -9,9 +9,8 @@ import { Failed } from '@/components/ui/states.tsx';
 import { people } from '@/content/words/people.ts';
 import { says } from '@/content/words/studio.ts';
 import { ask } from '../calls.ts';
-import { AddressField } from '../publish/address.tsx';
+import { AddressField, addressFor } from '../publish/address.tsx';
 import { SignIn } from '../publish/sign-in.tsx';
-import { asWord } from '../rooms.tsx';
 import { Closed, GiftWords } from './closed.tsx';
 import styles from './people.module.css';
 
@@ -108,7 +107,7 @@ export function Gift({ code, page, files, signedIn, siteKey, host }: GiftProps) 
 
 function Keep({ code, page, signedIn, siteKey, host }: Omit<GiftProps, 'files'>) {
   const [signed, setSigned] = useState(signedIn);
-  const [name, setName] = useState(() => asWord(page.gift?.to || page.name).slice(0, 30));
+  const [name, setName] = useState(() => addressFor(page.gift?.to || page.name));
   const [free, setFree] = useState<boolean | null>(null);
   const [state, setState] = useState<'still' | 'keeping' | 'kept'>('still');
   const [wrong, setWrong] = useState('');

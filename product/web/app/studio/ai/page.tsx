@@ -5,6 +5,7 @@ import { Pages } from '@/components/studio/people/pages.tsx';
 import { ai } from '@/content/words/studio-ai.ts';
 import { studioEnabled } from '@/lib/env.ts';
 import { type Asked, mine, opened } from '../open.ts';
+import { Whose } from '../whose.tsx';
 
 export const metadata: Metadata = { title: ai.title };
 
@@ -12,11 +13,18 @@ export const metadata: Metadata = { title: ai.title };
 export default async function AiPage({ searchParams }: { searchParams: Asked }) {
   if (studioEnabled() && (await searchParams).page === undefined) {
     const made = await mine();
-    if (!made?.length) return <Pages made={made} />;
+    if (!made?.length)
+      return (
+        <>
+          <Whose />
+          <Pages made={made} />
+        </>
+      );
   }
   const { id, start } = await opened(searchParams);
   return (
     <Suspense>
+      <Whose />
       <Studio id={id} start={start} openAt="ai" />
     </Suspense>
   );

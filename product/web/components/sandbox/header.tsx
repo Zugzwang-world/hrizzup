@@ -1,5 +1,6 @@
 import { brand } from '@hrizzup/core';
 import Link from 'next/link';
+import { SignOut } from '@/components/sign-out.tsx';
 import { EnvironmentNote } from '@/components/site-shell.tsx';
 import { whoAmI } from '@/lib/api/server.ts';
 import { consoleAdmin } from '@/lib/console.ts';
@@ -33,11 +34,11 @@ export async function SandboxHeader() {
                     Console
                   </Link>
                 )}
-                <form action="/auth/sign-out" method="post">
+                <SignOut>
                   <button type="submit" className="min-h-11 underline">
                     Sign out
                   </button>
-                </form>
+                </SignOut>
               </>
             ) : (
               <Link

@@ -277,7 +277,9 @@ function wrong(field: Field, value: Json, brought: Brought, at: string): Wrong {
         ? null
         : not('this needs a colour.');
     case 'file':
-      return value === '' || fileId.safeParse(value).success ? null : not('this needs a file.');
+      return value === '' || fileId.safeParse(value).success || itsOwnFile(value)
+        ? null
+        : not('this needs a file.');
     case 'doc':
       return typeof value === 'string' && /^(?:d_[A-Za-z0-9]{16})?$/.test(value)
         ? null
@@ -296,6 +298,10 @@ function wrong(field: Field, value: Json, brought: Brought, at: string): Wrong {
       return null;
   }
 }
+
+/** A picture or a sound from the element's own folder, as its example lines have them. It never leaves that folder. */
+const itsOwnFile = (value: Json): boolean =>
+  typeof value === 'string' && /^(?:pic|snd)\/[A-Za-z0-9][A-Za-z0-9._-]*$/.test(value);
 
 function wrongIn(of: Fields, value: { [key: string]: Json }, brought: Brought, at: string): Wrong {
   for (const [name, one] of Object.entries(value)) {

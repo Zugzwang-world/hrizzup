@@ -1,7 +1,6 @@
 'use client';
 
 import type { Page } from '@hrizzup/page';
-import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Button, IconButton } from '@/components/ui/button.tsx';
 import { Dialog } from '@/components/ui/dialog.tsx';
@@ -14,6 +13,7 @@ import { people } from '@/content/words/people.ts';
 import { says } from '@/content/words/studio.ts';
 import { ask, type Meeting, type Talk } from '../calls.ts';
 import { whenOf } from '../days.ts';
+import { useGo } from '../go.ts';
 import { Lost } from '../lost.tsx';
 import type { Start } from '../open.ts';
 import { Met } from './met.tsx';
@@ -25,7 +25,7 @@ const words = people.pile;
 
 /** Who wrote, newest on top. One message, then it is the other's turn: nobody is left with a heap of them. */
 export function Pile({ id, start }: { id: string; start: Start }) {
-  const router = useRouter();
+  const go = useGo();
   const [talks, setTalks] = useState<readonly Talk[] | null>(null);
   const [meetings, setMeetings] = useState<readonly Meeting[]>([]);
   const [lost, setLost] = useState('');
@@ -53,11 +53,7 @@ export function Pile({ id, start }: { id: string; start: Start }) {
   return (
     <div className={styles.all}>
       <header className={styles.head}>
-        <IconButton
-          label={says.toPage}
-          icon={<Icon name="back" />}
-          onClick={() => router.push('/studio')}
-        />
+        <IconButton label={says.toPage} icon={<Icon name="back" />} onClick={() => go('/studio')} />
         <h1>{words.title}</h1>
         <Button kind="quiet" href="/studio/code">
           {people.met.show}

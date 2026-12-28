@@ -14,6 +14,13 @@ export const linkWords = {
   again: 'Publish what’s new',
   still: (names: readonly string[], more: number) =>
     `They still see ${names.map((name) => `“${name}”`).join(', ')}${more > 0 ? ` and ${more === 1 ? 'one more thing' : `${more} more things`}` : ''}, which you took off.`,
+  allClosed: 'Your page is off. None of your links opens it.',
+  putBack: 'Put it back',
+  hide: 'Take the whole page off',
+  hideSays:
+    'Nobody can open it any more, with any of your links. It stays here as it is, and publishing it puts it back.',
+  hideAct: 'Take it off',
+  hidden: 'Your page is off. Nobody can open it.',
   make: 'Make a link',
   who: 'Who is it for?',
   whoHelp: 'Only you see this name.',
@@ -29,14 +36,16 @@ export const linkWords = {
   opened: 'Open again.',
   codeShort: 'Code',
   seeShort: 'See it',
-  shows: (shown: number, all: number) =>
-    shown === 0
-      ? 'Shows nothing yet'
-      : shown === all
-        ? 'Shows everything'
-        : all - shown <= shown
-          ? `Shows everything but ${all - shown === 1 ? 'one thing' : `${all - shown} things`}`
-          : `Shows ${shown === 1 ? 'one thing' : `${shown} things`}`,
+  /** `lines`: what is off inside of what shows, such as a telephone number. */
+  shows: (shown: number, all: number, lines = 0) => {
+    if (shown === 0) return 'Shows nothing yet';
+    const things = (many: number) => (many === 1 ? 'one thing' : `${many} things`);
+    const within = lines === 1 ? 'one line' : `${lines} lines`;
+    if (all - shown > shown)
+      return `Shows ${things(shown)}${lines > 0 ? `, without ${within}` : ''}`;
+    const off = [...(shown < all ? [things(all - shown)] : []), ...(lines > 0 ? [within] : [])];
+    return off.length > 0 ? `Shows everything but ${off.join(' and ')}` : 'Shows everything';
+  },
   tap: 'Tap what they shouldn’t see. Tap it again to show it. Your name and the line under it are on every link.',
   page: 'The page',
   list: 'As a list',

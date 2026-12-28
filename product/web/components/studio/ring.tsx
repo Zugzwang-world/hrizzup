@@ -1,36 +1,32 @@
 'use client';
 
-import { bandsOf, type Landing } from '@hrizzup/page';
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { bandsOf, type Landing, type Thing } from '@hrizzup/page';
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { IconButton } from '@/components/ui/button.tsx';
 import { Icon } from '@/components/ui/icons.tsx';
+import { forgetTip, knowsTip } from '@/components/ui/tips.ts';
 import { says } from '@/content/words/studio.ts';
 import { moveBand, takeBandOff } from './acts.ts';
+import { byFinger } from './by-finger.ts';
+import { roomOf } from './clear.ts';
 import { goesOn, useDesk } from './desk.ts';
 import { grip } from './grip.ts';
 import type { Pinched } from './hand.ts';
+import { patient } from './patient.ts';
 import { SLIDE } from './slide.ts';
 import styles from './studio.module.css';
 import { thingOf } from './thing.ts';
 import type { Typing } from './typing.ts';
+import { useWide } from './use-wide.ts';
 
-/** How much room its few words take, with some air. */
-const WORDS = 66;
+/** Only where there are columns to pull it over. */
+const Edge = lazy(() => patient(() => import('./edge.tsx')).then((one) => ({ default: one.Edge })));
+
+/** Between its few words and what is chosen, or the edge of the screen. */
+const AIR = 16;
 const EDGE = 8;
 /** The round plus between two parts stands at the page's right edge. */
 const PLUS = 44;
-
-/** Where the page shows between the studio's bars, from the top of the window. */
-function roomOf(): { bar: number; floor: number } {
-  const edge = (name: string) =>
-    document.querySelector(`[data-aside="${name}"]`)?.getBoundingClientRect();
-  const low = edge('tools');
-  return {
-    bar: edge('top')?.bottom ?? 0,
-    // On a laptop the tools stand at the side.
-    floor: low && low.width > low.height ? low.top : window.innerHeight,
-  };
-}
 
 /**
  * What is chosen has a thin double line round it, light and dark, so it shows on any ground, and a few words under it. It lies over
@@ -49,14 +45,20 @@ export function Ring({
   const seams = useRef<HTMLDivElement>(null);
   const thing = chosen?.sort === 'thing' ? thingOf(page, chosen.id) : undefined;
   const band = chosen?.sort === 'band' ? chosen.id : thing?.band;
-  const loose =
-    Boolean(thing?.at) && page.bands.some((one) => one.id === band && one.way === 'free');
+  const way = page.bands.find((one) => one.id === band)?.way;
+  const inColumns = way === 'side' || way === 'grid';
+  const wide = useWide();
+  const loose = Boolean(thing?.at) && way === 'free';
 
   useLayoutEffect(() => {
     const root = stage.current;
     const node = ring.current;
     if (!root || !node || !chosen) return;
     let over = false;
+    // How much room its few words take, with some air: a first visit has a line under them.
+    const words = node.querySelector<HTMLElement>('[data-words]');
+    const room = (words?.offsetHeight ?? 50) + AIR;
+    node.style.setProperty('--words', `${room - 4}px`);
     const lay = () => {
       if (over) return;
       // Something still slides to its place: it is measured when it stands there.
@@ -91,8 +93,8 @@ export function Ring({
         ...root.querySelectorAll(`[data-thing]:not([data-thing="${chosen.id}"])`),
       ].map((one) => one.getBoundingClientRect());
       const covers = (from: number) =>
-        others.some((one) => one.height > 0 && one.top < from + WORDS && one.bottom > from);
-      freer = chosen.sort === 'thing' && covers(rect.bottom) && !covers(rect.top - WORDS);
+        others.some((one) => one.height > 0 && one.top < from + room && one.bottom > from);
+      freer = chosen.sort === 'thing' && covers(rect.bottom) && !covers(rect.top - room);
       side();
     };
     let freer = false;
@@ -102,9 +104,8 @@ export function Ring({
       const { bar, floor } = roomOf();
       node.toggleAttribute(
         'data-above',
-        (freer || rect.bottom + WORDS > floor) && rect.top - WORDS > bar,
+        (freer || rect.bottom + room > floor) && rect.top - room > bar,
       );
-      const words = node.querySelector<HTMLElement>('[role="toolbar"]');
       if (!words) return;
       // In the middle under the thing, but never off the screen, and beside the round plus where there is room for both.
       const wide = words.offsetWidth;
@@ -126,6 +127,8 @@ export function Ring({
       window.removeEventListener('scroll', side);
     };
   });
+
+  const line = useFirstLine(thing, desk.trying);
 
   // Its words go while a drawer is about this. When they are back, whoever works with keys goes on where they were.
   const hides = open?.what === 'change' || goesOn(open?.what);
@@ -183,66 +186,109 @@ export function Ring({
         data-loose={loose ? '' : undefined}
       >
         {loose && <Grips key={chosen.id} id={chosen.id} />}
+        {wide && !desk.trying && thing && inColumns && (
+          <Suspense>
+            <Edge key={thing.id} thing={thing} />
+          </Suspense>
+        )}
         {hides ? null : desk.trying ? (
-          <div className={styles.words} data-own="">
+          <div className={styles.words} data-own="" data-words="">
             <button type="button" onClick={() => desk.setTrying(false)}>
               {says.tried}
             </button>
           </div>
         ) : chosen.sort === 'thing' ? (
-          <div className={styles.words} data-own="" role="toolbar" aria-label={says.change}>
-            <button
-              type="button"
-              onClick={() => {
-                typing.current?.end(true);
-                setOpen({ what: 'change' });
-              }}
-            >
-              {says.change}
-            </button>
-            <button type="button" onClick={() => setOpen({ what: 'four' })}>
-              {says.four}
-            </button>
-            {thing && !thing.is.startsWith('own/') && (
-              <button type="button" onClick={() => desk.setTrying(true)}>
-                {says.tryIt}
+          <div className={styles.words} data-own="" data-words="">
+            <div role="toolbar" aria-label={says.change}>
+              <button
+                type="button"
+                onClick={() => {
+                  typing.current?.end(true);
+                  setOpen({ what: 'change' });
+                }}
+              >
+                {says.change}
               </button>
-            )}
-            <button type="button" onClick={() => setOpen({ what: 'more' })}>
-              {says.more}
-            </button>
+              <button type="button" onClick={() => setOpen({ what: 'four' })}>
+                {says.four}
+              </button>
+              {thing && !thing.is.startsWith('own/') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    forgetTip('try');
+                    desk.setTrying(true);
+                  }}
+                >
+                  {says.tryIt}
+                </button>
+              )}
+              <button type="button" onClick={() => setOpen({ what: 'more' })}>
+                {says.more}
+              </button>
+            </div>
+            {line && <p>{line}</p>}
           </div>
         ) : (
-          <div className={styles.words} data-own="" role="toolbar" aria-label={says.band.title}>
-            <button type="button" onClick={() => setOpen({ what: 'change' })}>
-              {says.change}
-            </button>
-            <IconButton
-              label={says.band.up}
-              icon={<Icon name="up" size={20} />}
-              disabled={at <= 0}
-              onClick={() => step(moveBand(page, chosen.id, -1), { glide: true })}
-            />
-            <IconButton
-              label={says.band.down}
-              icon={<Icon name="down" size={20} />}
-              disabled={at === bands.length - 1}
-              onClick={() => step(moveBand(page, chosen.id, 1), { glide: true })}
-            />
-            <button
-              type="button"
-              onClick={() => {
-                choose(null);
-                step(takeBandOff(page, chosen.id), { glide: true, undo: says.offed });
-              }}
-            >
-              {says.off}
-            </button>
+          <div className={styles.words} data-own="" data-words="">
+            <div role="toolbar" aria-label={says.band.title}>
+              <button type="button" onClick={() => setOpen({ what: 'change' })}>
+                {says.change}
+              </button>
+              <IconButton
+                label={says.band.up}
+                icon={<Icon name="up" size={20} />}
+                disabled={at <= 0}
+                onClick={() => step(moveBand(page, chosen.id, -1), { glide: true })}
+              />
+              <IconButton
+                label={says.band.down}
+                icon={<Icon name="down" size={20} />}
+                disabled={at === bands.length - 1}
+                onClick={() => step(moveBand(page, chosen.id, 1), { glide: true })}
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  choose(null);
+                  step(takeBandOff(page, chosen.id), { glide: true, undo: says.offed });
+                }}
+              >
+                {says.off}
+              </button>
+            </div>
           </div>
         )}
       </div>
     </>
   );
+}
+
+/** Whoever only passes by has not read it. */
+const READ = 1500;
+
+/**
+ * What a first visit is told about what is chosen: that an element can be woken, and later, with the next thing, that things are moved
+ * by holding them. One line at a time, and each only once.
+ */
+function useFirstLine(thing: Thing | undefined, trying: boolean): string | undefined {
+  const id = thing?.id;
+  const wakes = Boolean(thing) && !thing?.is.startsWith('own/');
+  // biome-ignore lint/correctness/useExhaustiveDependencies: it is chosen anew with every thing, and after the element was tried.
+  const tip = useMemo(
+    () => (id ? [wakes ? 'try' : '', 'move'].find((one) => one && !knowsTip(one)) : undefined),
+    [id, wakes, trying],
+  );
+  useEffect(() => {
+    if (!tip || trying) return;
+    const since = Date.now();
+    return () => {
+      if (Date.now() - since > READ) forgetTip(tip);
+    };
+  }, [tip, trying]);
+  if (!tip) return undefined;
+  if (tip === 'try') return says.first.wakes;
+  return byFinger() ? says.first.hold : says.first.drag;
 }
 
 /** A mouse has one finger: it pulls the corner to make a loose thing larger, and the arm above to turn it. */

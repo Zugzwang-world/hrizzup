@@ -27,6 +27,8 @@ export type Rec = {
   fill: Fields;
   look: Fields;
   starts: readonly string[];
+  /** An element's own file; our own things have none. */
+  front?: { file: string };
 };
 
 const own = ownRecords as unknown as Readonly<Record<string, Rec>>;

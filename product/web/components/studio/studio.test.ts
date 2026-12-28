@@ -4,9 +4,9 @@ import { describe, expect, it } from 'vitest';
 import { copy, copyBand, lie, make, nudge, put, stack, takeOff, toRoom } from './acts.ts';
 import { trim } from './draw.tsx';
 import { fromText } from './incoming.ts';
-import { asLink } from './links.ts';
+import { asLink, asRead, leadsTo } from './links.ts';
 import { comesDown, grown, placeLoose } from './loose.ts';
-import { asWord } from './rooms.tsx';
+import { addressFor } from './publish/address.tsx';
 import { readRow, readRows } from './rows.ts';
 import { alsoIn, sourceOf } from './source.ts';
 import { type MeasuredBand, spotAt } from './spots.ts';
@@ -99,6 +99,21 @@ describe('an address as somebody types it', () => {
   ])('%s', (typed, to) => {
     expect(asLink(typed)).toBe(to);
   });
+});
+
+it('lets a button follow the page’s own number and mail address, and no other', () => {
+  const facts = { phone: '+31 (0)6 1234-5678', mail: 'me@example.com' };
+  const kept = (text: string) => leadsTo(asLink(text) ?? '', facts);
+  expect(kept('+310612345678')).toEqual({ $from: 'facts/phone', as: 'link' });
+  expect(kept('me@example.com')).toEqual({ $from: 'facts/mail', as: 'link' });
+  expect(kept('+31 6 999 999')).toBe('tel:+316999999');
+  expect(leadsTo('mailto:me@example.com', {})).toBe('mailto:me@example.com');
+  expect(leadsTo('', facts)).toBe('');
+  expect(['tel:+316999999', 'mailto:me@example.com', 'https://example.com/'].map(asRead)).toEqual([
+    '+316999999',
+    'me@example.com',
+    'https://example.com/',
+  ]);
 });
 
 describe('what somebody pastes', () => {
@@ -240,10 +255,12 @@ describe('loose things', () => {
   });
 });
 
-it('makes the word in an address from a name', () => {
-  expect(asWord('Où on mange!')).toBe('ou-on-mange');
-  expect(asWord('  Straße & Töne  ')).toBe('stra-e-tone');
-  expect(asWord('東京')).toBe('');
+it('offers an address made from a name', () => {
+  expect(addressFor('Où on mange!')).toBe('ou_on_mange');
+  expect(addressFor('  Straße & Töne  ')).toBe('stra_e_tone');
+  expect(addressFor('Anna-Lena Böhm-Vandenberghe, potter')).toBe('anna_lena_bohm_vandenberghe_po');
+  expect(addressFor('東京')).toBe('');
+  expect(addressFor('Jo')).toBe('');
 });
 
 it('keeps a drawing without the empty sheet round it', () => {
