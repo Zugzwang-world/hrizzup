@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { apply, clean } from './apply.ts';
+import { become } from './become.ts';
 import { emptyPage } from './empty.ts';
 import { textOf } from './json.ts';
 import { valueAt } from './path.ts';
@@ -83,6 +84,19 @@ describe('10,000 random changes', () => {
       }
       const once = tried(start, ops);
       expect(JSON.stringify(once.page)).toBe(JSON.stringify(page));
+    }
+  });
+});
+
+describe('becoming another page', () => {
+  it('works between any two pages, and back', () => {
+    const r = random(3);
+    for (let i = 0; i < 200; i++) {
+      const [from, to] = [randomPage(r), randomPage(r)];
+      const { page, left } = tried(from, become(from, to));
+      expect(left).toEqual([]);
+      expect(JSON.stringify(page)).toBe(JSON.stringify(to));
+      expect(become(to, to)).toEqual([]);
     }
   });
 });

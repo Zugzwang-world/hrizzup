@@ -1,5 +1,6 @@
 export { type Answers, answersSchema, type Facets, facetsSchema } from './answers.ts';
 export { type Applied, apply, clean } from './apply.ts';
+export { become } from './become.ts';
 export { emptyPage, PLAIN_LOOK } from './empty.ts';
 export {
   type Fit,

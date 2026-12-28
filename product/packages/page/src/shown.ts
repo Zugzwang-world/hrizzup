@@ -146,11 +146,13 @@ function without(thing: Thing, gone: ReadonlySet<string>): Thing {
 
 /** The lists shown things are still filled from: one copy for each different part of a list that somebody shows. */
 class ListsOf {
+  private readonly page: Page;
+  private readonly hide: ReadonlySet<string>;
   private readonly used = new Map<string, List>();
-  constructor(
-    private readonly page: Page,
-    private readonly hide: ReadonlySet<string>,
-  ) {}
+  constructor(page: Page, hide: ReadonlySet<string>) {
+    this.page = page;
+    this.hide = hide;
+  }
 
   use(from: From, items: ReadonlySet<string>): Json | undefined {
     const id = partsOf(from.$from)[1];
