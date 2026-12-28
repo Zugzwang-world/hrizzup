@@ -49,7 +49,8 @@ export type Standing = { id: string; name: string; version: Version; link: LinkR
 
 export type FileRow = {
   id: string;
-  sort: FileFacts['sort'];
+  /** `doc`: a long text of an element, which is no picture or sound and has no facts. */
+  sort: FileFacts['sort'] | 'doc';
   state: 'coming' | 'here';
   /** What the browser said it weighs, until it is here and has been weighed. */
   bytes: number;

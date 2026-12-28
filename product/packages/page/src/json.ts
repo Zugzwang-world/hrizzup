@@ -9,6 +9,7 @@ export const isObject = (value: unknown): value is JsonObject =>
 const DEEPEST = 24;
 /** Not text the database can keep: a zero character, or half of a two-part one. */
 const BROKEN_TEXT = /[\0\p{Surrogate}]/u;
+const ALL_BROKEN = new RegExp(BROKEN_TEXT, 'gu');
 
 /** Whether a value is plain data a page can hold: finite numbers, whole text, no `__proto__`, not too deep. */
 export function isJson(value: unknown, deep = 0): value is Json {
@@ -24,7 +25,15 @@ export function isJson(value: unknown, deep = 0): value is Json {
 
 /** At most so many letters of a text, without a zero character or half of a two-part one: a cut can fall through an emoji. */
 export const cut = (text: string, most: number): string =>
-  text.slice(0, most).replaceAll(new RegExp(BROKEN_TEXT, 'gu'), '');
+  text.slice(0, most).replaceAll(ALL_BROKEN, '');
+
+/** A copy with every text in it mended the same way, for what a person typed or pasted. */
+export function mended<T>(value: T): T {
+  if (typeof value === 'string') return cut(value, value.length) as T;
+  if (Array.isArray(value)) return value.map(mended) as T;
+  if (!isObject(value)) return value;
+  return Object.fromEntries(Object.entries(value).map(([key, one]) => [key, mended(one)])) as T;
+}
 
 /**
  * A copy with every object's keys in one order, so the same page is the same text wherever it was put together: in a phone, on the

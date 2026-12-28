@@ -237,6 +237,39 @@ describe('back and forth', () => {
     expect(textOf(phone.page)).toBe(textOf(laptop.page));
   });
 
+  it('waits for its page when only what was not sent is on this phone', async () => {
+    const { browser, id } = await started(page());
+    const box = memoryBox();
+    const ref = `s_${'x'.repeat(16)}`;
+    await box.add(id, {
+      ref,
+      says: 'Name',
+      ops: [{ do: 'set', at: 'name', to: 'Ada L' }],
+      order: 1,
+    });
+    const call = (async () => ({ ok: false, why: 'busy', says: 'Many changes at once.' })) as never;
+    let timers = 0;
+    let back = () => {};
+    const later = () => {
+      timers++;
+      return () => undefined;
+    };
+    const onBack = (fn: () => void) => {
+      back = fn;
+      return () => undefined;
+    };
+    const draft = openDraft(id, { call, box, later, onBack, isHidden: () => false });
+    await expect(draft.ready).rejects.toThrow('Many changes at once.');
+    back();
+    // Only the question for news, never a sending with nothing under it.
+    expect(timers).toBe(1);
+    draft.close();
+    const next = open(browser, id, box);
+    await next.ready;
+    await next.sync();
+    expect(good(await browser.call('page.get', { id })).page.name).toBe('Ada L');
+  });
+
   it('goes on after the server was busy for a moment', async () => {
     const { browser, id } = await started(page());
     const box = memoryBox();

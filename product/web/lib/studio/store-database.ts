@@ -192,7 +192,7 @@ const fileOf = (id: string, { sort, state, bytes, ...facts }: FileAnswer): FileR
   sort,
   state,
   bytes,
-  facts: state === 'here' ? { ...facts, id, sort, bytes } : null,
+  facts: state === 'here' && sort !== 'doc' ? { ...facts, id, sort, bytes } : null,
 });
 const rowsOf = (files: FilesAnswer): FileRows =>
   Object.fromEntries(Object.entries(files).map(([id, file]) => [id, fileOf(id, file)]));

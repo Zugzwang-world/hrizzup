@@ -5,6 +5,7 @@ import {
   fit as check,
   clean,
   docId,
+  docsOf,
   fileFactsSchema,
   fileId,
   filesOf,
@@ -13,6 +14,7 @@ import {
   type Link,
   linkId,
   linkSchema,
+  mended,
   newCode,
   newId,
   type Page,
@@ -194,18 +196,21 @@ export const a = {
     }),
     out: z.object({ id, rev: z.number(), page: pageSchema }),
     async run(context, { page, answers = null, sort = 'mine' }) {
-      const start = clean(page);
+      const start = clean(mended(page));
       const me = { ...context.me, secret: context.own() };
       const known = await context.store.files.known(me, [
-        ...new Set([...filesOf(start), ...(answers?.files ?? [])]),
+        ...new Set([...filesOf(start), ...docsOf(start), ...(answers?.files ?? [])]),
       ]);
       const stop = check(start, context.shelf, { files: { has: (one) => one in known } }).find(
         (one) => one.stop,
       );
       if (stop) throw new Refusal(stop.code as Why, stop.says);
+      if (docsOf(start).some((one) => !(one in known))) {
+        throw new Refusal('gone', 'A long text on this page is gone.');
+      }
       // What they gave on the way in and stands nowhere yet is this page's too.
       const files = (answers?.files ?? []).filter((one) => one in known);
-      const row = { id: newId('page'), page: start, started: answers, sort, files };
+      const row = { id: newId('page'), page: start, started: mended(answers), sort, files };
       await context.store.pages.start(me, row);
       return { id: row.id, rev: 0, page: start };
     },
@@ -371,7 +376,7 @@ export const a = {
     async run({ store, me, files: shelf }, input) {
       if (!shelf) throw isNotHere();
       const row = (await store.files.known(me, [input.file]))[input.file];
-      if (!row) throw new Refusal('gone', 'This file is gone.');
+      if (!row || row.sort === 'doc') throw new Refusal('gone', 'This file is gone.');
       if (row.facts) return { file: row.facts };
       const facts = await look(shelf, row.id, row.sort);
       const at = { id: row.id, page: input.id };

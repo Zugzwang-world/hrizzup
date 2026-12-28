@@ -7,6 +7,7 @@ import {
   LIMITS,
   lastGesture,
   lastUndo,
+  mended,
   newId,
   type Op,
   type Page,
@@ -253,7 +254,8 @@ export function openDraft(id: string, tools: Partial<Tools> = {}): Draft {
   }
 
   function sendIn(ms: number) {
-    if (sending || isLost || isClosed) return;
+    // Without a page there is nothing to send on: `fetchPage` comes first, and starts this.
+    if (!base || sending || isLost || isClosed) return;
     if (stopSend && ms > 0) return;
     stopSend?.();
     stopSend = use.later(() => {
@@ -451,7 +453,10 @@ export function openDraft(id: string, tools: Partial<Tools> = {}): Draft {
     },
     do(ops, says, { of, now = false, by = HAND } = {}) {
       const line = cut(says, LIMITS.says);
-      return put({ ref: newId('step'), says: line, ops, by, ...(of ? { of } : {}) }, now);
+      return put(
+        { ref: newId('step'), says: line, ops: mended(ops), by, ...(of ? { of } : {}) },
+        now,
+      );
     },
     undo(ref) {
       const all = steps();

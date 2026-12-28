@@ -15,7 +15,17 @@ export {
 } from './fit.ts';
 export { chosen, lastGesture, lastUndo, standing, type Taken, takeBack } from './history.ts';
 export { type IdKind, newCode, newId } from './ids.ts';
-export { bytesOf, cut, isJson, isObject, type JsonObject, same, sorted, textOf } from './json.ts';
+export {
+  bytesOf,
+  cut,
+  isJson,
+  isObject,
+  type JsonObject,
+  mended,
+  same,
+  sorted,
+  textOf,
+} from './json.ts';
 export { isCore, isOwn, LIMITS, OWN, type Own, SHEET } from './limits.ts';
 export { ownRecords, SHOWN_FACTS, type ShownFact } from './own.ts';
 export { hasIds, partsOf, pathOf, placeIn, valueAt } from './path.ts';

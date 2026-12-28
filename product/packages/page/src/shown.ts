@@ -199,7 +199,7 @@ function idsIn(value: unknown, sort: RegExp): string[] {
     if (typeof one === 'string') {
       if (sort.test(one)) found.add(one);
     } else if (Array.isArray(one)) one.forEach(walk);
-    else if (isObject(one)) Object.values(one).forEach(walk);
+    else if (isObject(one)) Object.entries(one).flat().forEach(walk);
   };
   walk(value);
   return [...found].sort();

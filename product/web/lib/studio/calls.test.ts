@@ -378,6 +378,20 @@ describe('steps', () => {
     expect([answer.rev, answer.page?.name]).toEqual([1, 'Ada L']);
   });
 
+  it('begins with words somebody pasted half of an emoji into', async () => {
+    const { call } = browserOn(studio.set);
+    const page = start();
+    page.name = 'Ada \ud83c';
+    const answers = { kind: 'person', name: 'Ada\0', for: [], loves: ['b\udf3bees'] } as const;
+    const told = { ...answers, for: [], loves: [...answers.loves], told: {}, files: [] };
+    const begun = good(await call('page.start', { page, answers: told }));
+    expect(begun.page.name).toBe('Ada ');
+    expect(good(await call('page.get', { id: begun.id })).page.name).toBe('Ada ');
+    const lost = { ...thing('t_third000', 'Hello'), fill: { more: `d_${'x'.repeat(16)}` } };
+    const without = { ...start(), things: [lost] };
+    expect(await no(call('page.start', { page: without }))).toBe('gone');
+  });
+
   it('writes the rest when some of a long sending were there already', async () => {
     const { call, id } = await begun();
     const steps = Array.from({ length: 230 }, (_, i) =>
@@ -441,6 +455,10 @@ describe('files and long texts', () => {
       const body = { b: [1, { z: 'long', a: 'text' }], a: null };
       const { doc } = good(await call('docs.add', { id, body }));
       expect(good(await call('docs.get', { doc })).body).toEqual(body);
+      const set: Op = { do: 'set', at: 'things/t_first000/fill/more', to: doc };
+      expect(good(await call('steps.add', { id, base: 0, steps: [step([set])] })).refused).toEqual(
+        [],
+      );
       const visitor = browserOn(studio.set);
       expect(await no(visitor.call('docs.get', { doc }))).toBe('gone');
       expect(await no(call('docs.add', { id, body: 'x'.repeat(LIMITS.docBytes) }))).toBe('full');

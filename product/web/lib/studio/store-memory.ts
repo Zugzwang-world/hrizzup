@@ -1,6 +1,7 @@
 import { mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
+  bytesOf,
   docsOf,
   type FileFacts,
   type Files,
@@ -116,7 +117,18 @@ export function memoryStore(folder: string): Store {
     const sent = [...waiting.values()].filter(
       (one) => me.secret !== null && one.secret === me.secret,
     );
-    const files = [...mine.flatMap((kept) => kept.files), ...sent.map((one) => one.file)];
+    const docs = mine.flatMap((kept) =>
+      kept.docs.map(
+        ({ id, body }): FileRow => ({
+          id,
+          sort: 'doc',
+          state: 'here',
+          bytes: bytesOf(body),
+          facts: null,
+        }),
+      ),
+    );
+    const files = [...mine.flatMap((kept) => kept.files), ...sent.map((one) => one.file), ...docs];
     return Object.fromEntries(
       files.filter((file) => ids.includes(file.id)).map((file) => [file.id, file]),
     );
