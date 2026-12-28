@@ -1,6 +1,6 @@
 [
   ["font/alfa-slab-one.woff2", 19052, "48a110c7fda81f9921a6437e1a813dcea56df5a9f52f778c7b2f2151e36e4f2c"],
-  ["index.html", 46689, "27251a1410e5fcb49ce079a75d5840de95f9b18f994bd1ac81609faec2460d14"],
+  ["index.html", 46685, "95f34f8e6367394d8e44c5ff529d0570659321c53f18e0a2bea4fdb9cf97ceee"],
   ["pic/card.webp", 3716, "3ffd2c12c9b5c798bafccc928d8e50f6b314ace6a856631edcc7a65b8c9ee54f"],
   ["pic/clock.webp", 7768, "2b829016b4ac361b4bd4ababd8d9be502bf96c509669e3eeb3f6e86099c90a80"],
   ["pic/corner.webp", 4530, "376e8b5c14d0d2a721027aa8ed2a264a9887825925fb16f1c013035aaff25ef7"],
@@ -22,10 +22,13 @@
   ["pic/sign-back.webp", 16740, "75d1f8403dd98ef9ec6e1f07a0f3ebb4c43afec89c3114424a58ea0bf06a66cf"],
   ["pic/sign.webp", 24594, "53e00ac3e4a2273106d36ded201bf4b4a277b3d8d0bbe3ceecec793f5e86cb12"],
   ["pic/slip.webp", 8416, "dee13d00d19f0e0a26bbb35569e571998da1791889cc8b2c72e27f156768c2c5"],
-  ["pic/sticker.webp", 3184, "9ed411e39523f6334965cbdc9c377f81639ced06e3e7b7b61d1effe8ba8f1593"],
   ["pic/street.webp", 4270, "a381c7e8b2af4832d3b1ffb5eb8548d8889837445dcfc0053ee9c3a933b0fc1a"],
   ["pic/tape-a.webp", 1548, "1f2c0bbf8989b08ccc0e6fadc9139fe46446112358212d31e760a24311c47c08"],
   ["pic/tape-b.webp", 1582, "8aa596023c389c0c4808c49bba4c52e06b694b57c08c27ca7a2283707276931f"],
   ["pic/tencard.webp", 3666, "4be8ed50b889b370c654908fca8b68ac89e77a7bded70ccc9da5180fe9235b07"],
-  ["snd/next.mp3", 17716, "8ee7bf954422be31ffc8d67b0e1a3046be27492e1b6860c2304d5172be947cf1"]
+  ["snd/next.mp3", 17716, "8ee7bf954422be31ffc8d67b0e1a3046be27492e1b6860c2304d5172be947cf1"],
+  ["still-big.webp", 238676, "ea2aefbb8cbfa27269b372604cda66c5162c01f25084032482d7bba846344ce8"],
+  ["still-narrow.avif", 32275, "344bbc2c189d693e53260e7a9af92ada1079dcc2d5e6d4f18cc03bfc5fe40d96"],
+  ["still-small.avif", 26299, "0e0a776fdbf80a72d81dfc6adb46ae07eaa283502441b655b3b646c7b391b30c"],
+  ["still-wide.avif", 61084, "2743d36c26d3a171ec43c015524724e85ae3246fec1c596ed91218f27cc8e784"]
 ]

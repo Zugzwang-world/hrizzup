@@ -42,13 +42,18 @@
  "size": {
   "narrow": 0.48,
   "wide": 1.778,
-  "turn": 600,
+  "turn": 820,
   "half": true
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -241,6 +246,9 @@
    "as": "days",
    "to": "days",
    "takes": "list",
+   "sorts": [
+    "days"
+   ],
    "least": 1,
    "most": 30,
    "needs": [
@@ -254,9 +262,6 @@
      "of": "when",
      "as": "time"
     }
-   },
-   "set": {
-    "come": true
    },
    "vary": {
     "how": [
@@ -282,5 +287,5 @@
   "a pollen map of who is free to walk the dog"
  ],
  "why": "",
- "bytes": 630600
+ "bytes": 761991
 }

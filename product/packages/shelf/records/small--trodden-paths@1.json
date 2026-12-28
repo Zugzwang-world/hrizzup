@@ -39,12 +39,17 @@
  "size": {
   "narrow": 0.467,
   "wide": 1.778,
-  "turn": 620
+  "turn": 820
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "pages": {
    "kind": "list",
@@ -73,11 +78,6 @@
       "kind": "text",
       "label": "When?",
       "max": 20
-     },
-     "price": {
-      "kind": "text",
-      "label": "What does it cost?",
-      "max": 12
      },
      "house": {
       "kind": "choice",
@@ -212,15 +212,13 @@
     "name": "name",
     "say": "note",
     "when": "when",
-    "price": "price",
     "to": "link",
     "off": "off"
    },
    "long": {
     "name": 44,
     "say": 44,
-    "when": 20,
-    "price": 12
+    "when": 20
    }
   },
   {
@@ -255,5 +253,5 @@
   "a meadow in June: every page a beehive, and the flattened grass shows where people went to look"
  ],
  "why": "",
- "bytes": 768897
+ "bytes": 886411
 }

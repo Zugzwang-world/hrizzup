@@ -43,9 +43,18 @@
   "page": true
  },
  "front": {
-  "file": "index.html"
+  "file": "index.html",
+  "tall": {
+   "phone": 725,
+   "laptop": 665
+  }
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -250,6 +259,10 @@
    "as": "list",
    "to": "walls",
    "takes": "list",
+   "sorts": [
+    "places",
+    "works"
+   ],
    "least": 1,
    "most": 48,
    "map": {
@@ -299,5 +312,5 @@
   "one garden plan line with the trees a family planted, each with when it was last seen in blossom"
  ],
  "why": "",
- "bytes": 829099
+ "bytes": 914206
 }

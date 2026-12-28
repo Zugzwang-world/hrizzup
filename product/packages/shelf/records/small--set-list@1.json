@@ -42,13 +42,18 @@
  "size": {
   "narrow": 0.4,
   "wide": 1.74,
-  "turn": 560,
+  "turn": 720,
   "least": 320
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "people": {
    "kind": "list",
@@ -331,6 +336,9 @@
    "as": "songs",
    "to": "songs",
    "takes": "list",
+   "sorts": [
+    "songs"
+   ],
    "least": 1,
    "most": 14,
    "map": {
@@ -359,5 +367,5 @@
   "a baker's order of ovens through the night, written over by the early and the late shift"
  ],
  "why": "",
- "bytes": 467544
+ "bytes": 569942
 }

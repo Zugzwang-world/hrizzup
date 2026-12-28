@@ -1,6 +1,6 @@
 [
   ["font/courier-prime.woff2", 18640, "f09844e1f4fe9e67df2cc77474519e68756d559b4648278b9dd4f03c8ac9c31f"],
-  ["index.html", 40088, "ff3bda68c909bdf10ee7c05ab56f1136a65dc13aa5c79036e89807912ca341c4"],
+  ["index.html", 40467, "ae43624c801f2850a864ef16bab999ed4e328e10041549e0348dfd965889d8d5"],
   ["pic/bag.webp", 14590, "56813cd9beac83d4d2d7ad19aa295aeeb24640d7123aa57556a20044bc5c9201"],
   ["pic/brick.webp", 37026, "b8a257df80a792ad349edcce231fe9d2caa7d880132abcdfcc2dd260f1a9dea6"],
   ["pic/chain.webp", 6724, "b2ee1cb789b10670eb6f69d82cae60cc0e03c7b417ee9e96f51d31cd9ac30824"],
@@ -19,5 +19,9 @@
   ["pic/roll.webp", 4820, "5058121e0fe7dc48ec058b12d5a867eb13c2c5f695839171480bdfb5874e9bf4"],
   ["pic/torn.webp", 1532, "33d006e78c896f088b0d627c9d9fa8ce618e2a0f82181fcce442fdb1814acebf"],
   ["pic/wall.webp", 23392, "3803c4eae3d1c6157ee8506c40795aa3649cc8659dbec8860ca4a69b6b148e59"],
-  ["snd/pencil.mp3", 17712, "be4949358a7dc8009fe5b1d35ce2f6a6c3f2a6047388bf4852a2a91e3c6fa71e"]
+  ["snd/pencil.mp3", 17712, "be4949358a7dc8009fe5b1d35ce2f6a6c3f2a6047388bf4852a2a91e3c6fa71e"],
+  ["still-big.webp", 183490, "1ba1ed84e9a188e346bfb76571b763fa8fa44a61281b776c30a60f5387c1eeb0"],
+  ["still-narrow.avif", 28196, "c397fcf8d80e11fbe64e0264c7140a130557031aec7350a096bf132cda0e0243"],
+  ["still-small.avif", 24440, "22a42387e3619231d23c777eb1aff7e664d404a012d71d9b0d1673dce933f521"],
+  ["still-wide.avif", 62046, "6a1ce372ec2ef397a62c83fe2433d13b32307db39a0dcc5fb58d7ecc9969dea4"]
 ]

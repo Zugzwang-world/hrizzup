@@ -1,7 +1,7 @@
 [
   ["font/oswald.woff2", 12248, "e902b779e43944c300cf8ae5e4a1affa68cb8a823fd263dd2f479c4cdfbd213c"],
   ["font/stardos-stencil.woff2", 14840, "acd6af2d2220803cd0647b4e04488521b8725a548c76ba514e7e9d8991c00a67"],
-  ["index.html", 40699, "6d50f61e454f1dae264cfc5f08c44aefa4d08cf6ac82e548799023dc221c760e"],
+  ["index.html", 42224, "06e2a630f3a330c8ae5a4b524b01c9815cb02279b0138a7c9bc7bdd808431077"],
   ["pic/bars-green.webp", 28626, "fcd497d55a350cf829809cab40e2687eabaffb5c93f1b3a61c7de84348a54b09"],
   ["pic/bars.webp", 34268, "f91c83ee59545ee9ef2ef2faf657904e496f7a3ad5efbbe495cd564bc46ec403"],
   ["pic/bluewall.webp", 11112, "6308279a1074d3e2a77259ada36f10c16d5d67fa19a99e61a59f66fa5db81282"],
@@ -39,5 +39,9 @@
   ["pic/wall.webp", 63140, "b2606b9e557c4e697ee6f8ad44dcbef860be1b94ca4b37d4f848055b0cb9bcb0"],
   ["snd/motor.mp3", 22071, "8c5e7605b553005fa01201aeac2509afbae05a9754a5761e03b8936b7633723d"],
   ["snd/rattle.mp3", 9199, "4b99a59127ef8766465094eee373d7deedc9c47ad6f5f6e90a7bea79db456b9e"],
-  ["snd/squeak.mp3", 10575, "9a69355b444e2f2979e1dd5d447a21d656bb85f086c693611d60afe0d58ade37"]
+  ["snd/squeak.mp3", 10575, "9a69355b444e2f2979e1dd5d447a21d656bb85f086c693611d60afe0d58ade37"],
+  ["still-big.webp", 643406, "842c01f40251bdee477a03455b2a01ad2dcced7edd81551b897bb5f19d9d8ddd"],
+  ["still-narrow.avif", 42000, "07d8e8defa13dd661d80afe37c439e9d9a8a7960368f1d7a205ceb87556b59e5"],
+  ["still-small.avif", 23989, "bac4c048c84f62d41de686620fd35c78d34f76e5aace71a4ed20bcd6238c312e"],
+  ["still-wide.avif", 68045, "1d263256999461231e7d2f44eac22f90cf47a0b4fe6854d3fcbabfff985fe67c"]
 ]

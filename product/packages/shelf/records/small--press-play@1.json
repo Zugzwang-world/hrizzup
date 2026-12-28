@@ -39,14 +39,19 @@
  "does": "Press play and watch, or jump to a chapter",
  "remix": "all",
  "size": {
-  "narrow": 0.4667,
+  "narrow": 0.5385,
   "wide": 1.778,
   "turn": 640
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "lang": {
    "kind": "text",
@@ -350,5 +355,5 @@
   "a slide projector that shows the film one slide to a press"
  ],
  "why": "",
- "bytes": 526180
+ "bytes": 605555
 }

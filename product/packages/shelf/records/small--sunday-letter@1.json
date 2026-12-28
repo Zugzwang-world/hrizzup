@@ -47,7 +47,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "every": {
    "kind": "choice",
@@ -284,13 +289,15 @@
    "as": "letters",
    "to": "letters",
    "takes": "list",
+   "needs": [
+    "note"
+   ],
    "least": 1,
    "most": 60,
    "map": {
     "title": "name",
     "text": "note",
     "when": "when",
-    "foot": "price",
     "glued": "picture"
    },
    "set": {
@@ -306,8 +313,7 @@
    "long": {
     "title": 44,
     "text": 900,
-    "when": 20,
-    "foot": 20
+    "when": 20
    }
   }
  ],
@@ -321,5 +327,5 @@
   "recipe cards in a tin: take the top one home, clip your own behind it"
  ],
  "why": "",
- "bytes": 786534
+ "bytes": 902352
 }

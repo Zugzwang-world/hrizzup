@@ -46,7 +46,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "currency": {
    "kind": "text",
@@ -174,7 +179,7 @@
       "kind": "text",
       "label": "What is it?",
       "need": true,
-      "max": 16
+      "max": 26
      },
      "line": {
       "kind": "text",
@@ -235,7 +240,7 @@
     "title": "name"
    },
    "long": {
-    "what": 16,
+    "what": 30,
     "title": 30
    }
   },
@@ -256,7 +261,7 @@
     "price": "price"
    },
    "long": {
-    "what": 16,
+    "what": 30,
     "title": 30,
     "line": 50,
     "price": 10
@@ -272,5 +277,5 @@
   "A school blackboard under a cloud of chalk that a wet sponge takes away, showing what was learned that day."
  ],
  "why": "",
- "bytes": 1619931
+ "bytes": 1739809
 }

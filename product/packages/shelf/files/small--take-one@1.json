@@ -3,7 +3,7 @@
   ["font/eb-garamond.woff2", 23820, "912929dba0faab5e151849ea5e988adba3080ad6d2bcc4dbff27aa427896498d"],
   ["font/garamond-italic.woff2", 25388, "fc5851c4466e73bec048bb62d65f8abadf70d602816687e6d364214e35fa8abb"],
   ["font/oswald.woff2", 12704, "541b12882301dc44b73eaaed9e230709df1d299379c3594695870fc2f9e3ff0a"],
-  ["index.html", 49809, "8c1fda19555d2de9a71d97af0511097a5936e2fea0089a1dd62879cc8fa13421"],
+  ["index.html", 48999, "85ce59a4b25412a1258f0a7fe72f43e389d7546b02cd303b456edf159f3f45dd"],
   ["pic/anchor.webp", 13464, "1e262bc366536eefa24365cc1b2c69f85fbe3c6dd96b47b2af8c71d99dd6c903"],
   ["pic/canary.webp", 8896, "f54a14b95490b2a5278f09da758531c5ac4dbfe73dbf51be648ed7df3c0e8f74"],
   ["pic/clip.webp", 10384, "6bc1c00d2fed4990e71463d57f5eed062ebb0f90f926fdc5949abf7d28bb7332"],
@@ -29,5 +29,9 @@
   ["pic/tray-front.webp", 11448, "d7c1d74c474ce6485bb1eaa0583367f45dc1ad741e77cce7e331d807878ab16c"],
   ["pic/tray-shade.webp", 3070, "e522ef64abf23f568122a8b162b7b5179ed27ec8c2b7107532ce351ebc9d2150"],
   ["pic/tray.webp", 13530, "aff6d64b4cb40d7292424da90ce5192f78157328972fea451d7d8c2448f0d00d"],
-  ["pic/whistle.webp", 8780, "aaad979626ea90290b0201890c70362bdb3f818a351de1709e9e7723e076a640"]
+  ["pic/whistle.webp", 8780, "aaad979626ea90290b0201890c70362bdb3f818a351de1709e9e7723e076a640"],
+  ["still-big.webp", 309362, "3ebbba0cc6ce59514049538c91b6a58ddaf6f131d6776e115ba60e97e9e248f9"],
+  ["still-narrow.avif", 41065, "a4ab0aa4e54eabd12cb8f4c78a68e179678ef649aa7ebf689e4e6f8e97b717ce"],
+  ["still-small.avif", 44846, "48b5c5cdaef31954955906864aee83e0e2818203a8b9d293abf4b141cf4f136e"],
+  ["still-wide.avif", 79488, "ffa7f0f0fd16eb213a87785cbffe7941c397d6c9fe0845d25ec6c5c8f752aac6"]
 ]

@@ -42,12 +42,17 @@
  "size": {
   "narrow": 0.4667,
   "wide": 1.778,
-  "turn": 640
+  "turn": 720
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -190,7 +195,7 @@
      },
      "price": {
       "kind": "text",
-      "label": "What does it cost, if it isn't free?",
+      "label": "What does it cost, if it costs anything?",
       "max": 14
      },
      "about": {
@@ -338,7 +343,13 @@
     "title": 70,
     "sentence": 90,
     "paper": 24
-   }
+   },
+   "sorts": [
+    "works",
+    "words",
+    "places",
+    "songs"
+   ]
   },
   {
    "as": "spike",
@@ -357,7 +368,11 @@
    "long": {
     "title": 60,
     "price": 14
-   }
+   },
+   "sorts": [
+    "wanted",
+    "words"
+   ]
   }
  ],
  "adds": [
@@ -370,5 +385,5 @@
   "an architect's drawing chest: built houses on top, the unbuilt ones in the drawers"
  ],
  "why": "",
- "bytes": 510255
+ "bytes": 617043
 }

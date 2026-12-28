@@ -42,12 +42,17 @@
  "size": {
   "narrow": 0.5,
   "wide": 1.778,
-  "turn": 560
+  "turn": 720
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -97,7 +102,7 @@
       "kind": "text",
       "label": "The name on the dial",
       "need": true,
-      "max": 20
+      "max": 24
      },
      "place": {
       "kind": "text",
@@ -200,7 +205,7 @@
    "to": "stations",
    "takes": "list",
    "least": 1,
-   "most": 12,
+   "most": 10,
    "needs": [
     "sound"
    ],
@@ -211,7 +216,7 @@
     "file": "sound"
    },
    "long": {
-    "name": 20,
+    "name": 24,
     "hears": 70,
     "place": 28
    }
@@ -231,5 +236,5 @@
   "a hallway of doorbells, each rings into one friend's flat"
  ],
  "why": "",
- "bytes": 1310902
+ "bytes": 1408159
 }

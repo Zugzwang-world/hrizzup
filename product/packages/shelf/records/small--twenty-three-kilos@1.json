@@ -41,14 +41,19 @@
  "remix": "all",
  "size": {
   "narrow": 0.48,
-  "wide": 1.778,
-  "turn": 600,
+  "wide": 1.458,
+  "turn": 720,
   "half": true
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -81,7 +86,7 @@
    "fields": {
     "limit": {
      "kind": "number",
-     "ask": "How many kilos may it weigh? Or how many things fit?",
+     "ask": "How many kilos may it weigh?",
      "min": 1,
      "max": 200
     },
@@ -201,6 +206,9 @@
    "as": "photos",
    "to": "things",
    "takes": "pictures",
+   "needs": [
+    "name"
+   ],
    "least": 2,
    "most": 24,
    "map": {
@@ -219,5 +227,5 @@
   "a box of ingredients for one cake: what goes in, what is left out, and why"
  ],
  "why": "",
- "bytes": 810082
+ "bytes": 927357
 }

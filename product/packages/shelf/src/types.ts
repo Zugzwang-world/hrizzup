@@ -135,13 +135,16 @@ export type Recipe = {
   readonly long?: { readonly [field: string]: number };
 };
 
+/** The widths at which an element may turn from its narrow shape to its wide one. The frame's styles have a rule for each. */
+export const TURNS = [480, 540, 560, 600, 620, 640, 700, 720, 760, 820, 960] as const;
+
 export type Size = {
   /** Narrower than this it can't be read. */
   readonly least?: number;
   /** Width divided by height of its box, below and from `turn` pixels of width. Core elements say their height themselves. */
   readonly narrow?: number;
   readonly wide?: number;
-  readonly turn?: 480 | 560 | 640 | 720 | 820 | 960;
+  readonly turn?: (typeof TURNS)[number];
   /** Wider than this it stays as wide. */
   readonly most?: number;
   /** It is a page by itself and says how tall it is. */
@@ -244,4 +247,10 @@ export type Card = Pick<
   readonly pours: readonly string[];
   /** How a person's list goes in, as far as choosing needs it. Left out when no list does. */
   readonly lists?: readonly Pick<Recipe, 'as' | 'to' | 'least' | 'most' | 'needs' | 'sorts'>[];
+  /** The same for several of a person's photographs, which have no names yet when they come in. */
+  readonly pictures?: readonly Pick<Recipe, 'as' | 'to' | 'least' | 'most' | 'needs'>[];
+  /** It looks finished with nothing of theirs in it. */
+  readonly whole?: true;
+  /** It has a sign for the owner's name, for so many letters. */
+  readonly sign?: number;
 };

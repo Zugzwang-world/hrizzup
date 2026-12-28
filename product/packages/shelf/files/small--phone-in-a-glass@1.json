@@ -1,7 +1,7 @@
 [
   ["font/screen.woff2", 17208, "d64ba838ef5472bba248620ec4fd8b5aa7cf0db2908e0bb230600caf279ba7bc"],
   ["font/screenb.woff2", 17524, "140e2bd25a7315c8a062508391426b0d8c3297400c947b8d847be28f73a199f0"],
-  ["index.html", 44034, "be17665536b3053a00b9d4cf3172deb174d40fcc42db116a9b03e0771eee35d8"],
+  ["index.html", 43868, "f56db9676187d496fb9cfb8e7ae09d6e231258e939faac6d66c3fa84d4bddb96"],
   ["pic/bin.webp", 38848, "f950bf3d8a400b4a1276c4f2020dbfc9cbab6fc60c20e86e555d2f02b158d115"],
   ["pic/boot.webp", 34876, "790cdc04a514429125a2144ba25ede6ee97e72564e92312e947a877ae381e483"],
   ["pic/box.webp", 23378, "d15b8ec976e804becab8514de5e23074176bb14c83685021ce5cefcd916dd392"],
@@ -25,5 +25,9 @@
   ["snd/band.mp3", 155016, "c0fa8671fe861341b4d62a5491fe543d50615722843faa9fe29a6ac7db522f2e"],
   ["snd/lift.mp3", 140854, "3e46a61ac69d14a39dada5718a81d464bfbcdbd2ec48772f7212e6295783fe67"],
   ["snd/practice.mp3", 122949, "cf6ee45bb60b978c7a8f29b13722c2bebf9ef379b92ce507dbfeef0d8a437fc2"],
-  ["snd/voice.mp3", 77179, "46060541af8958461a21563de298ecbb22ba702e5f27effbdc2bbe60ced60ad7"]
+  ["snd/voice.mp3", 77179, "46060541af8958461a21563de298ecbb22ba702e5f27effbdc2bbe60ced60ad7"],
+  ["still-big.webp", 571332, "c3c93a80042da2baa8d253a95dd99e7fdada1af69b36c9eed5b4dc466a262d78"],
+  ["still-narrow.avif", 41714, "850c6ebf11e07898e0bed9c5fc622ec4ec9599586d94eec81bf5db6a91567638"],
+  ["still-small.avif", 24208, "1fa2cc9f0c31d0ffd14b34f0bab737215a77a051c9c9266eb10e65222aa3aeee"],
+  ["still-wide.avif", 59219, "39e8921dbf80884dcc68e09df90411b3886809168c43c604166b8f16dcb3a88c"]
 ]

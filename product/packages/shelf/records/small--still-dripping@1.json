@@ -41,13 +41,18 @@
  "size": {
   "narrow": 0.467,
   "wide": 1.778,
-  "turn": 560,
+  "turn": 720,
   "half": true
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -272,7 +277,7 @@
      "dress",
      "pillowcase",
      "tea towel",
-     "jeans",
+     "t-shirt",
      "skirt",
      "jumper",
      "shirt",
@@ -283,12 +288,12 @@
      "#c5352c",
      "#1f9d8c",
      "#f3eee2",
-     "#efb624",
+     "#ffe07a",
      "#41639a",
      "#8a5aa8",
-     "#5f8f3b",
-     "#9fc4ea",
-     "#ea6f92"
+     "#4f7a34",
+     "#cfe2f3",
+     "#b8386a"
     ]
    },
    "map": {
@@ -320,7 +325,7 @@
      "dress",
      "pillowcase",
      "tea towel",
-     "jeans",
+     "t-shirt",
      "skirt",
      "jumper",
      "shirt",
@@ -331,12 +336,12 @@
      "#c5352c",
      "#1f9d8c",
      "#f3eee2",
-     "#efb624",
+     "#ffe07a",
      "#41639a",
      "#8a5aa8",
-     "#5f8f3b",
-     "#9fc4ea",
-     "#ea6f92"
+     "#4f7a34",
+     "#cfe2f3",
+     "#b8386a"
     ]
    },
    "map": {
@@ -368,5 +373,5 @@
   "A shelf of jam jars on a windowsill, still warm and steaming when the friend has just posted"
  ],
  "why": "",
- "bytes": 1001912
+ "bytes": 1108969
 }

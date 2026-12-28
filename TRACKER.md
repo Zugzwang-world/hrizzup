@@ -65,7 +65,7 @@ Last updated: 28 December 2026
 | P3.1b | A prompt and a short tutorial for each element (copy and paste) | A pasted result from a free AI lands as a working element | building (his go, 28 Dec 2026; copy and paste both ways) |
 | P3.2 | The connector for building (MCP tools to read, preview, change and undo your page, with an MCP Apps panel), and its sign-in | A page is edited by talking to Claude and to ChatGPT | building (his go, 28 Dec 2026; Claude and ChatGPT) |
 | P3.3 | OpenRouter sign-in and the builder's chat on the person's own credits | A chat in the builder changes an element, billed to the person | building (his go, 28 Dec 2026; with free models too) |
-| P3.4 | Custom elements in sealed frames on a separate address | A hostile element can't reach its page's session or another page | building (his go, 28 Dec 2026; [#246](https://github.com/Zugzwang-world/hrizzup/pull/246); the separate address comes later) |
+| P3.4 | Custom elements in sealed frames on a separate address | A hostile element can't reach its page's session or another page | building (his go, 28 Dec 2026; merged: [#246](https://github.com/Zugzwang-world/hrizzup/pull/246), a hostile element was tried against it; the separate address comes later) |
 | P3.5 | Remix with provenance, and the explore page | | cut: it became the marketplace, P4.5 (where the data model says P3.5, read P4.5) |
 | P3.6 | Workflows that a person's own AI keeps running with their page, each built and shown by us first | A person sets one up from our recipe, and it runs on their own AI without us | waiting |
 | P3.7 | The founder's test run 4 | His report | waiting |

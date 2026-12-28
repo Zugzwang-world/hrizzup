@@ -41,13 +41,18 @@
  "size": {
   "narrow": 0.5,
   "wide": 1.778,
-  "turn": 600,
+  "turn": 760,
   "half": true
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "corners": {
    "kind": "list",
@@ -288,5 +293,5 @@
   "a printer's drawer of papers: put your line of text under the hand press, feel each paper take it, order fifty"
  ],
  "why": "",
- "bytes": 495734
+ "bytes": 626298
 }

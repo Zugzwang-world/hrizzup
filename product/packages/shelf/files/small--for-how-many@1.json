@@ -1,5 +1,5 @@
 [
-  ["index.html", 42333, "0455485ee637f2ac27bbaf8b93cb614b87b76af76d398f8518aabf0609c3ff01"],
+  ["index.html", 42623, "f13d4b759bd5dfe84d0f720e5ba7ba759c5edada12daade860e80f9d96038d18"],
   ["pic/bowl.webp", 14646, "ff8717ebc8a088febbf4d9d807fa77ddab6477fbceb50a89718802b391b3cf64"],
   ["pic/card0.webp", 42266, "b407217c54d534f72e9a9dc013ab38ea49281a01ee11996cbf45b9d6d28d65b7"],
   ["pic/card1.webp", 37974, "77fd8cfd5558513c21ef6af629c4daf53f30f7f7a297d51ec19fe54872486445"],
@@ -50,5 +50,9 @@
   ["pic/tomato2.webp", 6818, "24f83ebec6d462590d1f27a6d53cf4fdcd416a7c60443e5778b2d572abd1dc26"],
   ["pic/tomato3.webp", 5860, "a861de165739c7656c6b823f0336ee6f7b3c6a2e6cb86642f6bd5c7e525f3286"],
   ["pic/tomato4.webp", 6372, "fd2d4930f99349cc18bc49e565f0de738f45724543d5d06cfdf7d90f6d6462e2"],
-  ["pic/turmeric.webp", 10428, "1a82fef3d57e22d5e39b7cee9514f8d798cd437a1ccbcf05832ff4826b16cd13"]
+  ["pic/turmeric.webp", 10428, "1a82fef3d57e22d5e39b7cee9514f8d798cd437a1ccbcf05832ff4826b16cd13"],
+  ["still-big.webp", 489352, "472cdf81b302b999d07a03a196af9c13aa1d7c1a24785679efb94518aea40959"],
+  ["still-narrow.avif", 44245, "2056c18e4bb866b28ec0866b902bee0d3765d04c4f7954c69007d9764dc59507"],
+  ["still-small.avif", 18852, "99033fa1bc237410f90dee5de93d1bdc8785e0a8060fad8c2585e8210edd47f9"],
+  ["still-wide.avif", 52939, "cb468b7e5b700d96a0778d52a8bf33c0d7135964ee7e74d599177f39b2d963d9"]
 ]

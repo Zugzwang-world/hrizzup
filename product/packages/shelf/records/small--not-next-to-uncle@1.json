@@ -41,12 +41,17 @@
  "size": {
   "narrow": 0.467,
   "wide": 1.778,
-  "turn": 600
+  "turn": 720
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -280,11 +285,14 @@
     ]
    },
    "long": {
-    "name": 34,
+    "name": 28,
     "note": 60,
     "when": 20,
     "price": 12
-   }
+   },
+   "sorts": [
+    "people"
+   ]
   },
   {
    "as": "occasion",
@@ -309,5 +317,5 @@
   "a shared allotment: whose bed lies beside whose, and whose hedge shades whom"
  ],
  "why": "",
- "bytes": 915020
+ "bytes": 1045413
 }

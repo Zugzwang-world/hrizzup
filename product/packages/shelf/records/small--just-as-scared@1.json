@@ -49,7 +49,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -177,6 +182,10 @@
    "as": "notes",
    "to": "notes",
    "takes": "list",
+   "sorts": [
+    "wanted",
+    "words"
+   ],
    "least": 1,
    "most": 60,
    "map": {
@@ -205,5 +214,5 @@
   "A night school: a line of pencils, each with what its owner was afraid to start at fifty"
  ],
  "why": "",
- "bytes": 1018840
+ "bytes": 1142762
 }

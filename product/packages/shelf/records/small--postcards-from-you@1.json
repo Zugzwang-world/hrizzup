@@ -48,7 +48,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -263,6 +268,9 @@
    "as": "cards",
    "to": "cards",
    "takes": "list",
+   "needs": [
+    "note"
+   ],
    "least": 1,
    "most": 25,
    "map": {
@@ -325,5 +333,5 @@
   "a barber's mirror with cards tucked into the frame by those who moved away"
  ],
  "why": "",
- "bytes": 946743
+ "bytes": 1075505
 }

@@ -42,13 +42,18 @@
  "size": {
   "narrow": 0.467,
   "wide": 1.778,
-  "turn": 700,
+  "turn": 720,
   "half": true
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -211,7 +216,17 @@
     "label": 60,
     "text": 200,
     "time": 24
-   }
+   },
+   "sorts": [
+    "days",
+    "places",
+    "songs",
+    "sale",
+    "words",
+    "wanted",
+    "loves",
+    "works"
+   ]
   },
   {
    "as": "days",
@@ -234,7 +249,17 @@
     "label": 60,
     "text": 200,
     "day": 24
-   }
+   },
+   "sorts": [
+    "days",
+    "places",
+    "songs",
+    "sale",
+    "words",
+    "wanted",
+    "loves",
+    "works"
+   ]
   },
   {
    "as": "photographs",
@@ -292,5 +317,5 @@
   "a mailbag from a ship, every letter for a different port"
  ],
  "why": "",
- "bytes": 1462157
+ "bytes": 1597345
 }

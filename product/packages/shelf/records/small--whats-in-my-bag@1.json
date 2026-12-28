@@ -41,12 +41,17 @@
  "size": {
   "narrow": 0.467,
   "wide": 1.778,
-  "turn": 620
+  "turn": 820
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -278,5 +283,5 @@
   "a school satchel on a gym bench, everything with a name tag"
  ],
  "why": "",
- "bytes": 706726
+ "bytes": 819049
 }

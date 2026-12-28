@@ -24,8 +24,14 @@
 .clear .box {
   overflow: visible;
 }
+/* Every width at which an element of the shelf turns from its narrow shape to its wide one (`TURNS`) */
 @container (min-width: 480px) {
   .turn480 {
+    aspect-ratio: var(--wide);
+  }
+}
+@container (min-width: 540px) {
+  .turn540 {
     aspect-ratio: var(--wide);
   }
 }
@@ -37,13 +43,33 @@
     height: var(--tall-now, var(--tall-laptop, 420px));
   }
 }
+@container (min-width: 600px) {
+  .turn600 {
+    aspect-ratio: var(--wide);
+  }
+}
+@container (min-width: 620px) {
+  .turn620 {
+    aspect-ratio: var(--wide);
+  }
+}
 @container (min-width: 640px) {
   .turn640 {
     aspect-ratio: var(--wide);
   }
 }
+@container (min-width: 700px) {
+  .turn700 {
+    aspect-ratio: var(--wide);
+  }
+}
 @container (min-width: 720px) {
   .turn720 {
+    aspect-ratio: var(--wide);
+  }
+}
+@container (min-width: 760px) {
+  .turn760 {
     aspect-ratio: var(--wide);
   }
 }
@@ -99,11 +125,35 @@
     display: block;
   }
 }
+@container (min-width: 540px) {
+  .turn540 .onlyNarrow {
+    display: none;
+  }
+  .turn540 .onlyWide {
+    display: block;
+  }
+}
 @container (min-width: 560px) {
   .turn560 .onlyNarrow {
     display: none;
   }
   .turn560 .onlyWide {
+    display: block;
+  }
+}
+@container (min-width: 600px) {
+  .turn600 .onlyNarrow {
+    display: none;
+  }
+  .turn600 .onlyWide {
+    display: block;
+  }
+}
+@container (min-width: 620px) {
+  .turn620 .onlyNarrow {
+    display: none;
+  }
+  .turn620 .onlyWide {
     display: block;
   }
 }
@@ -115,11 +165,27 @@
     display: block;
   }
 }
+@container (min-width: 700px) {
+  .turn700 .onlyNarrow {
+    display: none;
+  }
+  .turn700 .onlyWide {
+    display: block;
+  }
+}
 @container (min-width: 720px) {
   .turn720 .onlyNarrow {
     display: none;
   }
   .turn720 .onlyWide {
+    display: block;
+  }
+}
+@container (min-width: 760px) {
+  .turn760 .onlyNarrow {
+    display: none;
+  }
+  .turn760 .onlyWide {
     display: block;
   }
 }

@@ -1,6 +1,6 @@
 [
   ["font/patrick.woff2", 26040, "ec9157d96d4f45545befd5e094db1fa25dde43b3e3b1023c8d37b79767551a08"],
-  ["index.html", 49906, "2e2204b07dce8299f59a229c4d8e970e1c620ab734a96b746ed6e00d444d0ef5"],
+  ["index.html", 51405, "3af0ea82993a612f282682ebcbfe5b64a751e523d91fdfe495bc084297e66c2a"],
   ["pic/banana0.webp", 23520, "73e0101a2a4ff85f6bed495e85a2abd9735cfb0944ceec0e65ac160c99dac492"],
   ["pic/banana1.webp", 24954, "0ccc9ce46db2a3583dada2464f83409f87baac104fdf2b42413724894270f827"],
   ["pic/banana2.webp", 29542, "30c4cd162d3c80d5570a0cd4a499bc8a3853ead1417f47d5a83dbea76d30ebd8"],
@@ -21,5 +21,9 @@
   ["pic/tapeh.webp", 5320, "3e00f039f365735067e5b12fbbdce7781569832c417807128585946739ebe8ca"],
   ["pic/tin.webp", 27754, "05f3a90fc20dfb86862b5268de668cbfcc1a1e83435c875235f05597c8ef45d7"],
   ["pic/wall.webp", 40930, "6c7c3ca86f9b3ffced1672aed6c0dc5209b4ccbfcac3ea5b5c84f23b2cb5869b"],
+  ["still-big.webp", 748668, "cb13cba9abf879bb01c2add8117b8dbebe0b3c4860fde054d7c03d908081fbb3"],
+  ["still-narrow.avif", 42675, "7d308abd5737bf320381151f86a1bc206437c737038b9c51ec24fe784e82d4b4"],
+  ["still-small.avif", 24941, "420cff9a5cac756f6fb96173be96a70e2a84206dd73103631b22dd12217a64f5"],
+  ["still-wide.avif", 76095, "45c5e2e00d91b2b035b85b3dbda5d9b7dde4a4db345a71b75b0c0aba81cb1fcc"],
   ["subjects.js", 10703, "de35e74ae38cc8849c080364dd223f64f72c15a2c1b97660623e00c5da503481"]
 ]

@@ -42,12 +42,17 @@
  "size": {
   "narrow": 0.5,
   "wide": 1.778,
-  "turn": 640
+  "turn": 720
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -203,10 +208,15 @@
     "on": "when"
    },
    "long": {
-    "line": 90,
+    "line": 60,
     "more": 40,
     "on": 24
-   }
+   },
+   "sorts": [
+    "works",
+    "words",
+    "loves"
+   ]
   },
   {
    "as": "picture",
@@ -223,5 +233,5 @@
   "a wedding cake seen from above, where each family member says which flower is theirs"
  ],
  "why": "",
- "bytes": 1118184
+ "bytes": 1245847
 }

@@ -41,13 +41,18 @@
  "size": {
   "narrow": 0.5,
   "wide": 1.778,
-  "turn": 700,
+  "turn": 820,
   "half": true
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -122,11 +127,6 @@
      "link": {
       "kind": "link",
       "label": "A link to it on a map"
-     },
-     "price": {
-      "kind": "text",
-      "label": "What does it cost?",
-      "max": 12
      }
     }
    }
@@ -231,7 +231,6 @@
     },
     "line": "note",
     "when": "when",
-    "price": "price",
     "link": "link"
    },
    "long": {
@@ -281,5 +280,5 @@
   "A swimmer's chart of the coves on a tide table, ringed by the hour of the tide."
  ],
  "why": "",
- "bytes": 631634
+ "bytes": 743736
 }

@@ -50,7 +50,12 @@
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "born": {
    "kind": "number",
@@ -337,7 +342,6 @@
    "map": {
     "what": "name",
     "years": "when",
-    "who": "price",
     "back": "note",
     "note": "note",
     "pic": "picture",
@@ -361,7 +365,6 @@
    "long": {
     "what": 44,
     "years": 24,
-    "who": 12,
     "back": 70,
     "note": 70
    }
@@ -376,5 +379,5 @@
   "a tattoo-flash sheet of a career, the reverse showing what was painted over"
  ],
  "why": "",
- "bytes": 539287
+ "bytes": 708205
 }

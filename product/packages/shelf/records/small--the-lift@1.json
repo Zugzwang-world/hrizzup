@@ -40,13 +40,18 @@
  "size": {
   "narrow": 0.47,
   "wide": 1.778,
-  "turn": 560,
+  "turn": 820,
   "half": true
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -124,11 +129,6 @@
       "kind": "text",
       "label": "When?",
       "max": 16
-     },
-     "price": {
-      "kind": "text",
-      "label": "What does it cost?",
-      "max": 12
      },
      "to": {
       "kind": "link",
@@ -268,7 +268,6 @@
     "name": "name",
     "line": "note",
     "when": "when",
-    "price": "price",
     "pic": "picture",
     "to": {
      "of": "link",
@@ -276,25 +275,10 @@
     },
     "off": "off"
    },
-   "vary": {
-    "pic": [
-     "pic/p0.webp",
-     "pic/p2.webp",
-     "pic/p4.webp",
-     "pic/p3.webp",
-     "pic/p7.webp",
-     "pic/p6.webp",
-     "pic/p9.webp",
-     "pic/p1.webp",
-     "pic/p8.webp",
-     "pic/p5.webp"
-    ]
-   },
    "long": {
     "name": 28,
     "line": 60,
-    "when": 16,
-    "price": 12
+    "when": 16
    }
   },
   {
@@ -311,20 +295,6 @@
      "else": "#"
     }
    },
-   "vary": {
-    "pic": [
-     "pic/p0.webp",
-     "pic/p2.webp",
-     "pic/p4.webp",
-     "pic/p3.webp",
-     "pic/p7.webp",
-     "pic/p6.webp",
-     "pic/p9.webp",
-     "pic/p1.webp",
-     "pic/p8.webp",
-     "pic/p5.webp"
-    ]
-   },
    "long": {
     "name": 28,
     "line": 60
@@ -334,6 +304,9 @@
    "as": "photos",
    "to": "floors",
    "takes": "pictures",
+   "needs": [
+    "name"
+   ],
    "least": 2,
    "most": 10,
    "map": {
@@ -357,5 +330,5 @@
   "A bus conductor's route board: every stop is a page, and the bus always waits at one for somebody running."
  ],
  "why": "",
- "bytes": 871593
+ "bytes": 1007152
 }

@@ -42,14 +42,19 @@
  "size": {
   "narrow": 0.465,
   "wide": 1.24,
-  "turn": 560,
+  "turn": 820,
   "most": 1000,
   "half": true
  },
  "front": {
   "file": "index.html"
  },
- "still": {},
+ "still": {
+  "narrow": "still-narrow.avif",
+  "wide": "still-wide.avif",
+  "small": "still-small.avif",
+  "big": "still-big.webp"
+ },
  "fill": {
   "words": {
    "kind": "group",
@@ -276,7 +281,11 @@
    "long": {
     "title": 44,
     "line": 48
-   }
+   },
+   "sorts": [
+    "songs",
+    "words"
+   ]
   },
   {
    "as": "nolabel",
@@ -301,5 +310,5 @@
   "bird calls heard from one window, the card saying at what hour"
  ],
  "why": "",
- "bytes": 737066
+ "bytes": 766131
 }

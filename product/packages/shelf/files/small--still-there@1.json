@@ -1,5 +1,5 @@
 [
-  ["index.html", 60847, "80d54a56979b6c62feb5186f1d36eaeeae21906cfe84c5e2059c894e837eda62"],
+  ["index.html", 60038, "0653a521c4df8c7e0838ad3671b498f5fd2cd4cb30915fcddb464a7ee672cb42"],
   ["pic/box-sparrow.webp", 28948, "c817b216435e5355fff007413e1b6ea3a49c91b09920e364d0383b26bc39f529"],
   ["pic/box-swift.webp", 23916, "d1af2265d626ec517e4ebd1c6ddc4f03ab2557449f29c82bbdee841a5c03c4b6"],
   ["pic/box-swift2.webp", 30102, "9aad1e7255cf1ebceb6718bb3990cdcb16c66170388876600ca46344d3b11e09"],
@@ -21,5 +21,9 @@
   ["pic/w-jaguar.webp", 73464, "d61ebe02ee6e09fb724c84d2a036aade99dcd95d502f833692e88b31091cd20f"],
   ["pic/w-moth.webp", 41766, "ab5a8cecf3f39de415199b1cfca3d125bd8b561cc0ba99fae5a577c5947360d0"],
   ["pic/w-pome.webp", 55374, "41ee689e66770e5da26b6fb5d40888f34d0b1ba1d589b277dd2aadb11a730995"],
-  ["pic/w-tiger.webp", 70604, "2944c58cc263ac5fa3eade7ac989f26b1a2476e3b71036f92d24273dd4f125f6"]
+  ["pic/w-tiger.webp", 70604, "2944c58cc263ac5fa3eade7ac989f26b1a2476e3b71036f92d24273dd4f125f6"],
+  ["still-big.webp", 238436, "82fb701452a2c3816428b7794280e52087822febc2e86e01cbf2fd041c4817d7"],
+  ["still-narrow.avif", 33933, "77d860d580ccd7f5a09158644914cd74d7a0cd123fff7aa7acc9b784c99c1a42"],
+  ["still-small.avif", 14083, "efbcf789b93bb899e2e54cf5bbb68d5b30a5aa689f98b9af716653f12c9ce001"],
+  ["still-wide.avif", 37900, "5c071bb59106b6e7ab2658dc2abeaba2349ea928edcfc38281cd3294dbf8b780"]
 ]
