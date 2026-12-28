@@ -9,6 +9,7 @@ import {
   HANDS,
   type HandName,
   isGround,
+  isPrint,
   type Json,
   LIGHTS,
   type Light,
@@ -20,8 +21,10 @@ import {
   roles,
   TEXT_FACES,
   type TextFace,
+  type Thing,
   TIES,
   type Tie,
+  turnedBy,
   turnRound,
 } from '@hrizzup/remix';
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
@@ -46,7 +49,12 @@ export type Seen = {
   says?: string | undefined;
 };
 
-type LookPicksProps = Acts & { page: Page; pictures: readonly Seen[] };
+type LookPicksProps = Acts & {
+  page: Page;
+  pictures: readonly Seen[];
+  /** Which of the five colours the part of the page stands on that somebody is looking at. */
+  here?: number;
+};
 
 const set = (at: string, to: Json, says: string): Move => ({
   ops: [{ do: 'set', at, to }],
@@ -67,8 +75,16 @@ export function LookPicks(props: LookPicksProps) {
         { id: 'turn', says: words.tabs.turn, body: <Turn {...props} /> },
         { id: 'colours', says: words.tabs.colours, body: <Colours {...props} /> },
         { id: 'ground', says: words.tabs.ground, body: <Grounds {...props} /> },
-        { id: 'titles', says: words.tabs.titles, body: <Titles {...props} /> },
-        { id: 'words', says: words.tabs.words, body: <Type {...props} /> },
+        {
+          id: 'letters',
+          says: words.tabs.letters,
+          body: (
+            <div className={styles.all}>
+              <Titles {...props} />
+              <Type {...props} />
+            </div>
+          ),
+        },
       ]}
     />
   );
@@ -84,7 +100,16 @@ function Turn(props: LookPicksProps) {
         name="look-light"
         value={[page.look.light]}
         items={(Object.keys(LIGHTS) as Light[]).map((id) => ({ id, says: LIGHTS[id].label }))}
-        onChange={([to]) => to && step(set('look/light', to, words.did.light))}
+        onChange={([to]) => {
+          if (!to) return;
+          step({
+            ops: [
+              { do: 'set', at: 'look/light', to },
+              { do: 'set', at: 'look/dials/night', to: turnedBy(page.look, to as Light) },
+            ],
+            says: words.did.light,
+          });
+        }}
       />
       <Held {...props} />
     </div>
@@ -92,7 +117,7 @@ function Turn(props: LookPicksProps) {
 }
 
 function Colours(props: LookPicksProps) {
-  const { page, step, show } = props;
+  const { page, step, show, here } = props;
   const { colours } = page.look;
   return (
     <div className={styles.all}>
@@ -101,7 +126,7 @@ function Colours(props: LookPicksProps) {
         <div>
           {colours.map((colour, at) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: always the same five, in their order
-            <One key={at} at={at} colour={colour} colours={colours} step={step} show={show} />
+            <One key={at} {...{ at, colour, colours, step, show }} here={at === here} />
           ))}
         </div>
       </fieldset>
@@ -134,7 +159,8 @@ function One({
   colours,
   step,
   show,
-}: Acts & { at: number; colour: string; colours: Look['colours'] }) {
+  here,
+}: Acts & { at: number; colour: string; colours: Look['colours']; here: boolean }) {
   const [own, setOwn] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const withOwn = (to: string) =>
@@ -167,7 +193,10 @@ function One({
   return (
     <label>
       <span className={styles.swatch} style={{ backgroundColor: own ?? colour }} />
-      <span>{words.colours.names[at]}</span>
+      <span>
+        {words.colours.names[at]}
+        {here ? <small>{words.colours.here}</small> : null}
+      </span>
       <input
         ref={input}
         type="color"
@@ -390,16 +419,22 @@ function Type({ page, step }: LookPicksProps) {
   );
 }
 
-function Held({ page, pictures, step }: LookPicksProps) {
+/** What holds the pictures of a page, or one thing by itself: tape, pins, a clip, thread, a frame, or nothing at all. */
+export function Held({
+  page,
+  pictures,
+  step,
+  thing,
+}: Pick<LookPicksProps, 'page' | 'pictures' | 'step'> & { thing?: Thing }) {
   const now = dress(page.look);
   const ground = groundStyle(page.look.ground, now);
   const [first] = pictures;
   return (
     <Pick
-      label={words.held}
+      label={thing ? words.holds : words.held}
       shape="small"
-      name="look-tie"
-      value={[page.look.tie]}
+      name={thing ? `${thing.id}-tie` : 'look-tie'}
+      value={[thing ? (thing.tie ?? (isPrint(thing.is) ? page.look.tie : 'bare')) : page.look.tie]}
       items={(Object.keys(TIES) as Tie[]).map((tie) => {
         const held = thingDials({ id: `t_${tie}`, is: 'own/picture', tie }, page.look, now, false);
         return {
@@ -426,7 +461,14 @@ function Held({ page, pictures, step }: LookPicksProps) {
           ),
         };
       })}
-      onChange={([to]) => to && step(set('look/tie', to, words.did.held))}
+      onChange={([to]) =>
+        to &&
+        step(
+          thing
+            ? set(`things/${thing.id}/tie`, to, words.did.holds)
+            : set('look/tie', to, words.did.held),
+        )
+      }
     />
   );
 }

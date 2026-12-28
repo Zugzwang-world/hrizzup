@@ -1,7 +1,6 @@
+import { isPrint, MIDDLE } from './dress.ts';
 import type { Dials, Move, Op, Page, Thing } from './page.ts';
 
-/** Where the maker left it. A dial counts from here in both directions. */
-export const MIDDLE = 50;
 export const DIALS = ['night', 'messy', 'loud', 'worn'] as const;
 export type DialName = (typeof DIALS)[number];
 const SAYS: Readonly<Record<DialName, readonly [down: string, up: string, middle: string]>> = {
@@ -25,8 +24,6 @@ export function leans(page: Page, thing: Thing): boolean {
   if (thing.tie) return BY_HAND.has(thing.tie);
   return BY_HAND.has(page.look.tie) && isPrint(thing.is);
 }
-/** What the page's own way of holding things holds: pictures. Words stand on the page, unless somebody ties them to it. */
-export const isPrint = (is: string): boolean => is === 'own/picture' || is === 'own/pictures';
 
 /** What each of the page's own things has for a dial to turn. An element takes all of them: inside, or on its photograph. */
 const TAKES: Readonly<Record<string, readonly DialName[]>> = {

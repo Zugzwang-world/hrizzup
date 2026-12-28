@@ -44,7 +44,7 @@ export function together(
   all: readonly SaidMove[],
   as: MovesAs & { readonly says?: string } = {},
 ): Answer {
-  const desk = new Desk(page, shelf, namer(as.seed));
+  const desk = new Desk(page, shelf, namer(as.seed), as.shapes);
   try {
     const did = all.map((move) => act(desk, move, as));
     desk.tidy();

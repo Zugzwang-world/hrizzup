@@ -1,5 +1,81 @@
 /** Every line of the Look drawer and the dials. */
 export const words = {
+  four: {
+    /** Over the four small pictures. */
+    thing: 'Four other ways it could be',
+    band: 'Four other ways it could lie',
+    page: 'Four other websites, all of them yours',
+    more: 'Four more',
+    all: 'That was all of them.',
+    again: 'Show them again',
+    none: 'It is best as it is.',
+    failed: 'The ideas didn’t load.',
+    safe: 'Your page is as you left it.',
+    retry: 'Try again',
+  },
+  /** An element that has no place for what a photo shows. */
+  unread: 'The words that tell blind visitors what is in the photo stay behind.',
+  back: { says: 'As it was', did: 'Put it back as it was' },
+  pour: {
+    title: 'Take something in your hand',
+    says: 'Then tap where it should go. You see what could come of it first.',
+    groups: {
+      lists: 'Your lists',
+      you: 'What you said about yourself',
+      files: 'Your pictures, cut-outs and sounds',
+      grounds: 'Grounds',
+      paints: 'Colours seen together',
+    },
+    bits: {
+      list: 'A list',
+      name: 'Your name',
+      line: 'Your line',
+      song: 'Your song',
+      links: 'Your links',
+      place: 'Where you are',
+      phone: 'Your phone number',
+      mail: 'Your mail address',
+      picture: 'A picture',
+      cut: 'A cut-out',
+      ink: 'A drawing',
+      sound: 'A recording',
+    },
+    held: 'In your hand',
+    down: 'Put it down',
+    other: 'Somewhere else',
+    where: 'Whatever can take it has a line around it. Tap one on your page, or here.',
+    whole: 'The whole page',
+    more: 'More places',
+    fresh: 'Or as something new',
+    /** Two things that make nothing together. */
+    apart: 'These two don’t go together. Try it on something else.',
+  },
+  deck: {
+    title: 'A pile of cards',
+    /** On the pile, before the first card. */
+    says: 'Every card does something to your page at once. It stays only if you keep it.',
+    kept: 'Kept. One step back takes it away again.',
+    gone: 'Your page is as it was.',
+    none: 'Put something on your page first. Then the cards have something to play with.',
+    draw: 'Draw a card',
+    another: 'Another card',
+    keep: 'Keep it',
+    back: 'Put it back',
+    asks: {
+      photo: 'Add a photo',
+      drawing: 'Draw',
+      words: 'What they said',
+      entry: 'What it is',
+    },
+    put: 'Put it on the page',
+    wrong: 'That didn’t fit on the page. Try fewer words.',
+  },
+  take: {
+    title: 'Take one thing only',
+    says: 'Their words and pictures stay theirs. This is your page, with one thing of theirs.',
+    none: 'There is nothing here to take: it looks like yours already.',
+    closed: 'This page isn’t open for others to take from.',
+  },
   dials: {
     night: { label: 'Light', low: 'Day', high: 'Night' },
     messy: { label: 'Order', low: 'Straight', high: 'Loose' },
@@ -15,13 +91,13 @@ export const words = {
     turn: 'Mood',
     colours: 'Colours',
     ground: 'Ground',
-    titles: 'Titles',
-    words: 'Words',
+    letters: 'Letters',
   },
   light: 'What time it is on your page',
   colours: {
     five: 'Its five colours',
     names: ['Ground', 'Paper', 'Words', 'Accent', 'Second accent'],
+    here: 'Under the part you see',
     photo: 'From one of your pictures',
     from: (what: string) => `The colours of “${what}”`,
     fromPicture: 'The colours of this picture',
@@ -40,6 +116,7 @@ export const words = {
   hand: 'Whose hand',
   handSays: 'Back in ten minutes',
   held: 'What holds your pictures',
+  holds: 'What holds it',
   /** What a step says it did, for the list of steps and for undo. */
   did: {
     light: 'Changed the light',
@@ -53,5 +130,6 @@ export const words = {
     type: 'Changed the page’s letters',
     hand: 'Changed the handwriting',
     held: 'Changed what holds the pictures',
+    holds: 'Changed what holds it',
   },
 } as const;

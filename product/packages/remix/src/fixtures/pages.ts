@@ -295,7 +295,7 @@ export const musician: Page = clean({
       'b_wall',
       'own/player',
       { $from: 'facts/song' },
-      { at: { phone: { x: 30, y: 430, w: 300, h: 150, r: 0 } } },
+      { at: { phone: { x: 30, y: 430, w: 300, h: 430, r: 0 } } },
     ),
     thing('t_dates000', 'b_dates', 'example/dates', {
       tickets: { $from: 'lists/l_dates', as: 'tickets' },

@@ -38,6 +38,8 @@ export type OwnProps = {
   met: readonly Met[];
   /** The page's colours on what stands behind it here. */
   dressed: Dressed;
+  /** A print with a torn edge, on a looser page. */
+  torn: CSSProperties | undefined;
 };
 
 type FieldProps = {
@@ -168,7 +170,7 @@ function Words({ fill, look, mode }: OwnProps) {
   );
 }
 
-function OnePicture({ fill, look, mode, first, share, phone, fills }: OwnProps) {
+function OnePicture({ fill, look, mode, first, share, phone, fills, torn }: OwnProps) {
   if (fills)
     return (
       <Filling
@@ -182,7 +184,7 @@ function OnePicture({ fill, look, mode, first, share, phone, fills }: OwnProps) 
   const [x, y, close] = [look.number('x', 50), look.number('y', 50), look.number('close', 100)];
   const says = fill.text('says');
   const picture = (
-    <span className="hz-crop" data-shape={shape}>
+    <span className="hz-crop" data-shape={shape} data-torn={torn ? '' : undefined} style={torn}>
       <Picture
         file={fill.file('picture')}
         alt={fill.text('alt') || says}

@@ -1,5 +1,5 @@
 import { chance, nameOf } from '@hrizzup/letters';
-import { apply, type ElementRecord, isWordy, same } from '@hrizzup/page';
+import { apply, type ElementRecord, type FileFacts, isWordy, same } from '@hrizzup/page';
 import { between } from './between.ts';
 import type { Band, Box, Json, Op, Page, Thing } from './page.ts';
 import { recordAt, type Shelf } from './record.ts';
@@ -31,17 +31,35 @@ export function namer(seed?: string): (kind: 't' | 'b' | 'l' | 'r' | 'i' | 'k') 
 
 export const MOST = { bands: 40, things: 120, rooms: 8, lists: 12, items: 60 } as const;
 
+/** How tall each photo is for its width. */
+export type Shapes = { readonly [file: string]: number };
+export const shapesOf = (
+  files: Readonly<Record<string, Pick<FileFacts, 'wide' | 'tall'>>> = {},
+): Shapes =>
+  Object.fromEntries(
+    Object.entries(files).flatMap(([id, { wide, tall }]) =>
+      wide && tall ? [[id, tall / wide]] : [],
+    ),
+  );
+
 /** Where changes are worked out: the page as it would be, step after step, and at the end what became different. */
 export class Desk {
   readonly was: Page;
   page: Page;
   readonly shelf: Shelf;
   readonly name: ReturnType<typeof namer>;
+  readonly shapes: Shapes;
 
-  constructor(page: Page, shelf: Shelf, name: ReturnType<typeof namer> = namer()) {
+  constructor(
+    page: Page,
+    shelf: Shelf,
+    name: ReturnType<typeof namer> = namer(),
+    shapes: Shapes = {},
+  ) {
     this.was = page;
     this.page = page;
     this.shelf = shelf;
+    this.shapes = shapes;
     // the same seed twice must not name two things alike
     this.name = (kind) => {
       for (;;) {

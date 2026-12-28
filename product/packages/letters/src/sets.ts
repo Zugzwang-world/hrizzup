@@ -40,24 +40,44 @@ type About = {
   /** What it sounds like, for a person and for their AI. */
   readonly like: string;
   readonly loud: number;
+  /** How wide a letter is on average, beside how high a line of them. */
+  readonly wide: number;
   /** Extra room between letters, in thousandths. The fat ones want less than their makers gave them for small sizes. */
   readonly track: number;
   readonly gap?: number;
 };
 
 export const LETTER_SETS: Readonly<Record<SetName, About>> = {
-  street: { label: 'Street sign', like: 'a name painted on a van', loud: 70, track: -8 },
-  emblem: { label: 'Car badge', like: 'the badge on a bonnet', loud: 65, track: -6 },
-  bubble: { label: 'Bubble', like: 'a pencil case, a sticker book', loud: 75, track: -4 },
-  fat: { label: 'Wrestling', like: 'a poster for a fight on Friday', loud: 90, track: -14 },
-  toy: { label: 'Cereal box', like: 'a box of cereal', loud: 80, track: -8 },
-  pixel: { label: 'Arcade', like: 'a game in 1983', loud: 60, track: 0, gap: 0.3 },
-  poster: { label: 'Poster', like: 'a tall headline on a playbill', loud: 60, track: 2 },
-  black: { label: 'Tavern', like: 'an inn, a record sleeve', loud: 70, track: 0 },
-  stencil: { label: 'Crate', like: 'sprayed on a wooden crate', loud: 60, track: 4 },
-  brush: { label: 'Brush', like: 'two seconds with a wet brush', loud: 75, track: -6 },
-  grand: { label: 'Cinema', like: 'the front of an old cinema', loud: 45, track: -4 },
-  script: { label: 'Milk bar', like: 'chrome writing on a fridge', loud: 50, track: 0 },
+  street: {
+    label: 'Street sign',
+    like: 'a name painted on a van',
+    loud: 70,
+    wide: 0.86,
+    track: -8,
+  },
+  emblem: { label: 'Car badge', like: 'the badge on a bonnet', loud: 65, wide: 1.05, track: -6 },
+  bubble: {
+    label: 'Bubble',
+    like: 'a pencil case, a sticker book',
+    loud: 75,
+    wide: 0.67,
+    track: -4,
+  },
+  fat: {
+    label: 'Wrestling',
+    like: 'a poster for a fight on Friday',
+    loud: 90,
+    wide: 0.81,
+    track: -14,
+  },
+  toy: { label: 'Cereal box', like: 'a box of cereal', loud: 80, wide: 0.77, track: -8 },
+  pixel: { label: 'Arcade', like: 'a game in 1983', loud: 60, wide: 1.03, track: 0, gap: 0.3 },
+  poster: { label: 'Poster', like: 'a tall headline on a playbill', loud: 60, wide: 0.4, track: 2 },
+  black: { label: 'Tavern', like: 'an inn, a record sleeve', loud: 70, wide: 0.49, track: 0 },
+  stencil: { label: 'Crate', like: 'sprayed on a wooden crate', loud: 60, wide: 0.7, track: 4 },
+  brush: { label: 'Brush', like: 'two seconds with a wet brush', loud: 75, wide: 0.55, track: -6 },
+  grand: { label: 'Cinema', like: 'the front of an old cinema', loud: 45, wide: 0.84, track: -4 },
+  script: { label: 'Milk bar', like: 'chrome writing on a fridge', loud: 50, wide: 0.46, track: 0 },
 };
 
 export const SET_NAMES = Object.keys(LETTER_SETS) as SetName[];

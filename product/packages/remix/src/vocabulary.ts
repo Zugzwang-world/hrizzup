@@ -211,7 +211,7 @@ export const SHAPES = {
         .enum(['one', 'side', 'grid', 'strip', 'list', 'full', 'free'])
         .optional()
         .describe(
-          'one under another, side by side, a grid, a strip to swipe, a plain list, one thing filling the screen, loose (things lie freely)',
+          'one under another, side by side, a grid, strip (in tall rows, from edge to edge of the part), a plain list, one thing filling the screen, loose (things lie freely)',
         ),
       wide: z.number().int().min(2).max(4).optional().describe('Columns on a laptop'),
       air: z.enum(['close', 'normal', 'far']).optional().describe('Room around things'),

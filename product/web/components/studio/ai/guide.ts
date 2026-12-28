@@ -17,10 +17,14 @@ export type GuideWay = {
 };
 export type GuideStep = {
   do: string;
+  /** What somebody sees then, so that they know it worked. */
+  sees?: string;
   /** The words on the button to press, drawn small beside it. */
   press?: string;
   open?: keyof typeof places;
   copy?: 'address' | 'lm-studio';
+  /** It comes once the AI knows our address. In the studio the page says this part itself. */
+  after?: true;
 };
 
 /** Our door for any AI that speaks the protocol. */

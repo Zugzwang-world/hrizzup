@@ -16,7 +16,8 @@ import styles from './look.module.css';
 
 /** What the studio gives a part that changes the page: one step to keep, and a look at one before it is kept. */
 export type Acts = {
-  step: (move: Move) => void;
+  /** With `idea: false` it is the person's own doing, whoever showed the way to it: a sentence they wrote themselves. */
+  step: (move: Move, how?: { idea?: boolean }) => void;
   /** Shows the page as it would be; nothing is kept. `null` shows it as it is. */
   show?: ((move: Move | null) => void) | undefined;
 };

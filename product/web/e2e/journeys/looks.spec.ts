@@ -111,7 +111,7 @@ test('looks · every view fits a small phone with large text', async ({ page }) 
   await page.evaluate(() => {
     document.documentElement.style.fontSize = '200%';
   });
-  for (const view of ['Mood', 'Colours', 'Ground', 'Titles', 'Words']) {
+  for (const view of ['Mood', 'Colours', 'Ground', 'Letters']) {
     await page.getByRole('tab', { name: view, exact: true }).click();
     await expect(page.getByRole('tab', { name: view, exact: true })).toHaveAttribute(
       'aria-selected',

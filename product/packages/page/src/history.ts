@@ -44,13 +44,16 @@ export function lastGesture<S extends Taken>(steps: readonly S[]): S[] {
   return last ? gestureOf(stand, last) : [];
 }
 
-/** What a press on redo brings back: the last undo, unless a hand has changed something since. Newest step first. */
+/** What a press on redo brings back: the last undo, unless somebody has changed something since, or took an idea of ours. Newest first. */
 export function lastUndo<S extends Taken>(steps: readonly S[]): S[] {
   const stand = standing(steps);
   const last = stand.findLast((one) => one.turn % 2 === 1);
   if (!last) return [];
   const since = stand.some(
-    (one) => one.step.n > last.step.n && one.turn === 0 && one.step.by.who === 'hand',
+    ({ step: { n, by }, turn }) =>
+      n > last.step.n &&
+      turn === 0 &&
+      (by.who === 'hand' || (by.who === 'code' && by.name === 'idea')),
   );
   return since ? [] : gestureOf(stand, last);
 }

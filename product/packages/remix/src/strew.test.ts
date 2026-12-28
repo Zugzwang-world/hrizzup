@@ -24,7 +24,9 @@ function covered(page: Page, band: string, sheet: 'phone' | 'wide') {
   const desk = new Desk(page, shelf);
   const boxes = desk.within(band).flatMap((one) => {
     const box = one.at?.[sheet];
-    return box ? [{ one, box: { ...box, h: Math.max(box.h, tallIn(desk, one, box.w)) } }] : [];
+    return box
+      ? [{ one, box: { ...box, h: Math.max(box.h, tallIn(desk, one, box.w, sheet)) } }]
+      : [];
   });
   return boxes.flatMap((a, i) =>
     boxes
@@ -56,16 +58,16 @@ const DRAWN: readonly [string, object, object, readonly number[], readonly numbe
     'title',
     { text: 'Example & Daughter', under: 'Frames, glass and a little advice' },
     { size: 'big' },
-    [336, 150],
-    [562, 246],
+    [336, 165],
+    [562, 255],
   ],
-  ['title', { text: 'Open late' }, { size: 'huge' }, [336, 83], [562, 139]],
-  ['words', { text: VAN.repeat(4) }, {}, [300, 282], [266, 396]],
-  ['words', { text: VAN }, { as: 'lead' }, [300, 120], [266, 179]],
-  ['words', { text: VAN }, { as: 'hand', size: 'big' }, [300, 156], [266, 155]],
-  ['words', { text: VAN }, { as: 'quote', size: 'big' }, [300, 141], [266, 170]],
-  ['links', { links: { $from: 'facts/links' } }, {}, [300, 593], [266, 609]],
-  ['links', { links: { $from: 'facts/links' } }, { as: 'buttons' }, [300, 636], [266, 742]],
+  ['title', { text: 'Open late' }, { size: 'huge' }, [336, 83], [562, 125]],
+  ['words', { text: VAN.repeat(4) }, {}, [300, 302], [266, 426]],
+  ['words', { text: VAN }, { as: 'lead' }, [300, 128], [266, 193]],
+  ['words', { text: VAN }, { as: 'hand', size: 'big' }, [300, 167], [266, 167]],
+  ['words', { text: VAN }, { as: 'quote', size: 'big' }, [300, 151], [266, 214]],
+  ['links', { links: { $from: 'facts/links' } }, {}, [300, 654], [266, 645]],
+  ['links', { links: { $from: 'facts/links' } }, { as: 'buttons' }, [300, 702], [266, 800]],
   [
     'list',
     {
@@ -78,8 +80,8 @@ const DRAWN: readonly [string, object, object, readonly number[], readonly numbe
       })),
     },
     {},
-    [300, 590],
-    [266, 748],
+    [300, 659],
+    [266, 806],
   ],
   [
     'day',
@@ -92,33 +94,33 @@ const DRAWN: readonly [string, object, object, readonly number[], readonly numbe
       pictures: [hill(1, 'The hill'), hill(2)],
     },
     {},
-    [300, 501],
-    [266, 588],
+    [300, 568],
+    [266, 627],
   ],
   [
     'pictures',
     { pictures: four.map((n) => hill(n, `Line ${n}`)) },
     { way: 'one' },
-    [178, 697],
-    [299, 1066],
+    [178, 718],
+    [299, 1082],
   ],
   ['pictures', { pictures: four.map((n) => hill(n)) }, { way: 'two' }, [181, 138], [301, 228]],
-  ['pictures', { pictures: four.map((n) => hill(n)) }, { way: 'wall' }, [188, 596], [315, 903]],
-  ['pictures', { pictures: four.map((n) => hill(n)) }, { way: 'strip' }, [188, 596], [315, 976]],
+  ['pictures', { pictures: four.map((n) => hill(n)) }, { way: 'wall' }, [188, 599], [315, 873]],
+  ['pictures', { pictures: four.map((n) => hill(n)) }, { way: 'strip' }, [188, 599], [315, 930]],
   [
     'picture',
     { picture: 'f_hill000000000000', says: 'The hill behind the shop' },
     {},
-    [167, 184],
-    [280, 247],
+    [167, 191],
+    [280, 250],
   ],
-  ['link', { to: 'https://example.com/', says: 'Come in' }, {}, [300, 59], [266, 60]],
+  ['link', { to: 'https://example.com/', says: 'Come in' }, {}, [300, 64], [266, 64]],
   [
     'player',
     { link: 'https://example.com/song', title: 'A song', by: 'Somebody' },
     {},
-    [178, 303],
-    [299, 402],
+    [178, 316],
+    [299, 407],
   ],
 ];
 
@@ -141,9 +143,18 @@ describe('how tall a thing comes out', () => {
         const page: Page = {
           ...bakery,
           facts: { ...bakery.facts, links },
-          look: { ...bakery.look, text, dials: { ...bakery.look.dials, loud } },
+          look: {
+            ...bakery.look,
+            ...{ text, letters: { ...bakery.look.letters, way: 'plain' } },
+            dials: { ...bakery.look.dials, loud },
+          },
         };
-        const tall = tallIn({ page, record: () => ({}) as never }, thing, w as number);
+        const tall = tallIn(
+          { page, record: () => ({}) as never, shapes: {} },
+          thing,
+          w as number,
+          text === 'serif' ? 'phone' : 'wide',
+        );
         expect(tall, `${text} ${w}`).toBeGreaterThan((h as number) * 0.97);
         expect(tall, `${text} ${w}`).toBeLessThan((h as number) * 1.75);
       }
@@ -174,13 +185,31 @@ describe('things put down on a table', () => {
     ]);
     const next = nextTo(musician, got);
     const title = next.thing('t_name0000');
-    const low = (title.at?.phone.y ?? 0) + tallIn(next, title, title.at?.phone.w ?? 0);
+    const low = (title.at?.phone.y ?? 0) + tallIn(next, title, title.at?.phone.w ?? 0, 'phone');
     for (const one of before) {
       const now = next.thing(one.id).at?.phone as Box;
       const was = one.at?.phone as Box;
       expect(now.x).toBe(was.x);
       expect(now.y).toBeGreaterThanOrEqual(was.y);
       if (was.y > 200) expect(now.y).toBeGreaterThan(low - 40);
+    }
+  });
+
+  it('nothing ends under a title that grew above it', () => {
+    for (const start of [bakery, musician]) {
+      const first = start.things.find((one) => one.is === 'own/title') as Thing;
+      const free = nextTo(start, moves(start, shelf, { do: 'band', on: first.band, way: 'free' }));
+      const from = first.at ? start : free.page;
+      const next = nextTo(
+        from,
+        moves(from, shelf, { do: 'look', on: first.id, set: { size: 'huge' } }),
+      );
+      for (const sheet of ['phone', 'wide'] as const)
+        for (const { of, is } of covered(next.page, first.band, sheet))
+          if (of.includes(first.id)) {
+            const was = covered(from, first.band, sheet).find((one) => one.of === of)?.is ?? 0;
+            expect(is, `${sheet} ${of}`).toBeLessThanOrEqual(Math.max(was, 0.02));
+          }
     }
   });
 
