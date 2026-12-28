@@ -5,7 +5,7 @@ import { Band as DrawnBand } from './band.tsx';
 import { busy, dressOf, pageStyle } from './ground.ts';
 import { read } from './read.ts';
 import type { Drawn, SheetProps } from './types.ts';
-import { widest } from './wide.ts';
+import { widthOf } from './wide.ts';
 import './sheet.css';
 
 /** Things with a small heading of their own. */
@@ -71,7 +71,7 @@ export function Sheet({
             <hgroup className="hz-lay hz-title hz-size-big">
               <h1
                 dir="auto"
-                style={{ '--letters': widest(name) } as CSSProperties}
+                style={{ '--words-wide': widthOf(name, look.text).toFixed(2) } as CSSProperties}
                 {...writable('name', 'What is it called?')}
               >
                 {name}

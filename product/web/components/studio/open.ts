@@ -1,6 +1,6 @@
 'use client';
 
-import type { Files, Page } from '@hrizzup/page';
+import type { Page } from '@hrizzup/page';
 import { useEffect, useState } from 'react';
 import { type Draft, openDraft } from '@/lib/studio/draft.ts';
 import type { Kept } from '@/lib/studio/draft-box.ts';

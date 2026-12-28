@@ -10,7 +10,7 @@ import { ideas as words } from '@/content/words/studio-ideas.ts';
 import { touchedBy } from '../ai/turns.ts';
 import { useDesk } from '../desk.ts';
 import styles from './ideas.module.css';
-import { carryOut, type Idea, ideasOf, meanwhile, type Shown } from './ideas-of.ts';
+import { carryOut, type Idea, ideasOf, isSeen, meanwhile, type Shown } from './ideas-of.ts';
 import { keptOf } from './kept.ts';
 import { Knows } from './knows.tsx';
 import { Near } from './near.tsx';
@@ -106,13 +106,15 @@ function partOf(shown: Shown | null, now: Page, { on }: Idea): Drawn['part'] {
   const id = at?.band ?? bands[0] ?? on.band;
   const band = page.bands.find((one) => one.id === id) ?? page.bands[0];
   if (!band) return null;
+  const there = page.things.filter((one) => one.band === band.id);
+  if (!(at ? [at] : there).some((one) => isSeen(page, one))) return null;
   return {
     at: at?.id,
     page: {
       ...page,
       rooms: [],
       bands: [{ ...band, room: '' }],
-      things: page.things.filter((one) => one.band === band.id),
+      things: there,
     },
   };
 }

@@ -33,9 +33,13 @@ The builder's two-day run, 28 to 30 December 2026. This lane is what a person bu
 - **Making a page begins with a choice of good starts,** each a whole page to change, and an empty one beside them.
 - **The studio stands in the server's first answer, bars and all,** and rests until the page is open in the browser. What a hand needs is fetched with the first touch, a drawer when it opens, and an element's frame only with a page that has an element. A piece that doesn't arrive says so and never takes the page with it.
 - **Made letters are fetched as data, not as code** (lane D's package; the outlines were the largest piece of every page).
+- **A title is fitted by the width of its letters,** worked out where the page is drawn, with no code in the visitor's browser: no word of it breaks, and one that is as big as it goes stands whole on the first screen, on as many lines as let it be largest.
+- **Look begins with the part one is looking at** when that part stands on a colour of its own, and says which of the five that is.
+- **Words being written when a window closes are kept** in the browser at the last instant, and sent when the page is opened again.
+- **An idea that has nothing to show yet has a lamp** in place of an empty picture.
 - **The checks walk through it once on a phone and once on a laptop** (`e2e/journeys/studio.spec.ts`): choose a start, change words, add a list, undo, reload, open it again.
 
 ## Open
 
-- The invented page `/sandbox/remix` (lane D's) is close to its load budget; it warned twice today.
+- The invented page `/sandbox/remix` (lane D's) went over its load budget on #267. Lane D's own mending (#263: it begins with a look that needs no photograph) is in it as well, word for word.
 - A page with an element loads about 35 KB more, most of it the frame's rules for messages. They could wait until the element wakes (lane C's).

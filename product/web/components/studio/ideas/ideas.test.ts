@@ -1,7 +1,7 @@
 import type { Page } from '@hrizzup/page';
 import { describe, expect, it } from 'vitest';
 import { setTime, seven, toggleDay, twice } from '../hours.ts';
-import { carryOut, ideasOf, meanwhile } from './ideas-of.ts';
+import { carryOut, ideasOf, isSeen, meanwhile } from './ideas-of.ts';
 import { FIRST, type Moment, QUIET, waitFor } from './timing.ts';
 
 const at = (more: Partial<Moment>): Moment => ({
@@ -85,6 +85,19 @@ describe('an idea on the page', () => {
     if (!about) throw new Error('No idea about the list');
     expect(await carryOut(about, page, meanwhile(about))).not.toBeNull();
     expect(await carryOut(about, { ...page, lists: [] }, meanwhile(about))).toBeNull();
+  });
+});
+
+describe('the picture of an idea', () => {
+  const see = (is: string, fill: object) =>
+    isSeen(page, { id: 't_c', band: 'b_a', is, ver: 1, fill, look: {} } as Page['things'][number]);
+  it('is only drawn when there is something to see', () => {
+    expect(see('own/title', { text: 'Rail' })).toBe(true);
+    expect(see('own/list', { items: { $from: 'lists/l_a' } })).toBe(true);
+    for (const fill of [{}, { text: '' }, { text: '…' }])
+      expect(see('own/words', fill)).toBe(false);
+    expect(see('own/met', {})).toBe(false);
+    expect(see('own/facts', {})).toBe(false);
   });
 });
 

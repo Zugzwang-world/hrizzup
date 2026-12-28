@@ -10,7 +10,7 @@ import { Picture } from './picture.tsx';
 import { Player } from './player.tsx';
 import type { Read } from './read.ts';
 import type { Met, Mode } from './types.ts';
-import { ACCENTS, HANGS, STACKED, wide, widest } from './wide.ts';
+import { ACCENTS, asBigAsItGoes, HANGS, STACKED, widthOf } from './wide.ts';
 
 /**
  * The page's own things (`own/…`; what each holds is `ownRecords` in `@hrizzup/page`). Plain, real text and real links: readable
@@ -67,8 +67,11 @@ const Made = lazy(() => import('./made.tsx'));
 function Title({ thing, page, fill, look, mode, top, dressed }: OwnProps) {
   const text = fill.text('text');
   const size = look.one('size', ['small', 'normal', 'big', 'huge'], 'normal');
-  // As big as it goes: a short title fills its width in one line, a longer one by its longest word.
-  const letters = size === 'huge' && [...text].length <= 14 ? wide(text) : widest(text);
+  const { text: face } = page.look;
+  const fit =
+    size === 'huge'
+      ? { '--fit': asBigAsItGoes(text, face, STACKED.test(text) ? 1.22 : 0.9) }
+      : { '--words-wide': widthOf(text, face).toFixed(2) };
   const align = look.one('align', ['left', 'middle', 'right'], 'left');
   const made = text !== '' && (page.look.letters?.way ?? 'plain') !== 'plain';
   const as = top ? 'h1' : 'h2';
@@ -95,7 +98,7 @@ function Title({ thing, page, fill, look, mode, top, dressed }: OwnProps) {
           text={text}
           ask="What should it say?"
           mode={mode}
-          style={{ '--letters': letters } as CSSProperties}
+          style={fit as CSSProperties}
         />
       )}
       {/* In the studio the drawing lies over the words, and gives way while they are typed. */}

@@ -25,6 +25,7 @@ async function waits(id: string): Promise<boolean> {
       asks.onerror = () => no(asks.error);
     });
   try {
+    if (localStorage.getItem(`hz-left ${id}`)) return true;
     if (!(await indexedDB.databases()).some((one) => one.name === 'hz-studio')) return false;
     const box = await done(indexedDB.open('hz-studio'));
     const from = box.transaction(['pages', 'steps']);
