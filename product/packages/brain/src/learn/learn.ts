@@ -2,7 +2,7 @@ import { PATTERNS } from '../knowledge/patterns.ts';
 import type { Learnt } from '../pattern.ts';
 import { MOST_WAYS, toPattern } from '../ways.ts';
 import { GOES, type Goes } from '../words.ts';
-import { exam } from './exam.ts';
+import { examining } from './exam.ts';
 import {
   newestOf,
   type One,
@@ -14,6 +14,7 @@ import {
   unlikeOthers,
 } from './people.ts';
 import { brake, inHundredths, waysOfBook } from './rehearse.ts';
+import { atOnce } from './stretches.ts';
 import { chanceOn, idOf, sharesOf, type WayKey, wayOf, waysIn } from './ways.ts';
 
 /**
@@ -187,16 +188,31 @@ function found(counts: ReadonlyMap<WayKey, Count>, struck: ReadonlySet<string>) 
 
 const inFives = (value: number): number => value - (value % 5);
 
-export function learn(
+export type Learned = { knowledge: Knowledge; report: Report; passed: boolean };
+
+/** All of it at once. */
+export function learn(records: readonly Read[], struck: readonly string[]): Learned {
+  return atOnce(learning(records, struck));
+}
+
+/**
+ * The same in short stretches: it takes about a second, and between two of them a server can see to
+ * whoever else is waiting.
+ */
+export function* learning(
   records: readonly Read[],
   struck: readonly string[],
-): { knowledge: Knowledge; report: Report; passed: boolean } {
+): Generator<void, Learned> {
   const told = read(records);
+  yield;
   const ones = onesOf(told);
+  yield;
   const newest = newestOf(ones);
   const unlike = unlikeOthers(newest);
+  yield;
   const { apart, reach } = reachOf(newest);
   const counts = count(ones);
+  yield;
   const ways = found(counts, new Set(struck));
 
   const dose: Record<string, number> = {};
@@ -213,7 +229,8 @@ export function learn(
   for (const { of } of ways) give(idOf(of), doseOf(counts.get(of), unlike, 0));
 
   const version = brake({ version: 0, ways: ways.map(({ way }) => way), dose, reach, struck });
-  const why = exam(version);
+  yield;
+  const why = yield* examining(version);
 
   const line = (id: string, makes: readonly WayKey[]) => {
     const did = new Map(makes.flatMap((of) => [...(counts.get(of)?.did ?? [])]));

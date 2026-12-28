@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  brainLearns,
   currentEnvironment,
   currentRegion,
   identityEnabled,
@@ -71,6 +72,21 @@ describe('identityEnabled', () => {
   it('is off on anything unexpected on Vercel, as production is the safest reading', () => {
     for (const env of [{ VERCEL: '1' }, { VERCEL: '1', VERCEL_TARGET_ENV: 'qa' }]) {
       expect(identityEnabled(env), JSON.stringify(env)).toBe(false);
+    }
+  });
+});
+
+describe('brainLearns', () => {
+  it('is on where the builder is, except where merged code isn’t, on a preview and this Mac: they share staging’s database', () => {
+    expect(brainLearns({ VERCEL: '1', VERCEL_TARGET_ENV: 'staging' })).toBe(true);
+    for (const env of [
+      {},
+      { VERCEL: '1', VERCEL_TARGET_ENV: 'preview' },
+      { VERCEL: '1', VERCEL_ENV: 'preview' },
+      { VERCEL: '1', VERCEL_TARGET_ENV: 'production' },
+      { VERCEL: '1' },
+    ]) {
+      expect(brainLearns(env), JSON.stringify(env)).toBe(false);
     }
   });
 });
