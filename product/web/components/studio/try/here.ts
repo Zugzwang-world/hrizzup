@@ -84,7 +84,7 @@ function callHere(id: string, start: Start): Caller {
     if (name === 'steps.add') {
       // The rules come with the first change: whoever only looks doesn't wait for them.
       const { addHere } = await import('./rules.ts');
-      return { ok: true, ...(await addHere(store, id, input.base, input.steps)) };
+      return { ok: true, ...(await addHere(store, id, input.base, input.steps, now)) };
     }
     if (name === 'steps.since') {
       return { ok: true, rev: now.rev, steps: [], here: { screens: 1 } };

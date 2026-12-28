@@ -100,6 +100,8 @@ for (const [size, use] of Object.entries(SIZES)) {
       await press(ways.nth(1));
       await expect(ways.nth(1)).toHaveAttribute('aria-pressed', 'true');
       await expect.poll(() => stands(page)).not.toBe(first);
+      // each of them, an element of the shelf too, was taken by the page
+      await expect(page.getByRole('alert').filter({ hasText: /./ })).toHaveCount(0);
       await press(drawer(page).getByRole('button', { name: 'As it was' }));
       await expect.poll(() => stands(page)).toBe(was);
     });
