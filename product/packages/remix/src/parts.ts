@@ -1,3 +1,4 @@
+import { roomWord } from '@hrizzup/page';
 import { type Desk, MOST, No } from './desk.ts';
 import { holds } from './holds.ts';
 import { type Done, type MovesAs, mayRebuild, needed, recordFor, short, thingOf } from './means.ts';
@@ -251,29 +252,6 @@ function closed(desk: Desk, room: string): void {
 
 export function room(desk: Desk, one: MoveOf<'room'>): Done {
   const found = one.on ? whatIs(desk.page, desk.shelf, one.on, ['room']) : undefined;
-  const wordFor = (name: string): string => {
-    const base =
-      name
-        .toLowerCase()
-        .normalize('NFKD')
-        .replace(/\p{M}/gu, '')
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '')
-        .slice(0, 30)
-        .replace(/-$/, '') || 'more';
-    // names of its own that a page's address already has
-    const taken = new Set([
-      'text',
-      'met',
-      ...desk.page.rooms
-        .filter((r) => !(found && 'room' in found) || r.id !== found.room.id)
-        .map((r) => r.word),
-    ]);
-    for (let n = 1; ; n++) {
-      const word = n === 1 ? base : `${base.slice(0, 27)}-${n}`;
-      if (!taken.has(word)) return word;
-    }
-  };
   const bring = (id: string) => {
     for (const said of one.with ?? [])
       toPlace(desk, thingOf(desk, said).id, { by: 'in', what: id });
@@ -310,7 +288,8 @@ export function room(desk: Desk, one: MoveOf<'room'>): Done {
     throw new No('full', `There can be ${MOST.rooms} further pages.`);
   const name = needed(one.name, 60, 'name');
   const id = desk.name('r');
-  desk.do({ do: 'add', in: 'rooms', one: { id, word: wordFor(name), name } });
+  const others = desk.page.rooms.map((r) => r.word);
+  desk.do({ do: 'add', in: 'rooms', one: { id, word: roomWord(name, others), name } });
   bring(id);
   return {
     says: `Made a page called “${short(name)}”`,

@@ -164,6 +164,8 @@ export function openDraft(id: string, tools: Partial<Tools> = {}): Draft {
   let asking: Promise<void> | null = null;
   let failed = 0;
   let isOffline = false;
+  /** Somebody's AI has the code for this page and may knock any moment. */
+  let isAwaited = false;
   let stopSend: (() => void) | null = null;
   let stopAsk: (() => void) | null = null;
 
@@ -378,7 +380,7 @@ export function openDraft(id: string, tools: Partial<Tools> = {}): Draft {
   function ask(): Promise<void> {
     asking ??= askNow().finally(() => {
       asking = null;
-      askIn(live.ai || live.screens > 1 ? ASK_TOGETHER : ASK_ALONE);
+      askIn(live.ai || live.screens > 1 || isAwaited ? ASK_TOGETHER : ASK_ALONE);
     });
     return asking;
   }
@@ -389,6 +391,7 @@ export function openDraft(id: string, tools: Partial<Tools> = {}): Draft {
     const answer = await use.call('steps.since', { id, rev, screen });
     if (!answer.ok || isClosed) return;
     setLive({ screens: answer.here.screens, ai: answer.here.ai });
+    isAwaited = answer.here.soon === true;
     // A sending that came back in the meantime knows more than this answer.
     if (base.rev !== rev || answer.rev <= rev) return;
     const page =

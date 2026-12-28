@@ -38,6 +38,26 @@ Manifold's market and perps maths, copied in for the retired markets, left with 
 | `hand-zeyada` | Zeyada | `@fontsource/zeyada 6.0.0` | Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com) |
 | `hand-again` | Just Me Again Down Here | `@fontsource/just-me-again-down-here 6.0.0` | Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com) |
 
+### The typefaces the camera writes with
+
+- **What:** Noto's emoji and nine of its scripts, unchanged but cut into pieces. The camera that photographs people's pages runs on a machine that knows Latin, Greek and Cyrillic letters only.
+- **From:** the packages named below.
+- **Where it lives:** in storage, not in this repository; `product/web/lib/photographer/letters.json` names each piece by its SHA-256. No visitor's browser is sent them.
+- **Licence:** SIL Open Font License 1.1, its text below.
+
+| File | Typeface | Package | Notice |
+| --- | --- | --- | --- |
+| `NotoColorEmoji.ttf` | Noto Color Emoji | Ubuntu’s `fonts-noto-color-emoji 2.047` | Copyright 2022 Google Inc. |
+| `NotoSansArabic.ttf` | Noto Sans Arabic | `@expo-google-fonts/noto-sans-arabic 0.4.3` | Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic) |
+| `NotoSansBengali.ttf` | Noto Sans Bengali | `@expo-google-fonts/noto-sans-bengali 0.4.4` | Copyright 2022 The Noto Project Authors (https://github.com/notofonts/bengali) |
+| `NotoSansDevanagari.ttf` | Noto Sans Devanagari | `@expo-google-fonts/noto-sans-devanagari 0.4.2` | Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari) |
+| `NotoSansHebrew.ttf` | Noto Sans Hebrew | `@expo-google-fonts/noto-sans-hebrew 0.4.1` | Copyright 2022 The Noto Project Authors (https://github.com/notofonts/hebrew) |
+| `NotoSansJP.ttf` | Noto Sans JP | `@expo-google-fonts/noto-sans-jp 0.4.4` | Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source' |
+| `NotoSansKR.ttf` | Noto Sans KR | `@expo-google-fonts/noto-sans-kr 0.4.4` | Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source' |
+| `NotoSansSC.ttf` | Noto Sans SC | `@expo-google-fonts/noto-sans-sc 0.4.4` | Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source' |
+| `NotoSansTamil.ttf` | Noto Sans Tamil | `@expo-google-fonts/noto-sans-tamil 0.4.3` | Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tamil) |
+| `NotoSansThai.ttf` | Noto Sans Thai | `@expo-google-fonts/noto-sans-thai 0.4.2` | Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai) |
+
 ### The letters titles are made of
 
 - **What:** the outlines of twelve typefaces, Latin letters only, as data (`product/packages/letters/scripts/sets.py` makes them and names each source file by its SHA-256). They carry names of ours, not the typefaces'.

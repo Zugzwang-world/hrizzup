@@ -25,7 +25,6 @@ import {
   type PageRow,
   type PageSort,
   type Placed,
-  type Presence,
   type Since,
   STEPS_OPENED,
   type Standing,
@@ -39,7 +38,7 @@ import {
  * one transaction as the app's own role, and the database decides whose a page is: the signed-in person's, or that of the browser
  * whose secret's hash came along. What it refuses becomes a `Refusal`, with the line the person reads.
  */
-export function databaseStore(pool: Pick<Pool, 'connect'>, presence: Presence): Store {
+export function databaseStore(pool: Pick<Pool, 'connect'>): Store {
   /** One transaction as whoever asks. */
   async function as<T>(
     me: Me,
@@ -259,7 +258,6 @@ export function databaseStore(pool: Pick<Pool, 'connect'>, presence: Presence): 
           return names.filter((name) => free.includes(name));
         }),
     },
-    presence,
   };
 }
 
