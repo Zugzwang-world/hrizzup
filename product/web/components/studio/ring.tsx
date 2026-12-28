@@ -16,6 +16,9 @@ import type { Typing } from './typing.ts';
 
 /** How much room its few words take, with some air. */
 const WORDS = 66;
+const EDGE = 8;
+/** The round plus between two parts stands at the page's right edge. */
+const PLUS = 44;
 
 /** Where the page shows between the studio's bars, from the top of the window. */
 function roomOf(): { bar: number; floor: number } {
@@ -90,6 +93,14 @@ export function Ring({
       const rect = node.getBoundingClientRect();
       const { bar, floor } = roomOf();
       node.toggleAttribute('data-above', rect.bottom + WORDS > floor && rect.top - WORDS > bar);
+      const words = node.querySelector<HTMLElement>('[role="toolbar"]');
+      if (!words) return;
+      // In the middle under the thing, but never off the screen, and beside the round plus where there is room for both.
+      const wide = words.offsetWidth;
+      const left = rect.left + (rect.width - wide) / 2;
+      const most = window.innerWidth - wide - EDGE;
+      const free = most - PLUS >= EDGE ? most - PLUS : most;
+      words.style.translate = `${Math.max(Math.min(left, free), EDGE) - left}px 0`;
     };
     lay();
     window.addEventListener('scroll', side, { passive: true });
@@ -140,7 +151,13 @@ export function Ring({
         data-loose={loose ? '' : undefined}
       >
         {loose && <Grips key={chosen.id} id={chosen.id} />}
-        {open?.what === 'change' ? null : chosen.sort === 'thing' ? (
+        {open?.what === 'change' ? null : desk.trying ? (
+          <div className={styles.words} data-own="">
+            <button type="button" onClick={() => desk.setTrying(false)}>
+              {says.tried}
+            </button>
+          </div>
+        ) : chosen.sort === 'thing' ? (
           <div className={styles.words} data-own="" role="toolbar" aria-label={says.change}>
             <button
               type="button"
@@ -154,6 +171,11 @@ export function Ring({
             <button type="button" onClick={() => setOpen({ what: 'ideas' })}>
               {says.four}
             </button>
+            {thing && !thing.is.startsWith('own/') && (
+              <button type="button" onClick={() => desk.setTrying(true)}>
+                {says.tryIt}
+              </button>
+            )}
             <button type="button" onClick={() => setOpen({ what: 'more' })}>
               {says.more}
             </button>

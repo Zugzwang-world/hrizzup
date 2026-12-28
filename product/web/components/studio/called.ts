@@ -1,4 +1,5 @@
 import type { Own, Thing } from '@hrizzup/page';
+import { knownOf } from './known.ts';
 
 const NAMES: Readonly<Record<Own, string>> = {
   'own/title': 'the title',
@@ -18,12 +19,14 @@ const NAMES: Readonly<Record<Own, string>> = {
 };
 
 /** "the photo": how a line in the history names a thing. */
-export function called(thing: Pick<Thing, 'is'>): string {
-  return (NAMES as Readonly<Record<string, string>>)[thing.is] ?? 'it';
+export function called(thing: Pick<Thing, 'is' | 'ver'>): string {
+  const own = (NAMES as Readonly<Record<string, string>>)[thing.is];
+  const name = own ? undefined : knownOf(thing)?.name;
+  return own ?? (name ? `“${name}”` : 'it');
 }
 
 /** The same as a heading: "Photo". */
-export const calledUp = (thing: Pick<Thing, 'is'>): string => {
-  const name = called(thing).replace(/^the /, '');
+export const calledUp = (thing: Pick<Thing, 'is' | 'ver'>): string => {
+  const name = called(thing).replace(/^the |[“”]/g, '');
   return name.charAt(0).toUpperCase() + name.slice(1);
 };

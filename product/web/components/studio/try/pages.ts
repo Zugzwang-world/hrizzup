@@ -326,6 +326,62 @@ export const oneLetter: Page = {
   ],
 };
 
+/** A page with three of our own elements on it: what they say is written in their drawer, and they can be tried where they stand. */
+export const threeElements: Page = {
+  v: 2,
+  kind: 'business',
+  name: 'Quarry Lane Oven',
+  line: 'Bread from Thursday to Sunday, until it is gone',
+  open: true,
+  facts: { place: { words: '9 Quarry Lane', city: 'Matlock' }, mail: 'oven@example.com' },
+  lists: [],
+  look: { ...oneLetter.look },
+  rooms: [],
+  bands: [
+    band('b_oven0001', 'one'),
+    band('b_oven0002', 'one'),
+    band('b_oven0003', 'side'),
+    band('b_oven0004', 'one'),
+  ],
+  things: [
+    thing('t_oven0001', 'b_oven0001', 'title', { text: 'What is left today' }),
+    {
+      id: 't_oven0002',
+      band: 'b_oven0002',
+      is: 'small/eleven-left',
+      ver: 1,
+      fill: {
+        words: { slate: 'More at half past two' },
+        board: [
+          { id: 'i_oven0001', name: 'Quarry loaf', left: 4, price: '£3.80', line: 'the dark one' },
+          { id: 'i_oven0002', name: 'Seeded round', left: 2, price: '£4.20' },
+          { id: 'i_oven0003', name: 'Cheese twist', left: 5, price: '£1.90', line: 'still warm' },
+        ],
+      },
+      look: {},
+    },
+    {
+      id: 't_oven0003',
+      band: 'b_oven0003',
+      is: 'small/bell-plate',
+      ver: 1,
+      fill: {
+        words: { name: 'Quarry Lane Oven' },
+        ways: [
+          { id: 'i_oven0011', name: 'A cake for a day', line: 'Tell us three days before' },
+          { id: 'i_oven0012', name: 'Bread for a café', line: 'We deliver before seven' },
+          { id: 'i_oven0013', name: 'Learn to bake', line: 'Four people, one Sunday a month' },
+        ],
+      },
+      look: {},
+    },
+    thing('t_oven0004', 'b_oven0003', 'words', {
+      text: 'Ring for a cake, for a standing order, or to spend a Sunday at the table with flour up to your elbows.',
+    }),
+    thing('t_oven0005', 'b_oven0004', 'facts', {}),
+  ],
+};
+
 export const tryPages = { bench: radioBench, letter: oneLetter } as const;
 
 /** People that the invented page's owner met. */

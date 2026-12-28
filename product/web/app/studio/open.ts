@@ -2,6 +2,7 @@ import type { Files, Page } from '@hrizzup/page';
 import { headers } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
 import type { Mine } from '@/components/studio/calls.ts';
+import { fetchKnown } from '@/components/studio/known.ts';
 import { named } from '@/components/studio/links/names.ts';
 import type { Start } from '@/components/studio/open.ts';
 import { isTrial, trialId } from '@/components/studio/try/ids.ts';
@@ -74,6 +75,7 @@ export async function behind(id: string): Promise<Behind | null> {
     if (seen.rev === rev) return null;
     const here = new Set(page.things.filter((one) => !one.hidden).map((one) => one.id));
     const gone = seen.page.things.filter((one) => !one.hidden && !here.has(one.id));
+    await fetchKnown(gone);
     return { gone: gone.map((one) => named(seen.page, one).name) };
   } catch (error) {
     if (error instanceof Refusal) return null;

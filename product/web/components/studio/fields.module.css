@@ -210,3 +210,43 @@
   object-fit: contain;
   background: var(--tray);
 }
+
+/* What an element is drawn with: closed until somebody wants it */
+
+.pieces {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.pieces > summary {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.pieces > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pieces > summary::after {
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border: solid currentcolor;
+  border-width: 0 2px 2px 0;
+  content: "";
+  rotate: 45deg;
+}
+
+.pieces[open] > summary::after {
+  rotate: 225deg;
+}
+
+.pieces > div + div {
+  margin-top: 24px;
+}

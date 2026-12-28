@@ -295,23 +295,30 @@ function ChoiceEdit({
   line,
 }: EditProps & { field: Extract<Field, { kind: 'choice' }> }) {
   const { step } = useDesk();
-  const now = words(value) || field.default || field.options[0]?.name || '';
+  const now = value ?? field.default ?? field.options[0]?.name ?? '';
   return (
     <Pick
       label={ask}
       name={at}
-      items={field.options.map((one) => ({ id: one.name, says: one.label }))}
-      value={[now]}
-      onChange={([to]) =>
-        to !== undefined && step({ ops: [{ do: 'set', at, to }], says: line }, { glide: true })
-      }
+      items={field.options.map((one) => ({ id: String(one.name), says: one.label }))}
+      value={[String(now)]}
+      onChange={([id]) => {
+        // An element's own code compares with a number or a yes as well: it gets back what its record says, not its letters.
+        const one = field.options.find((it) => String(it.name) === id);
+        if (one) step({ ops: [{ do: 'set', at, to: one.name }], says: line }, { glide: true });
+      }}
     />
   );
 }
 
 /** The question a field asks. A field without one of its own is asked for what it is, never by its name in the code. */
-export const askOf = (field: Field): string =>
-  field.ask ?? field.label ?? fieldWords.fields.asks[field.kind];
+export const askOf = (field: Field, key = ''): string =>
+  field.ask ??
+  field.label ??
+  (field.kind === 'group'
+    ? (fieldWords.fields.groups as Readonly<Record<string, string>>)[key]
+    : undefined) ??
+  fieldWords.fields.asks[field.kind];
 
 /** One field, asked in its record's own words. `at` is where it writes, `value` what stands there. */
 export function FieldEdit(props: EditProps & { first?: boolean }) {
@@ -374,14 +381,15 @@ export function Group({
   return Object.entries(fields)
     .filter(([key]) => !but.includes(key))
     .map(([key, field]) => (
-      <FieldEdit
-        key={`${at}/${key}`}
-        at={`${at}/${key}`}
-        value={look(value, [key])}
-        field={field}
-        ask={askOf(field)}
-        line={line}
-      />
+      <div key={key} data-at={`${at}/${key}`}>
+        <FieldEdit
+          at={`${at}/${key}`}
+          value={look(value, [key])}
+          field={field}
+          ask={askOf(field, key)}
+          line={line}
+        />
+      </div>
     ));
 }
 
@@ -413,7 +421,7 @@ export function ThingFields({
     .filter(([key]) => !HIDDEN.has(`${thing.is}:${key}`))
     .map(([key, field], place) => {
       const { at, value, from } = sourceOf(page, thing, `${side}/${key}`);
-      const ask = askOf(field);
+      const ask = askOf(field, key);
       const list = from?.startsWith('lists/');
       // A list of the person's own is changed as what it is, however this thing shows it.
       const shown: Field =
@@ -422,7 +430,7 @@ export function ThingFields({
           : field;
       const others = from ? alsoIn(page, from, thing.id) : [];
       return (
-        <div key={at} className={styles.one}>
+        <div key={at} className={styles.one} data-at={at}>
           <FieldEdit
             at={at}
             value={value}

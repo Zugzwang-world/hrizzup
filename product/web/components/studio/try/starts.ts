@@ -1,6 +1,6 @@
 import { emptyPage, filesOf } from '@hrizzup/page';
 import type { Start } from '../open.ts';
-import { oneLetter, radioBench } from './pages.ts';
+import { oneLetter, radioBench, threeElements } from './pages.ts';
 import { tryFiles } from './pictures.ts';
 
 const start = (page: Start['page']): Start => ({
@@ -16,5 +16,6 @@ const start = (page: Start['page']): Start => ({
 export const starts: Readonly<Record<string, Start>> = {
   radio: start(radioBench),
   letter: start(oneLetter),
+  oven: start(threeElements),
   empty: start(emptyPage('person', 'My page')),
 };

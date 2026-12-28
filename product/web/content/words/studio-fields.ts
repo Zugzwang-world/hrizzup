@@ -42,6 +42,17 @@ export const fieldWords = {
     oneALine: 'One to a line',
     also: (names: readonly string[]) => `This also shows in: ${names.join(', ')}.`,
     looks: 'How it looks',
+    pieces: 'What it is drawn with',
+    notHere: 'This couldn’t be fetched just now. Close it and open it once more.',
+    /** What an element's record gathers under one name. */
+    groups: {
+      words: 'Its words',
+      pictures: 'Its pictures',
+      swaps: 'Its pieces',
+      numbers: 'Its numbers',
+      links: 'Where it leads',
+      sounds: 'Its sounds',
+    },
     asks: {
       text: 'A few words',
       long_text: 'Some words',

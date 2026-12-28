@@ -7,6 +7,7 @@ import { type Draft, openDraft } from '@/lib/studio/draft.ts';
 import type { Kept } from '@/lib/studio/draft-box.ts';
 import { goOn } from './travel.ts';
 import { isTrial } from './try/ids.ts';
+import { useKnown } from './use-known.ts';
 
 /** What the server hands a screen, so the page stands there at once. */
 export type Start = Kept;
@@ -67,5 +68,6 @@ export function usePage(
     () => draft?.files ?? start.files,
     () => start.files,
   );
+  useKnown(page);
   return { draft, page, files };
 }

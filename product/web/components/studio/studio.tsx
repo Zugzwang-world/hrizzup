@@ -12,6 +12,7 @@ import {
   useSyncExternalStore,
 } from 'react';
 import { flushSync } from 'react-dom';
+import { type Around, AroundElements } from '@/components/sheet/around.ts';
 import { Sheet } from '@/components/sheet/sheet.tsx';
 import { Offline } from '@/components/ui/offline.tsx';
 import { toast } from '@/components/ui/toast.ts';
@@ -29,12 +30,14 @@ import styles from './studio.module.css';
 import { bringFiles, onTheWay } from './travel.ts';
 import { isTrial } from './try/ids.ts';
 import { useIncoming } from './use-incoming.ts';
+import { useKnown } from './use-known.ts';
 import { useTouched } from './use-touched.ts';
 import './hand.css';
 import './ai/mark.css';
 import { still } from './still.ts';
 import { thingOf } from './thing.ts';
 import type { Typing } from './typing.ts';
+import type { Holds } from './writing.ts';
 
 const drawers = () => import('./drawers.tsx');
 const Drawers = lazy(() => drawers().then((one) => ({ default: one.Drawers })));
@@ -144,6 +147,20 @@ function AtWork({ draft, isOpen, openAt, at }: StudioProps & { draft: Standing; 
       ? page.things.some((one) => one.id === chosen.id)
       : page.bands.some((one) => one.id === chosen.id));
   const now = there ? chosen : null;
+  useKnown(page);
+  // An element stands still under the hand, like everything here, until somebody tries it.
+  const [trying, setTrying] = useState(false);
+  const elements = useRef(new Map<string, Holds>());
+  const around = useMemo<Around>(
+    () => ({
+      touch: trying,
+      hold: (id, frame) => {
+        if (frame) elements.current.set(id, frame);
+        else elements.current.delete(id);
+      },
+    }),
+    [trying],
+  );
 
   const step = useCallback<Desk['step']>(
     (act, how = {}) => {
@@ -211,9 +228,11 @@ function AtWork({ draft, isOpen, openAt, at }: StudioProps & { draft: Standing; 
       step,
       bring,
       sheet,
+      trying,
+      setTrying,
       tryOn: async (idea) => (await guiding.current?.stand(idea, true)) ?? false,
     }),
-    [draft, page, room, files, now, open, setOpen, step, bring, sheet],
+    [draft, page, room, files, now, open, setOpen, step, bring, sheet, trying],
   );
   const live = useRef(desk);
   live.current = desk;
@@ -231,7 +250,7 @@ function AtWork({ draft, isOpen, openAt, at }: StudioProps & { draft: Standing; 
     return () => clearTimeout(later);
   }, []);
 
-  useHand(stage, live, typing, line, off);
+  useHand(stage, live, typing, elements, line, off);
   useKeys(live, typing);
   useIncoming(stage, live, line);
   // What opens in the studio is fetched once somebody touches it: no tap waits, and only looking costs little. Without a connection
@@ -253,16 +272,18 @@ function AtWork({ draft, isOpen, openAt, at }: StudioProps & { draft: Standing; 
   const empty = bandsOf(page, room).length === 0;
   const drawn = useMemo(
     () => (
-      <Sheet
-        page={standing?.page ?? page}
-        room={room}
-        files={files}
-        mode="edit"
-        awake={isOpen}
-        foot={empty ? <Nothing add={() => setOpen({ what: 'add' })} /> : null}
-      />
+      <AroundElements value={around}>
+        <Sheet
+          page={standing?.page ?? page}
+          room={room}
+          files={files}
+          mode="edit"
+          awake={isOpen}
+          foot={empty ? <Nothing add={() => setOpen({ what: 'add' })} /> : null}
+        />
+      </AroundElements>
     ),
-    [standing, page, room, files, empty, setOpen, isOpen],
+    [standing, page, room, files, empty, setOpen, isOpen, around],
   );
 
   return (
@@ -352,6 +373,7 @@ function useHand(
   stage: React.RefObject<HTMLDivElement | null>,
   live: React.RefObject<Desk>,
   typing: React.RefObject<Typing | null>,
+  elements: React.RefObject<Map<string, Holds>>,
   line: React.RefObject<HTMLDivElement | null>,
   off: React.RefObject<HTMLDivElement | null>,
 ) {
@@ -362,6 +384,7 @@ function useHand(
     const tap = (target: Target, x: number, y: number) => {
       const desk = live.current;
       typing.current?.end(true);
+      desk.setTrying(false);
       const { chosen, page } = desk;
       const room = target.room?.dataset.room;
       if (room !== undefined) {
@@ -380,7 +403,9 @@ function useHand(
           if (desk.open?.what !== 'change') desk.setOpen(null);
           return;
         }
-        withGrip(({ writeAt }) => {
+        const node = target.thing?.querySelector('[data-element] iframe');
+        withGrip(({ writeAt, openAt }) => {
+          if (node) return openAt(live, id, { node, holds: elements.current.get(id) }, x, y);
           if (target.field && writeAt(desk, typing, thing, target.field, x, y)) return;
           const item = target.item?.dataset.item;
           desk.setOpen({ what: 'change', ...(item ? { item } : {}) });
@@ -430,7 +455,7 @@ function useHand(
       root.removeEventListener('hz-write', write);
       away();
     };
-  }, [stage, live, typing, line, off]);
+  }, [stage, live, typing, elements, line, off]);
 }
 
 /** The same without a finger: arrows move, Delete takes off, Escape lets go. */

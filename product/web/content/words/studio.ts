@@ -31,6 +31,8 @@ export const says = {
   change: 'Change',
   four: 'Four like this',
   more: 'More',
+  tryIt: 'Try it',
+  tried: 'Go on building',
   move: 'Move',
   copy: 'Copy',
   hide: 'Hide it for now',

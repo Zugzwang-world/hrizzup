@@ -1,8 +1,10 @@
 'use client';
 
 import { type Band, type Thing, thingsOf } from '@hrizzup/page';
+import { useEffect, useRef, useState } from 'react';
 import { ways } from '@/components/sheet/ways.ts';
 import { Pick } from '@/components/ui/pick.tsx';
+import { Empty, Wait } from '@/components/ui/states.tsx';
 import { Switch } from '@/components/ui/switch.tsx';
 import { says } from '@/content/words/studio.ts';
 import { fieldWords } from '@/content/words/studio-fields.ts';
@@ -12,24 +14,30 @@ import styles from './drawers.module.css';
 import { FactsEdit } from './facts-edit.tsx';
 import fieldStyles from './fields.module.css';
 import { FieldEdit, ThingFields } from './fields.tsx';
-import { recordOf } from './records.ts';
+import { fetchKnown } from './known.ts';
+import { type Fields, recordOf } from './records.ts';
+import { useWide } from './use-wide.ts';
 import { WayPicture } from './way-picture.tsx';
 
-/** Everything a thing holds, to write and to pick. */
+/** Everything a thing holds, to write and to pick. `field` is what was tapped: a place in the thing, as its element says it. */
 export function ChangeThing({ thing, field }: { thing: Thing; field: string | undefined }) {
   const { page, step } = useDesk();
-  const record = recordOf(thing);
+  const record = useRecord(thing);
+  const all = useRef<HTMLDivElement>(null);
+  useTapped(all, field, record !== undefined);
+  if (record === undefined) return <Wait says={says.wait} />;
+  if (record === null) return <Empty title={fieldWords.fields.notHere} />;
   const band = page.bands.find((one) => one.id === thing.band);
-  if (!record) return null;
-  const looks = Object.keys(record.look).length > 0;
+  const [own, pieces] = looksOf(record.look);
+  const looks = Object.keys(own).length > 0;
   const beside = band && ways[band.way].beside;
   const columns = band ? ways[band.way].columns(thingsOf(page, band.id).length, band.wide) : 1;
   return (
-    <div className={fieldStyles.all}>
+    <div className={fieldStyles.all} ref={all}>
       <ThingFields thing={thing} side="fill" fields={record.fill} open={field} />
       {thing.is === 'own/facts' && <FactsEdit />}
       {(looks || beside) && <h3>{fieldWords.fields.looks}</h3>}
-      {looks && <ThingFields thing={thing} side="look" fields={record.look} open={field} />}
+      {looks && <ThingFields thing={thing} side="look" fields={own} open={field} />}
       {beside && columns > 1 && (
         <Pick
           label={says.width}
@@ -46,8 +54,61 @@ export function ChangeThing({ thing, field }: { thing: Thing; field: string | un
           }
         />
       )}
+      {Object.keys(pieces).length > 0 && (
+        <details className={fieldStyles.pieces}>
+          <summary>{fieldWords.fields.pieces}</summary>
+          <ThingFields thing={thing} side="look" fields={pieces} open={field} />
+        </details>
+      )}
     </div>
   );
+}
+
+/** What an element is drawn with. Whoever only fills it in never needs them, and there can be twenty. */
+const PIECES = ['pictures', 'swaps'];
+
+function looksOf(look: Fields): [own: Fields, pieces: Fields] {
+  const all = Object.entries(look);
+  const isPiece = ([key]: [string, unknown]) => PIECES.includes(key);
+  return [
+    Object.fromEntries(all.filter((one) => !isPiece(one))),
+    Object.fromEntries(all.filter(isPiece)),
+  ];
+}
+
+/** A thing's record: at once for our own, a moment later for an element. `null` when it can't be had now. */
+function useRecord(thing: Thing) {
+  const [asked, setAsked] = useState(false);
+  const record = recordOf(thing);
+  useEffect(() => {
+    if (record) return;
+    let over = false;
+    void fetchKnown([thing]).then(() => !over && setAsked(true));
+    return () => {
+      over = true;
+    };
+  }, [record, thing]);
+  return record ?? (asked ? null : undefined);
+}
+
+/** The drawer opens at the words that were tapped, ready to type in where that doesn't bring up a keyboard over the page. */
+function useTapped(
+  all: React.RefObject<HTMLDivElement | null>,
+  field: string | undefined,
+  isThere: boolean,
+) {
+  const wide = useWide();
+  useEffect(() => {
+    if (!field || !isThere) return;
+    const at = all.current?.querySelector<HTMLElement>(`[data-at$="/${CSS.escape(field)}"]`);
+    if (!at) return;
+    const fold = at.closest('details');
+    if (fold) fold.open = true;
+    at.scrollIntoView({ block: 'center' });
+    at.setAttribute('data-tapped', '');
+    if (wide) at.querySelector<HTMLElement>('input, textarea')?.focus({ preventScroll: true });
+    return () => at.removeAttribute('data-tapped');
+  }, [all, field, isThere, wide]);
 }
 
 const WAYS = Object.keys(ways) as Band['way'][];

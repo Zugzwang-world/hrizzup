@@ -48,6 +48,25 @@ export function writeAt(
   return true;
 }
 
+/** What an element's frame can say about itself, and what is asked of it here (`components/frame`). */
+export type Holds = { spot: (x: number, y: number) => Promise<{ at: string } | null> };
+
+/** An element's words are no part of the page: it is asked what lies under the finger, and its drawer opens there. */
+export async function openAt(
+  live: { current: Desk },
+  id: string,
+  element: { node: Element; holds: Holds | undefined },
+  x: number,
+  y: number,
+): Promise<void> {
+  const { left, top } = element.node.getBoundingClientRect();
+  const found = await element.holds?.spot(x - left, y - top).catch(() => null);
+  const desk = live.current;
+  // It can take a moment, and by then something else may be chosen.
+  if (desk.chosen?.id !== id) return;
+  desk.setOpen({ what: 'change', ...(found?.at ? { field: found.at } : {}) });
+}
+
 /** The page's own name and its one line, written where they stand like any other words. */
 export function writeName(
   desk: Desk,

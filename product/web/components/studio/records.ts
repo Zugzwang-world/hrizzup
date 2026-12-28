@@ -1,7 +1,8 @@
 import { type Json, ownRecords, type Thing } from '@hrizzup/page';
+import { knownOf } from './known.ts';
 
 /** What a thing can hold and how it may look, as its record says it: our own things and the shelf's elements alike. */
-export type Choice = { name: string; label: string };
+export type Choice = { name: string | number | boolean; label: string };
 type Said = { ask?: string; label?: string; from?: string; need?: true };
 export type Field = Said &
   (
@@ -10,8 +11,8 @@ export type Field = Said &
     | { kind: 'boolean'; default?: boolean }
     | { kind: 'date' }
     | { kind: 'link' }
-    | { kind: 'colour'; as?: string; default: string }
-    | { kind: 'choice'; options: readonly Choice[]; default?: string }
+    | { kind: 'colour'; as?: string; default?: string }
+    | { kind: 'choice'; options: readonly Choice[]; default?: Choice['name'] }
     | { kind: 'file'; of: 'picture' | 'cut' | 'ink' | 'sound' | 'model'; shape?: string }
     | { kind: 'doc'; max?: number }
     | { kind: 'list'; max: number; of: Field }
@@ -30,7 +31,9 @@ export type Rec = {
 
 const own = ownRecords as unknown as Readonly<Record<string, Rec>>;
 
-export const recordOf = (thing: Pick<Thing, 'is'>): Rec | undefined => own[thing.is];
+/** The shelf's come a moment later (`known.ts`). */
+export const recordOf = (thing: Pick<Thing, 'is' | 'ver'>): Rec | undefined =>
+  own[thing.is] ?? knownOf(thing);
 
 /** The fields of one line of a person's list, however the list is shown. */
 export const itemFields: Fields = (() => {
@@ -51,7 +54,7 @@ export function blank(field: Field): Json {
     case 'choice':
       return field.default ?? field.options[0]?.name ?? '';
     case 'colour':
-      return field.default;
+      return field.default ?? '';
     case 'list':
       return [];
     case 'group':

@@ -37,6 +37,9 @@ export type Desk = {
   /** Photos and sounds: on the page at once, on their way behind it. Gives their ids. */
   bring: (files: readonly File[]) => Promise<FileFacts[]>;
   sheet: () => HTMLElement | null;
+  /** Elements answer to touch, as they do for a visitor, until the next tap beside them. */
+  trying: boolean;
+  setTrying: (on: boolean) => void;
 };
 
 export const DeskContext = createContext<Desk | null>(null);

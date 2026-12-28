@@ -3,9 +3,7 @@ import { lazy, Suspense } from 'react';
 import type { Drawn } from './types.ts';
 
 /** The frame and its door come only with a page that has an element on it. The server draws the photograph either way. */
-const FrameOf = lazy(async () => ({
-  default: (await import('@/components/frame/index.ts')).FrameOf,
-}));
+const Framed = lazy(() => import('./framed.tsx'));
 
 type ElementProps = Pick<Drawn, 'page' | 'files' | 'mode' | 'awake'> & {
   thing: Thing;
@@ -19,7 +17,7 @@ export function Element({ thing, page, files, mode, awake, still, first, fills }
   return (
     <div className="hz-element" data-element={thing.is}>
       <Suspense fallback={<Before still={still} />}>
-        <FrameOf {...{ thing, page, files, mode, awake, still, first, fills }} />
+        <Framed {...{ thing, page, files, mode, awake, still, first, fills }} />
       </Suspense>
     </div>
   );
