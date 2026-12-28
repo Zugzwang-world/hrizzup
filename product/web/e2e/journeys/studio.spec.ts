@@ -1,5 +1,6 @@
 import { type Page, test } from '@playwright/test';
 import { begin, expect, isKept, isOpen, press, sheet } from '../support/studio.ts';
+import { keepPreviewToolbarOff } from '../support/watch.ts';
 import { phone } from './phone.ts';
 
 /**
@@ -21,6 +22,9 @@ test.skip(
   () => process.env.SCREEN_CHECK_ENVIRONMENT === 'staging',
   'It writes, so the checks run it on previews',
 );
+
+// Vercel lays its own handle over a preview's page, and a finger would meet that instead of ours.
+test.beforeEach(({ context }) => keepPreviewToolbarOff(context));
 
 const title = (page: Page) => sheet(page).locator('.hz-title').first();
 const tool = (page: Page, name: string) =>

@@ -4,6 +4,11 @@
   flex-direction: column;
 }
 
+/* What the keyboard reaches comes to stand between the bars that stay, never under one. */
+.all :is(a, button, input, label, summary, textarea) {
+  scroll-margin-block: 80px 112px;
+}
+
 .head {
   position: sticky;
   z-index: 30;

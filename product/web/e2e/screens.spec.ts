@@ -181,6 +181,10 @@ for (const view of views) {
       for (const host of await behavioursReady(page)) {
         failures.push(`${check.name}: the script of ${host} failed`);
       }
+      // A screen that says it is still opening is read once it stands there: before that, what it will show isn't checked.
+      await expect(page.locator('[aria-busy="true"]'), `${check.name} has opened`).toHaveCount(0, {
+        timeout: 20_000,
+      });
       if (check.signedIn) {
         await expect(
           page.getByTestId(check.signedInShows ?? 'signed-in-email'),

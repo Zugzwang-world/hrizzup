@@ -4,6 +4,7 @@ import { newRunTrader } from '../support/run.ts';
 import { signedOutState } from '../support/states.ts';
 import { begin, expect, press } from '../support/studio.ts';
 import { type Engine, stagingKeys } from '../support/test-accounts.ts';
+import { keepPreviewToolbarOff } from '../support/watch.ts';
 import { phone } from './phone.ts';
 
 /**
@@ -45,6 +46,8 @@ test('one page, two links that each show something else', async ({
     : { cookies: [], origins: [] };
   const owner = await browser.newContext({ ...at, storageState: mine });
   const guest = await browser.newContext({ ...at, storageState: signedOutState(engine) });
+  // Vercel lays its own handle over a preview's page, and a finger would meet that instead of ours.
+  await Promise.all([owner, guest].map(keepPreviewToolbarOff));
   const [page, visitor] = [await owner.newPage(), await guest.newPage()];
 
   const id = new URL(await begin(page, 'Radio Bench', true)).searchParams.get('page') ?? '';

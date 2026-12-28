@@ -14,13 +14,8 @@
 }
 
 .list:not(:focus) {
-  overflow: hidden;
-  width: 1px;
-  min-height: 0;
-  height: 1px;
-  padding: 0;
-  border: 0;
-  clip-path: inset(50%);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .told {
