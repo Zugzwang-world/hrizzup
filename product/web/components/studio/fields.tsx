@@ -39,7 +39,17 @@ export function useWriter(at: string, line: string) {
   // A field that is asked about another thing now writes what it still holds to the old one first.
   if (place.current.at !== at) flush();
   place.current = { at, line, step };
-  useEffect(() => flush, [flush]);
+  useEffect(() => {
+    // The window closes, or the phone puts it away: what was typed a moment ago is kept.
+    const hidden = () => document.hidden && flush();
+    document.addEventListener('visibilitychange', hidden);
+    window.addEventListener('pagehide', flush);
+    return () => {
+      document.removeEventListener('visibilitychange', hidden);
+      window.removeEventListener('pagehide', flush);
+      flush();
+    };
+  }, [flush]);
 
   return {
     write: (to: Json, wait = 250) => {
