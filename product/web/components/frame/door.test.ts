@@ -486,7 +486,7 @@ describe('what a message means', () => {
       ['f_cccccccccccccccc', undefined],
       ['f_dddddddddddddddd', undefined],
       ['https://evil.example/t.gif', undefined],
-      ['../../../mo', undefined],
+      ['a/../../../mo', undefined],
       ['data:image/svg+xml,x', undefined],
     ] as const) {
       one.touch();
