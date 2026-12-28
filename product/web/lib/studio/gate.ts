@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { filesOf, names } from '@hrizzup/shelf/files';
 import { z } from 'zod';
+import { LETTERS } from '@/lib/photographer/letters.ts';
 import { StorageUnavailable } from '@/lib/social/media/storage.ts';
 import { allow, visitor } from './allow.ts';
 import { shelfKey } from './embed.ts';
@@ -50,13 +51,16 @@ type No = {
   at?: number;
 };
 
-/** What the records name: each hash with its size. */
+/** What may come in: the files the elements' records name and the camera's typefaces, each hash with its size. */
 export type Known = ReadonlyMap<string, number>;
 let known: Promise<Known> | undefined;
 export function knownFiles(): Promise<Known> {
   known ??= Promise.all(names().map(filesOf)).then(
     (all) =>
-      new Map(all.flatMap((lines) => lines ?? []).map(([, bytes, sha256]) => [sha256, bytes])),
+      new Map([
+        ...all.flatMap((lines) => lines ?? []).map(([, bytes, sha256]) => [sha256, bytes] as const),
+        ...LETTERS.flatMap(({ pieces }) => pieces),
+      ]),
   );
   return known;
 }

@@ -121,8 +121,8 @@ describe('the door', () => {
   it('answers in plain words what isn’t built yet, to those who may ask', async () => {
     const { call, id } = await begun();
     expect(await no(call('wall.get', {}))).toBe('not-here');
-    expect(await no(call('ai.invite', { id }))).toBe('not-here');
-    expect(await no(browserOn(studio.set).call('ai.invite', { id }))).toBe('not-yours');
+    expect(await no(call('stills.want', { id }))).toBe('not-here');
+    expect(await no(browserOn(studio.set).call('stills.want', { id }))).toBe('not-yours');
     expect(await no(browserOn(studio.set, { hz_account: 'none' }).call('talk.pile', {}))).toBe(
       'sign-in',
     );
@@ -827,6 +827,28 @@ describe('publishing', () => {
     expect(await no(call('page.publish', { id, name: newName() }))).toBe('shape');
   });
 
+  it('tells a second screen at once whatever changes the page', async () => {
+    const { call, id } = await begun({ ...start(), name: 'Ada ' });
+    const last = async () => good(await call('page.get', { id })).rev;
+    /** Asked twice before: the second time it is known that there is nothing new. */
+    const seenBy = async (screen: string, change: () => Promise<unknown>) => {
+      const rev = await last();
+      for (let turn = 0; turn < 2; turn++) {
+        expect(good(await call('steps.since', { id, rev, screen })).rev).toBe(rev);
+      }
+      await change();
+      const news = good(await call('steps.since', { id, rev, screen }));
+      expect(news.rev, screen).toBeGreaterThan(rev);
+      expect(news.rev, screen).toBe(await last());
+    };
+    await seenBy('s_publish0', () => call('page.publish', { id, name: newName() }));
+    const base = await last();
+    await seenBy('s_steps000', () => call('steps.add', { id, base, steps: [step([change('B')])] }));
+    await seenBy('s_undo0000', async () => call('steps.undo', { id, base, n: await last() }));
+    await call('steps.add', { id, base, steps: [step([change('C')])] });
+    await seenBy('s_back0000', () => call('page.back', { id, base, v: 1 }));
+  });
+
   it('makes no new version of a page that is as it was', async () => {
     const { call, id } = await begun();
     const { name } = good(await call('page.publish', { id, name: newName() }));
@@ -999,10 +1021,13 @@ describe('links', () => {
 it('has every call the builder is made of', () => {
   expect(Object.keys(calls).sort()).toMatchInlineSnapshot(`
     [
+      "ai.answer",
       "ai.end",
       "ai.invite",
       "ai.let",
       "ai.paste",
+      "ai.rest",
+      "ai.text",
       "docs.add",
       "docs.get",
       "files.done",

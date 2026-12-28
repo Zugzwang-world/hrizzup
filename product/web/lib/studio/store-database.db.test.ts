@@ -175,7 +175,7 @@ describe.skipIf(!url)('the store on the database', () => {
   it('answers many at once with the two connections an instance has', async () => {
     const pool = new pg.Pool({ connectionString: url, max: 2 });
     try {
-      const store = databaseStore(pool, { seen: async () => ({ screens: 1 }) });
+      const store = databaseStore(pool);
       const me = nobody();
       const id = newId('page');
       await studio.set.store.pages.start(me, { id, page: page(), started: null, sort: 'mine' });

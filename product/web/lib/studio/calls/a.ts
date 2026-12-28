@@ -30,6 +30,7 @@ import {
 import { z } from 'zod';
 import { linkSeen } from '../links.ts';
 import { isNameFree, nameToPublish } from '../names.ts';
+import { newsFor, tellRev } from '../news.ts';
 import { addressesOf, pageByCode, pageByName } from '../public.ts';
 import { Refusal, WHYS, type Why } from '../refusal.ts';
 import { addSteps, bringBack, undoSteps } from '../steps.ts';
@@ -294,8 +295,11 @@ export const a = {
       steps: z.array(z.unknown()).max(500),
     }),
     out: added,
-    run: ({ store, me, shelf }, { id: page, base, steps }) =>
-      addSteps(store, me, page, base, steps, shelf),
+    async run({ store, me, shelf, quick }, { id: page, base, steps }) {
+      const added = await addSteps(store, me, page, base, steps, shelf);
+      tellRev(quick, page, added.rev);
+      return added;
+    },
   }),
 
   'steps.since': define({
@@ -310,15 +314,11 @@ export const a = {
       here: z.object({
         screens: z.number(),
         ai: guestSchema.optional(),
+        /** A code waits for somebody's AI: ask again soon. */
+        soon: z.literal(true).optional(),
       }),
     }),
-    async run(context, input) {
-      const { store, me } = context;
-      const news = await store.steps.since(me, input.id, input.rev);
-      const here = await store.presence.seen(me, input.id, input.screen);
-      if (news.rev === input.rev) return { rev: news.rev, steps: [], here };
-      return { ...news, here };
-    },
+    run: (context, input) => newsFor(context, input),
   }),
 
   /** The history. Any moment of it is the page as it is now, taken back step by step with each one's `back`. */
@@ -345,8 +345,11 @@ export const a = {
       z.strictObject({ id, base: z.number().int().min(0), ai: z.literal(true) }),
     ]),
     out: added,
-    run: ({ store, me, shelf }, { id: page, base, ...which }) =>
-      undoSteps(store, me, page, base, which, shelf),
+    async run({ store, me, shelf, quick }, { id: page, base, ...which }) {
+      const added = await undoSteps(store, me, page, base, which, shelf);
+      tellRev(quick, page, added.rev);
+      return added;
+    },
   }),
 
   'docs.add': define({
@@ -394,7 +397,8 @@ export const a = {
         if (title !== row.page.name) {
           const ops = [{ do: 'set', at: 'name', to: title }];
           const step = { ref: newId('step'), says: 'Tidied the name', ops, by: { who: 'code' } };
-          await addSteps(store, me, page, row.rev, [step], shelf);
+          const { rev } = await addSteps(store, me, page, row.rev, [step], shelf);
+          tellRev(context.quick, page, rev);
           continue;
         }
         await mayBeSeen(context, row);
@@ -461,9 +465,11 @@ export const a = {
     may: 'owner',
     in: z.strictObject({ id, base: z.number().int().min(0), v: z.number().int() }),
     out: added,
-    async run({ store, me, shelf }, input) {
+    async run({ store, me, shelf, quick }, input) {
       const { page } = await store.versions.get(me, input.id, input.v);
-      return bringBack(store, me, input.id, input.base, page, shelf);
+      const added = await bringBack(store, me, input.id, input.base, page, shelf);
+      tellRev(quick, input.id, added.rev);
+      return added;
     },
   }),
 

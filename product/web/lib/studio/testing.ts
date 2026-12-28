@@ -11,6 +11,7 @@ import type { Caller, Done } from './call.ts';
 import type { CallName } from './calls/index.ts';
 import { folderPlace, type Place } from './files.ts';
 import { handle } from './handle.ts';
+import { type Quick, quickHere } from './quick.ts';
 import type { Studio } from './server.ts';
 import type { Me, Store } from './store.ts';
 import { databaseStore } from './store-database.ts';
@@ -18,6 +19,7 @@ import { memoryStore } from './store-memory.ts';
 
 type Tested = Studio & {
   files: Place;
+  quick: Quick;
   /** What visitors' copies were cleared of, in order. */
   cleared: Purge[];
 };
@@ -54,6 +56,7 @@ export async function studioInDatabase(url: string, shelf: Records = empty): Pro
   const folder = mkdtempSync(join(tmpdir(), 'hz-studio-'));
   const people = new Map<string, string>();
   const pages: string[] = [];
+  const quick = quickHere();
   const signedIn = async (me: Me): Promise<Me> => {
     if (me.account === null) return me;
     let id = people.get(me.account);
@@ -71,13 +74,7 @@ export async function studioInDatabase(url: string, shelf: Records = empty): Pro
   const isMe = (value: unknown): value is Me =>
     typeof value === 'object' && value !== null && 'secret' in value && 'account' in value;
   const real = () => {
-    const screens = new Set<string>();
-    const store = databaseStore(pool, {
-      async seen(_, page, screen) {
-        screens.add(`${page} ${screen}`);
-        return { screens: [...screens].filter((one) => one.startsWith(page)).length };
-      },
-    });
+    const store = databaseStore(pool);
     const groups = Object.entries(store).map(([group, calls]) => [
       group,
       Object.fromEntries(
@@ -97,6 +94,7 @@ export async function studioInDatabase(url: string, shelf: Records = empty): Pro
   const open = (): Tested => ({
     store: real(),
     files: folderPlace(join(folder, 'files')),
+    quick,
     shelf,
     ...clearing(),
     isStandIn: true,
@@ -117,9 +115,11 @@ export async function studioInDatabase(url: string, shelf: Records = empty): Pro
 /** The builder's server side in a folder of its own, for tests. */
 export function studioInFolder(shelf: Records = empty): StudioTested {
   const folder = mkdtempSync(join(tmpdir(), 'hz-studio-'));
+  const quick = quickHere();
   const open = (): Tested => ({
     store: memoryStore(folder),
     files: folderPlace(join(folder, 'files')),
+    quick,
     shelf,
     ...clearing(),
     isStandIn: true,

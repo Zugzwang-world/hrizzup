@@ -1,8 +1,22 @@
-import { fileFactsSchema, fileId, linkId, pageId, stepSchema, thingId } from '@hrizzup/page';
+import { randomBytes } from 'node:crypto';
+import { fileFactsSchema, fileId, linkId, type Op, pageId, thingId } from '@hrizzup/page';
 import { waitUntil } from '@vercel/functions';
 import { z } from 'zod';
+import {
+  answered,
+  CODE_FOR,
+  codeFor,
+  hashOfCode,
+  invited,
+  ownedBy,
+  replied,
+  rested,
+} from '../../door/invite.ts';
+import { readBack, textFor } from '../../door/paste.ts';
+import { byOwner, changed, ended } from '../../door/record.ts';
 import { allow, type Often } from '../allow.ts';
 import { FILE_BYTES, type Looked, look, type Place } from '../files.ts';
+import { codeAt, type Quick } from '../quick.ts';
 import { isNotHere, Refusal } from '../refusal.ts';
 import { sweep } from '../sweep.ts';
 import { define, later } from './define.ts';
@@ -12,6 +26,8 @@ import { define, later } from './define.ts';
 const id = pageId;
 const moment = z.string();
 const none = z.strictObject({});
+/** The time their browser runs on, such as Europe/London: what their AI writes down as opening hours is meant in it. */
+const zone = z.string().max(60).optional();
 /** The page a file is for, or null while there is none yet: photographs come before the page on the way in. */
 const forPage = pageId.nullable();
 
@@ -21,6 +37,12 @@ async function notTooOften(purpose: string, from: string, often: Often) {
   const { allowed } = await allow(purpose, from, often);
   if (!allowed)
     throw new Refusal('slow-down', 'That was a lot at once. Try again in a few minutes.');
+}
+
+/** Without Redis nobody can come in. */
+function needed(quick: Quick | null): Quick {
+  if (!quick) throw isNotHere();
+  return quick;
 }
 
 const ITS_PAGE_BEGAN = 'Your photo is nearly there. One more moment.';
@@ -119,18 +141,106 @@ export const g = {
     z.object({ stills: z.record(z.string(), z.string()), coming: z.array(thingId) }),
   ),
 
-  'ai.invite': later(
-    'owner',
-    z.strictObject({ id }),
-    z.object({ code: z.string(), ends: moment, door: z.string() }),
-  ),
-  'ai.let': later('owner', z.strictObject({ id, in: z.boolean() }), none),
-  'ai.end': later('owner', z.strictObject({ id }), none),
-  'ai.paste': later(
-    'owner',
-    z.strictObject({ id, text: z.string().max(200_000) }),
-    z.object({ steps: z.array(stepSchema), left: z.array(z.string()), words: z.string() }),
-  ),
+  /** A code for this page's owner to give to their AI. It stays the same as long as somebody can come in with it. */
+  'ai.invite': define({
+    may: 'owner',
+    in: z.strictObject({ id, zone }),
+    out: z.object({ code: z.string(), until: moment, door: z.string() }),
+    async run({ me, quick, origin }, { id: page, zone: here }) {
+      const kept = needed(quick);
+      const nonce = randomBytes(12).toString('base64url');
+      const invite = await changed(kept, page, (had, now) => ({
+        ...invited(had && ownedBy(had, me), me, nonce, now),
+        ...(here ? { zone: here } : {}),
+      }));
+      if (!invite) throw isNotHere();
+      const code = codeFor(page, invite.nonce);
+      await kept.put(codeAt(hashOfCode(code)), page, CODE_FOR);
+      return {
+        code,
+        until: new Date(invite.until).toISOString(),
+        door: `${origin}/api/v1/connect`,
+      };
+    },
+  }),
+  /** Somebody's AI knocked: in, or not now. `name` is the one the person saw asking. */
+  'ai.let': define({
+    may: 'owner',
+    in: z.strictObject({ id, yes: z.boolean(), name: z.string().max(60).optional() }),
+    out: none,
+    async run({ me, quick }, { id: page, yes, name }) {
+      const kept = needed(quick);
+      const invite = await byOwner(kept, page, me, (one, now) => answered(one, yes, now, name));
+      // The code lasts as long as whoever has just come in with it.
+      if (invite?.in)
+        await kept.put(codeAt(hashOfCode(codeFor(page, invite.nonce))), page, CODE_FOR);
+      return {};
+    },
+  }),
+  /** It may look and tell, but changes nothing until it is told to go on. */
+  'ai.rest': define({
+    may: 'owner',
+    in: z.strictObject({ id, on: z.boolean() }),
+    out: none,
+    async run({ me, quick }, { id: page, on }) {
+      await byOwner(needed(quick), page, me, (invite) => rested(invite, on));
+      return {};
+    },
+  }),
+  'ai.answer': define({
+    may: 'owner',
+    in: z.strictObject({ id, question: z.string().max(60), answer: z.string().max(100) }),
+    out: none,
+    async run({ me, quick }, { id: page, question, answer }) {
+      await byOwner(needed(quick), page, me, (invite) => replied(invite, question, answer));
+      return {};
+    },
+  }),
+  'ai.end': define({
+    may: 'owner',
+    in: z.strictObject({ id }),
+    out: none,
+    async run({ quick }, { id: page }) {
+      await ended(needed(quick), page);
+      return {};
+    },
+  }),
+  /** For an AI that can't come in: everything it needs to know in one text of about `most` letters. */
+  'ai.text': define({
+    may: 'owner',
+    asksFirst: true,
+    in: z.strictObject({
+      id,
+      wish: z.string().max(4000),
+      for: z.enum(['paste', 'free']),
+      most: z.number().int().min(4000).max(60_000),
+    }),
+    out: z.object({ text: z.string() }),
+    async run({ store, me, shelf }, { id: page, ...wanted }) {
+      return { text: textFor(await store.pages.get(me, page), shelf, wanted) };
+    },
+  }),
+  /** The changes in whatever came back. Nothing is kept by asking: the browser puts them on the page. */
+  'ai.paste': define({
+    may: 'owner',
+    asksFirst: true,
+    in: z.strictObject({ id, text: z.string().max(200_000), zone }),
+    out: z.object({
+      steps: z.array(
+        z.object({
+          ops: z.custom<Op[]>((value) => Array.isArray(value)),
+          says: z.string(),
+        }),
+      ),
+      /** One line for each that couldn't be used. */
+      left: z.array(z.string()),
+      /** What it said to the person. Missing when there was no answer in it at all. */
+      words: z.string().optional(),
+    }),
+    async run({ store, me, shelf }, { id: page, text, zone: here }) {
+      return readBack(await store.pages.get(me, page), shelf, text, here);
+    },
+  }),
 
   'print.make': later(
     'owner',
