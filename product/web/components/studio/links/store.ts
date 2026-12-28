@@ -1,6 +1,6 @@
 import { switched } from '@hrizzup/page';
 import { type Answer, ask, type Link } from '../calls.ts';
-import type { Turned } from './shows.ts';
+import { both, type Turned } from './shows.ts';
 
 /**
  * A page's links, the same for the studio's drawers and the links screen. A switch moves at once; the server hears of it a moment
@@ -18,13 +18,13 @@ type Change = Partial<Pick<Link, 'name' | 'ends' | 'off'> & Turned>;
 
 /** Two changes as one: what the finger said last stands. */
 function after(first: Change | undefined, then: Change): Change {
-  const both = { ...first, ...then };
-  if (!first || !(then.show || then.hide)) return both;
-  const { show, hide } = switched(
-    { show: first.show ?? [], hide: first.hide ?? [], news: 'hide' },
-    then,
+  const all = { ...first, ...then };
+  if (!first || !(then.show || then.hide)) return all;
+  const turned = both(
+    { show: first.show ?? [], hide: first.hide ?? [] },
+    { show: then.show ?? [], hide: then.hide ?? [] },
   );
-  return { ...both, show, hide };
+  return { ...all, ...turned };
 }
 
 const put = (link: Link, change: Change | undefined): Link => {

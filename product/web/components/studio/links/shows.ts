@@ -8,6 +8,7 @@ import {
   REACHED,
   reading,
   type Switches,
+  switched,
   switchesOn,
   type Thing,
   thingsOf,
@@ -125,8 +126,10 @@ export function switchLine(
   const seen = seenBy(page, link);
   const lines = linesOf(page, thing).map((line) => line.key);
   if (!on) {
-    const isLast = !lines.some((one) => one !== key && seen.isOn(one));
-    return { show: [], hide: isLast ? [key, thing.id] : [key] };
+    const others = lines.filter((one) => one !== key && seen.isOn(one));
+    if (others.length === 0) return { show: [], hide: [key, thing.id] };
+    // From now on somebody has chosen among these lines, and a private link keeps back what nobody has decided about: the others stay.
+    return { show: link.news === 'hide' ? others : [], hide: [key] };
   }
   const show = [key];
   // Its number is wanted here after all: then the word that hides it everywhere gives way to single switches.
@@ -142,9 +145,53 @@ export function switchLine(
   };
 }
 
-/** One of the two words that hide something everywhere. */
-export const switchWord = (word: typeof PRICES | typeof REACH, on: boolean): Turned =>
-  on ? { show: [word], hide: [] } : { show: [], hide: [word] };
+export type Word = typeof PRICES | typeof REACH;
+
+/** What of this thing one of the two words speaks of: its prices, or the number, mail and street in it. */
+function saidBy(page: Page, thing: Thing, word: Word): string[] {
+  if (word === REACH) return factsIn(page, thing).filter((key) => REACHED.includes(key));
+  return itemsIn(page, thing.fill, thing.id).flatMap(({ key, item }) =>
+    typeof item === 'object' && item !== null && 'price' in item && item.price ? [key] : [],
+  );
+}
+
+/** Whether somebody with this link sees any price, or any way to reach the page's owner. */
+export function wordOn(page: Page, link: Switches, word: Word): boolean {
+  const seen = seenBy(page, link);
+  if (!seen.isOn(word)) return false;
+  const saying = page.things.filter((one) => saidBy(page, one, word).length > 0);
+  return (
+    saying.length === 0 ||
+    saying.some((one) => seen.thing(one) && saidBy(page, one, word).some(seen.isOn))
+  );
+}
+
+/**
+ * One of the two words that hide something everywhere. Switched on where nothing on the link says any of it yet, it brings what does:
+ * a switch that is on and shows nothing would be a lie.
+ */
+export function switchWord(page: Page, link: Switches, word: Word, on: boolean): Turned {
+  if (!on) return { show: [], hide: [word] };
+  let turned: Turned = { show: [word], hide: [] };
+  if (wordOn(page, switched(link, turned), word)) return turned;
+  for (const thing of page.things) {
+    const said = thing.hidden ? [] : saidBy(page, thing, word);
+    if (thing.is === 'own/facts') {
+      for (const key of said) {
+        turned = both(turned, switchLine(page, switched(link, turned), thing, key, true));
+      }
+    } else if (said.length > 0) {
+      turned = both(turned, switchThings(page, switched(link, turned), [thing.id], true));
+    }
+  }
+  return turned;
+}
+
+/** Two changes as one: what was said last stands. */
+export function both(first: Turned, then: Turned): Turned {
+  const { show, hide } = switched({ ...first, news: 'hide' }, then);
+  return { show, hide };
+}
 
 /** Everything, or nothing, as the start for a link. */
 export function startWith(page: Page, link: Switches, what: 'everything' | 'nothing'): Turned {

@@ -14,6 +14,21 @@ import styles from './studio.module.css';
 import { thingOf } from './thing.ts';
 import type { Typing } from './typing.ts';
 
+/** How much room its few words take, with some air. */
+const WORDS = 66;
+
+/** Where the page shows between the studio's bars, from the top of the window. */
+function roomOf(): { bar: number; floor: number } {
+  const edge = (name: string) =>
+    document.querySelector(`[data-aside="${name}"]`)?.getBoundingClientRect();
+  const low = edge('tools');
+  return {
+    bar: edge('top')?.bottom ?? 0,
+    // On a laptop the tools stand at the side.
+    floor: low && low.width > low.height ? low.top : window.innerHeight,
+  };
+}
+
 /**
  * What is chosen has a thin double line round it, light and dark, so it shows on any ground, and a few words under it. It lies over
  * the page and is measured from it: the page itself knows nothing of being chosen.
@@ -68,8 +83,16 @@ export function Ring({
       };
       put(node, `[data-${chosen.sort}="${chosen.id}"]`);
       put(seams.current, `[data-band="${band}"]`);
+      side();
+    };
+    // Low on the screen its few words stand above it: below there is no room, and they would lie on what they speak of.
+    const side = () => {
+      const rect = node.getBoundingClientRect();
+      const { bar, floor } = roomOf();
+      node.toggleAttribute('data-above', rect.bottom + WORDS > floor && rect.top - WORDS > bar);
     };
     lay();
+    window.addEventListener('scroll', side, { passive: true });
     // Pictures arrive, words grow, the window turns: the line goes along.
     const watch = new ResizeObserver(lay);
     watch.observe(root);
@@ -78,6 +101,7 @@ export function Ring({
     return () => {
       over = true;
       watch.disconnect();
+      window.removeEventListener('scroll', side);
     };
   });
 

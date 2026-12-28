@@ -243,8 +243,10 @@
   gap: 16px;
 }
 
+/* What lies over the page in here never climbs over the bar below. */
 .stage {
   min-width: 0;
+  isolation: isolate;
 }
 
 .one[data-view="page"] .names,

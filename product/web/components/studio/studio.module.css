@@ -308,6 +308,16 @@
   pointer-events: auto;
 }
 
+.ring[data-above]:not([data-sort="band"], [data-loose]) {
+  justify-content: flex-start;
+}
+
+.ring[data-above]:not([data-sort="band"], [data-loose]) .words {
+  position: static;
+  margin-top: -62px;
+  margin-bottom: 0;
+}
+
 .ring[data-sort="band"] .words {
   margin-bottom: 12px;
 }

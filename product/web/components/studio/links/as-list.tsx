@@ -9,7 +9,15 @@ import { linkWords } from '@/content/words/studio-links.ts';
 import type { Link } from '../calls.ts';
 import styles from './links.module.css';
 import { hasPicture, hasPrices, hasReach, named, partName } from './names.ts';
-import { linesOf, seenBy, switchBand, switchThings, switchWord, type Turned } from './shows.ts';
+import {
+  linesOf,
+  seenBy,
+  switchBand,
+  switchThings,
+  switchWord,
+  type Turned,
+  wordOn,
+} from './shows.ts';
 
 const plain = (text: string) => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
 
@@ -92,15 +100,15 @@ export function AsList({
           {hasPrices(page) && (
             <Switch
               label={linkWords.groups.prices}
-              checked={isOn(PRICES)}
-              onChange={(event) => change(switchWord(PRICES, event.target.checked))}
+              checked={wordOn(page, link, PRICES)}
+              onChange={(event) => change(switchWord(page, link, PRICES, event.target.checked))}
             />
           )}
           {hasReach(page) && (
             <Switch
               label={linkWords.groups.reach}
-              checked={isOn(REACH)}
-              onChange={(event) => change(switchWord(REACH, event.target.checked))}
+              checked={wordOn(page, link, REACH)}
+              onChange={(event) => change(switchWord(page, link, REACH, event.target.checked))}
             />
           )}
         </div>

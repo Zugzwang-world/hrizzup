@@ -10,6 +10,9 @@ export const linkWords = {
   ended: 'It has ended. Nobody can open it any more.',
   ends: (day: string) => `Open until ${day}.`,
   notLive: 'It opens as soon as your page is live.',
+  behind: 'What you changed since you last published isn’t on any link yet.',
+  still: (names: readonly string[], more: number) =>
+    `They still see ${names.map((name) => `“${name}”`).join(', ')}${more > 0 ? ` and ${more === 1 ? 'one more thing' : `${more} more things`}` : ''}, which you took off.`,
   make: 'Make a link',
   who: 'Who is it for?',
   whoHelp: 'Only you see this name.',
@@ -33,7 +36,7 @@ export const linkWords = {
         : all - shown <= shown
           ? `Shows everything but ${all - shown === 1 ? 'one thing' : `${all - shown} things`}`
           : `Shows ${shown === 1 ? 'one thing' : `${shown} things`}`,
-  tap: 'Tap what they shouldn’t see. Tap it again to show it.',
+  tap: 'Tap what they shouldn’t see. Tap it again to show it. Your name and the line under it are on every link.',
   page: 'The page',
   list: 'As a list',
   showLegend: 'Show',
@@ -62,7 +65,8 @@ export const linkWords = {
   name: 'Who it is for',
   open: 'Open',
   renew: 'Give it a new address',
-  renewSays: 'The address you sent before stops working at once. Send them the new one.',
+  renewSays:
+    'The address you sent before stops working at once, and so does a code you printed. Send them the new one.',
   renewAct: 'New address',
   renewed: 'It has a new address. The old one opens nothing.',
   end: 'How long is it open?',

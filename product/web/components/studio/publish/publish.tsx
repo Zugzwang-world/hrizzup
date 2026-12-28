@@ -2,7 +2,7 @@
 
 import type { Files, Page } from '@hrizzup/page';
 import { useRouter } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, useEffect, useRef, useState } from 'react';
 import { Button, IconButton } from '@/components/ui/button.tsx';
 import { Drawer } from '@/components/ui/drawer.tsx';
 import { Icon } from '@/components/ui/icons.tsx';
@@ -13,8 +13,8 @@ import { goingWords } from '@/content/words/studio-going.ts';
 import { linkWords } from '@/content/words/studio-links.ts';
 import { studioAt } from '../addresses.ts';
 import { ask, type Finding } from '../calls.ts';
+import { Comes } from '../comes.tsx';
 import { Learn } from '../ideas/learn.tsx';
-import { Code } from '../links/code.tsx';
 import { FirstLook, SmallPage } from '../links/small-page.tsx';
 import { NeedsPage } from '../needs-page.tsx';
 import { type Start, usePage } from '../open.ts';
@@ -22,13 +22,19 @@ import { asWord } from '../rooms.tsx';
 import { copyText, sendLink } from '../send.ts';
 import { arrived } from '../travel.ts';
 import { isTrial } from '../try/ids.ts';
+import { useTouched } from '../use-touched.ts';
 import { AddressField } from './address.tsx';
 import { emptyThings, mend } from './mend.ts';
 import styles from './publish.module.css';
-import { SignIn } from './sign-in.tsx';
-import { Versions } from './versions.tsx';
 
 const words = goingWords.going;
+
+const signing = () => import('./sign-in.tsx');
+const older = () => import('./versions.tsx');
+const code = () => import('../links/code.tsx');
+const SignIn = lazy(() => signing().then((it) => ({ default: it.SignIn })));
+const Versions = lazy(() => older().then((it) => ({ default: it.Versions })));
+const Code = lazy(() => code().then((it) => ({ default: it.Code })));
 
 export type PublishProps = {
   id: string;
@@ -45,6 +51,7 @@ export type PublishProps = {
 export function Publish({ id, start, address, signedIn, siteKey, host }: PublishProps) {
   const router = useRouter();
   const { draft, page, files } = usePage(id, start);
+  useTouched(() => void Promise.all([signing(), older(), code()]).catch(() => {}));
 
   const [name, setName] = useState(() => asWord(start.page.name).replaceAll('-', '_').slice(0, 30));
   const [signed, setSigned] = useState(signedIn);
@@ -53,7 +60,7 @@ export function Publish({ id, start, address, signedIn, siteKey, host }: Publish
   const [at, setAt] = useState(address);
   const [wrong, setWrong] = useState('');
   const [found, setFound] = useState<readonly Finding[]>([]);
-  const [older, setOlder] = useState(false);
+  const [past, setPast] = useState(false);
   const [free, setFree] = useState<boolean | null>(null);
   const findings = [
     ...emptyThings(page),
@@ -64,6 +71,12 @@ export function Publish({ id, start, address, signedIn, siteKey, host }: Publish
   useEffect(() => {
     if (asks) who.current?.scrollIntoView({ block: 'center' });
   }, [asks]);
+
+  // The button stands at the foot of the screen, so what went wrong comes to where one looks.
+  const why = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (wrong) why.current?.scrollIntoView({ block: 'center' });
+  }, [wrong]);
 
   const go = async (known = signed) => {
     if (!known) {
@@ -127,7 +140,7 @@ export function Publish({ id, start, address, signedIn, siteKey, host }: Publish
           onClick={() => router.push(studioAt(id))}
         />
         <h1>{words.title}</h1>
-        <Button kind="quiet" onClick={() => setOlder(true)}>
+        <Button kind="quiet" onClick={() => setPast(true)}>
           {words.older}
         </Button>
       </header>
@@ -207,20 +220,26 @@ export function Publish({ id, start, address, signedIn, siteKey, host }: Publish
 
         {asks && !signed && (
           <div ref={who}>
-            <SignIn
-              siteKey={siteKey}
-              next={studioAt(id, '/publish')}
-              why={words.why}
-              done={() => {
-                setSigned(true);
-                setAsks(false);
-                // They pressed Publish already: it goes on from there.
-                void go(true);
-              }}
-            />
+            <Comes>
+              <SignIn
+                siteKey={siteKey}
+                next={studioAt(id, '/publish')}
+                why={words.why}
+                done={() => {
+                  setSigned(true);
+                  setAsks(false);
+                  // They pressed Publish already: it goes on from there.
+                  void go(true);
+                }}
+              />
+            </Comes>
           </div>
         )}
-        {wrong && <Failed happened={wrong} safe={words.safe} />}
+        {wrong && (
+          <div ref={why}>
+            <Failed happened={wrong} safe={words.safe} />
+          </div>
+        )}
       </main>
       <footer className={styles.foot}>
         <p>{words.note}</p>
@@ -234,8 +253,12 @@ export function Publish({ id, start, address, signedIn, siteKey, host }: Publish
           {state === 'going' ? words.going : address ? words.again : says.publish}
         </Button>
       </footer>
-      <Drawer open={older} onClose={() => setOlder(false)} title={words.older}>
-        {older && draft && <Versions draft={draft} back={() => router.push(studioAt(id))} />}
+      <Drawer open={past} onClose={() => setPast(false)} title={words.older}>
+        {past && draft && (
+          <Comes>
+            <Versions draft={draft} back={() => router.push(studioAt(id))} />
+          </Comes>
+        )}
       </Drawer>
     </div>
   );
@@ -252,7 +275,7 @@ function Live({
   files: Files;
   address: string;
 }) {
-  const [code, setCode] = useState(false);
+  const [shown, setShown] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const [wide, setWide] = useState(0);
   useEffect(() => {
@@ -276,7 +299,7 @@ function Live({
             {linkWords.send}
           </Button>
           <Button onClick={() => void copyText(address)}>{linkWords.copy}</Button>
-          <Button onClick={() => setCode(true)}>{linkWords.code}</Button>
+          <Button onClick={() => setShown(true)}>{linkWords.code}</Button>
         </div>
         <div className={styles.liveMore}>
           <Button href={studioAt(id, '/links')}>{says.share.choose}</Button>
@@ -289,7 +312,11 @@ function Live({
       <div ref={box} className={styles.livePage}>
         {wide > 0 && <SmallPage page={page} files={files} width={wide} />}
       </div>
-      {code && <Code url={address} name="" onClose={() => setCode(false)} />}
+      {shown && (
+        <Comes>
+          <Code url={address} name="" onClose={() => setShown(false)} />
+        </Comes>
+      )}
     </div>
   );
 }

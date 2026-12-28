@@ -10,6 +10,7 @@ import { Wait } from '@/components/ui/states.tsx';
 import { Switch } from '@/components/ui/switch.tsx';
 import { toast } from '@/components/ui/toast.ts';
 import { says } from '@/content/words/studio.ts';
+import { goingWords } from '@/content/words/studio-going.ts';
 import { linkWords } from '@/content/words/studio-links.ts';
 import { studioAt } from '../addresses.ts';
 import type { Link } from '../calls.ts';
@@ -35,7 +36,16 @@ const Code = lazy(() => code().then((it) => ({ default: it.Code })));
  * One page, many links. The first screen is the list; behind each link stands the page itself with a switch on every part. Which one
  * is open stands in the address, so the phone's own way back works.
  */
-export function Links({ id, start }: { id: string; start: Start }) {
+export function Links({
+  id,
+  start,
+  behind = null,
+}: {
+  id: string;
+  start: Start;
+  /** Visitors see an older page than this one, and these are the names of what its owner has taken off since. */
+  behind?: { gone: readonly string[] } | null;
+}) {
   const { page, files } = usePage(id, start);
 
   const store = linksOf(id);
@@ -94,6 +104,16 @@ export function Links({ id, start }: { id: string; start: Start }) {
           </header>
           <main className={styles.list}>
             <p className={styles.lead}>{linkWords.says}</p>
+            {behind && (
+              <div className={styles.fresh}>
+                <p>
+                  {linkWords.behind}{' '}
+                  {behind.gone.length > 0 &&
+                    linkWords.still(behind.gone.slice(0, 3), behind.gone.length - 3)}
+                </p>
+                <Button href={studioAt(id, '/publish')}>{goingWords.going.again}</Button>
+              </div>
+            )}
             {now.links ? (
               <ul>
                 {now.links.map((link) => (
