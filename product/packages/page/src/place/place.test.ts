@@ -5,6 +5,7 @@ import { cells } from './cells.ts';
 import { type Landing, land } from './land.ts';
 import { keepIn, PHONE, tallOf, wideBox } from './loose.ts';
 import { near, reading, thingsOf } from './reading.ts';
+import { fillsRows } from './rows.ts';
 
 const thing = (id: string, band: string, is = 'own/words', more: Partial<Thing> = {}): Thing => ({
   id,
@@ -149,6 +150,15 @@ describe('what stands in one column', () => {
   it('gives each of two things its own column, words or not', () => {
     expect(cells(side, [thing('a', 's'), thing('b', 's')])).toHaveLength(2);
   });
+  it('counts what a wide one takes: words beside a picture of two columns share the third', () => {
+    const all = [
+      thing('a', 's', 'own/picture', { span: 2 }),
+      thing('b', 's', 'own/title'),
+      thing('c', 's', 'own/words'),
+    ];
+    const ids = cells({ ...side, wide: 3 }, all).map((one) => one.map((it) => it.id));
+    expect(ids).toEqual([['a'], ['b', 'c']]);
+  });
   it('gives a title over nothing but words the first column, and shares the words out', () => {
     const all = [
       thing('a', 's', 'own/title'),
@@ -200,4 +210,17 @@ it('reads from top to bottom, and knows the neighbours over the edge of a part',
   expect(reading(start).map((one) => one.id)).toEqual(['a', 'b', 'c', 'd', 'e']);
   expect(near(start, 'c').after?.id).toBe('d');
   expect(near(start, 'a').before).toBeUndefined();
+});
+
+describe('photographs in rows', () => {
+  it.each([
+    [[1.5, 1.5], true],
+    [[1.5], false],
+    [[1.5, 1.5, 1.5], false],
+    [[1.5, 1.5, 1.5, 1.5], true],
+    [[], false],
+  ])('%j fill them to the end: %s', (ratios, says) => expect(fillsRows(ratios)).toBe(says));
+  it('have more room from edge to edge', () => {
+    expect(fillsRows([1.5, 1.5, 1.5], 'window')).toBe(true);
+  });
 });

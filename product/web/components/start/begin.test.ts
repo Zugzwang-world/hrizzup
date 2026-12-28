@@ -1,9 +1,9 @@
+import { firstPages } from '@hrizzup/first';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { browserOn, good, studioInFolder } from '@/lib/studio/testing.ts';
 import { allWays } from './all.ts';
-import { run } from './answers.ts';
+import { PHOTO as HERE, run } from './answers.ts';
 import { begin, setAside } from './begin.ts';
-import { firstPages } from './first.ts';
 import type { Given, Way } from './way.ts';
 
 const PHOTO =
@@ -20,7 +20,7 @@ async function chosen() {
     if (as === 'photo') givens[id] = { photo: { url: PHOTO, wide: 8, tall: 6, bytes: 90 } };
   }
   const { answers, files } = run(plain, givens);
-  const [page] = await firstPages(answers, files, 0);
+  const [page] = await firstPages({ told: {}, ...answers }, files, 0);
   if (!page || setAside(page, files).places.length === 0) throw new Error('no photo on the page');
   return { answers, files, page };
 }
@@ -56,7 +56,7 @@ describe('beginning with the page somebody chose', () => {
     expect(file).toMatchObject({ sort: 'picture', wide: 8, tall: 6 });
     // The same page to the letter, but for the photo's new name.
     expect(JSON.stringify(kept.page)).toBe(
-      JSON.stringify(kept.page).replaceAll('f_photo', file?.id ?? ''),
+      JSON.stringify(kept.page).replaceAll(HERE, file?.id ?? ''),
     );
     for (const { at } of setAside(page, files).places) {
       const [, thing] = at.split('/');

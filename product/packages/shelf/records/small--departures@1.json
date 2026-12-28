@@ -252,7 +252,7 @@
    "as": "trains",
    "to": "trains",
    "takes": "list",
-   "least": 1,
+   "least": 3,
    "most": 36,
    "map": {
     "name": "name",

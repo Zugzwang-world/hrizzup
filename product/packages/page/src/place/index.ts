@@ -17,3 +17,4 @@ export {
   switchesOn,
 } from './on.ts';
 export { bandOf, bandsOf, near, reading, thingsOf } from './reading.ts';
+export * from './rows.ts';
