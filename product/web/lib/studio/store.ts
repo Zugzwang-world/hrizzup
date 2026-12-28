@@ -2,28 +2,38 @@ import type { Answers, FileFacts, Files, Json, Link, Page, Step } from '@hrizzup
 import type { Guest } from './calls/b.ts';
 
 /**
- * Everything the builder keeps, as one interface: `store-memory.ts` is the stand-in in development, the database comes in its place
- * with the same functions. Whoever calls hands in `me`, and the store itself refuses what isn't theirs (`Refusal`: `gone`,
- * `not-yours`), so no caller can forget to ask. The order of changes is the store's: `steps.write` writes only on the revision it was
- * worked out for.
+ * Everything the builder keeps, as one interface: `store-database.ts` is the real one, `store-memory.ts` its stand-in in development.
+ * Whoever calls hands in `me`, and the store itself refuses what isn't theirs (`Refusal`: `gone`, `not-yours`), so no caller can
+ * forget to ask. A change is worked out and written while the page is held (`pages.hold`), so changes come one after another and none
+ * has to be worked out twice.
  */
 
-/** Who asks: the hash of this browser's draft cookie, and the signed-in account. An owner holds either. */
+/** Who asks: the hash of this browser's draft cookie, and the signed-in person. An owner is either. */
 export type Me = { secret: string | null; account: string | null };
 
 export type PageSort = 'mine' | 'gift' | 'example';
+
+/** Where a page stands for visitors: its name there, the version they see, and whether its owner has taken it off. */
+export type LiveAt = { name: string; v: number; off: boolean };
 
 export type PageRow = {
   id: string;
   sort: PageSort;
   rev: number;
   page: Page;
-  /** The account that has kept it; null while only this browser holds it. */
-  account: string | null;
+  /** What is known of the files it holds, placed or not, once they are here. */
+  files: Files;
+  /** Whether somebody signed in has kept it; until then it is this browser's alone. */
+  isKept: boolean;
+  live: LiveAt | null;
   started: Answers | null;
   made: string;
   touched: string;
 };
+
+/** A page in a list: enough for its card. */
+export type PageLine = Pick<PageRow, 'id' | 'sort' | 'rev' | 'isKept' | 'live' | 'touched'> &
+  Pick<Page, 'kind' | 'name'>;
 
 /** A page as it was published. It never changes. */
 export type Version = { v: number; page: Page; files: Files; says: string; at: string };
@@ -39,40 +49,96 @@ export type Standing = { id: string; name: string; version: Version; link: LinkR
 
 export type FileRow = {
   id: string;
-  page: string;
-  sort: FileFacts['sort'];
+  /** `doc`: a long text of an element, which is no picture or sound and has no facts. */
+  sort: FileFacts['sort'] | 'doc';
   state: 'coming' | 'here';
-  /** What the browser said it is and weighs. Never believed. */
-  type: string;
+  /** What the browser said it weighs, until it is here and has been weighed. */
   bytes: number;
   facts: FileFacts | null;
 };
+export type FileRows = { [id: string]: FileRow };
+/** A file and the page it is sent for; null when it comes before there is one. */
+export type FileAt = { id: string; page: string | null };
 
 export interface Pages {
-  start(me: Me, row: Pick<PageRow, 'id' | 'page' | 'started' | 'sort'>): Promise<void>;
+  /**
+   * Starts a page under an id the caller made: the signed-in person's, or else this browser's. `files` are others sent for it, beside
+   * those it names.
+   */
+  start(
+    me: Me,
+    row: Pick<PageRow, 'id' | 'page' | 'started' | 'sort'> & { files?: readonly string[] },
+  ): Promise<void>;
+  /** Refuses whoever doesn't hold this page, and does nothing else. */
+  owns(me: Me, id: string): Promise<void>;
   get(me: Me, id: string): Promise<PageRow>;
-  list(me: Me): Promise<PageRow[]>;
-  /** A signed-in person takes this browser's drafts. */
-  keep(me: Me): Promise<void>;
+  /** The page with its newest steps, at most `count`, oldest first. */
+  open(me: Me, id: string, count: number): Promise<{ row: PageRow; steps: Step[] }>;
+  list(me: Me): Promise<PageLine[]>;
+  /** A signed-in person takes this browser's drafts. Answers which. */
+  keep(me: Me): Promise<string[]>;
+  /**
+   * Everybody else who wants to change this page waits until `work` is done, and what it writes is kept all together or not at all.
+   * `work` asks only what it is handed, never the store itself, does nothing slow, and may be run again from the start.
+   */
+  hold<T>(me: Me, id: string, work: (held: Held) => Promise<T>): Promise<T>;
 }
 
+/** A step without what it changed: enough for the history, and to find what takes back what. */
+export type StepLine = Omit<Step, 'ops' | 'back'>;
+export type StepNew = Omit<Step, 'n' | 'at'>;
+
+/** A page while nobody else can change it. */
+export type Held = {
+  row: PageRow;
+  /** Those of these files that may stand on this page, on their way or here. */
+  files(ids: readonly string[]): Promise<FileRows>;
+  /** The page's history, oldest first. */
+  lines(): Promise<StepLine[]>;
+  /** Whole steps by their numbers; those that aren't kept any more are left out. */
+  steps(numbers: readonly number[]): Promise<Step[]>;
+  /**
+   * Writes the page and the steps that lead to it (1 to `STEPS_AT_ONCE`), and answers null; or, when some of them (by `ref`) were
+   * written before, writes nothing and answers the numbers those have.
+   */
+  write(page: Page, steps: readonly StepNew[]): Promise<Map<string, number> | null>;
+  since(rev: number): Promise<Since>;
+};
+export const STEPS_AT_ONCE = 200;
+
+/**
+ * What happened to a page: the steps, with the files they name; or, when they are too many or folded away, the whole page with its
+ * newest steps (`STEPS_OPENED`).
+ */
+export type Since = { rev: number; files: Files; steps: Step[]; page?: Page };
+/** How much of the history comes with a page. */
+export const STEPS_OPENED = 100;
+
 export interface Steps {
-  /** Writes the page and its new steps if it still stands at `was`; false when somebody was quicker. */
-  write(me: Me, id: string, was: number, page: Page, steps: Step[]): Promise<boolean>;
-  /** The steps after `rev`; null when some of them have been folded away, so only the whole page helps. */
-  since(me: Me, id: string, rev: number): Promise<Step[] | null>;
-  /** All that are kept, and the page they start from. */
-  list(me: Me, id: string): Promise<{ first: Page; steps: Step[] }>;
+  since(me: Me, id: string, rev: number): Promise<Since>;
+  /** Whole steps before a number, the newest `count` of them, oldest first, and the number of the oldest that is kept. */
+  list(
+    me: Me,
+    id: string,
+    before: number | null,
+    count: number,
+  ): Promise<{ steps: Step[]; oldest: number | null }>;
 }
 
 export interface FilesKept {
-  add(me: Me, row: Omit<FileRow, 'facts' | 'state'>): Promise<void>;
-  get(me: Me, id: string): Promise<FileRow>;
-  here(me: Me, id: string, facts: FileFacts): Promise<void>;
-  /** The facts of those of these files that are here, whoever's they are: an id can't be guessed. */
-  facts(ids: readonly string[]): Promise<Files>;
-  /** Every file of a page, placed or not. */
-  of(me: Me, page: string): Promise<Files>;
+  /** Announces a file under an id the caller made; said twice, it is one. */
+  add(me: Me, file: FileAt & Pick<FileRow, 'sort' | 'bytes'>): Promise<FileRow['state']>;
+  /** Those of these files the asker may put on a page. */
+  known(me: Me, ids: readonly string[]): Promise<FileRows>;
+  /** A file is in storage, under `objects`. Said twice, the first stands. */
+  here(me: Me, file: FileAt, facts: FileFacts, objects: readonly string[]): Promise<FileFacts>;
+}
+
+/** Objects in storage whose file is gone. */
+export interface Trash {
+  /** Some for the caller to remove, each given to one caller only. */
+  take(count: number): Promise<string[]>;
+  done(objects: readonly string[]): Promise<void>;
 }
 
 export interface Docs {
@@ -183,6 +249,7 @@ export interface Store {
   pages: Pages;
   steps: Steps;
   files: FilesKept;
+  trash: Trash;
   docs: Docs;
   links: Links;
   versions: Versions;

@@ -26,17 +26,17 @@ How the page builder keeps drafts, their steps, files, published versions and li
 
 ## 2. Rules for the builder
 
-1. **One file, `lib/studio/store-database.ts`,** answers the `Store` interface. Every function is one `transaction(databasePool(), …, { account: me.account })`. `owner` is the hash as bytes, or null. The secret itself never leaves the request.
-2. **`steps.write` becomes `steps.change(me, id, work)`.** In one transaction: `page_get(id, owner, true)`, then `work`, then `steps_write`. `work` gets the page, its files, and for an undo the history (`steps_list`, lines, 2,000) and the whole steps it takes back (`steps_pick`). If the answer is `ok: false`, some steps were there already: leave out those in `refs` and write once more, in the same transaction. Publishing is held the same way: `page_get`, `fit`, `page_publish`.
+1. **One file, `lib/studio/store-database.ts`,** answers the `Store` interface. Every function is one `transaction(pool, …, { account: me.account })`. `owner` is the hash as bytes, or null. The secret itself never leaves the request.
+2. **Steps are worked out in `pages.hold(me, id, work)`.** In one transaction: `page_get(id, owner, true)`, then `work`, which writes with `steps_write`, at most 200 steps at a time. `work` gets the page and its files, and asks for the rest through what it is handed: for an undo the history (`steps_list`, lines, 2,000) and the whole steps it takes back (`steps_pick`). If steps were there already, `write` answers which: leave them out and write once more, in the same transaction. `work` never calls the store itself (an instance has two connections) and may run again from the start. Publishing is held the same way: `page_get`, `fit`, `page_publish`.
 3. **Nothing slow while a page is held:** no Redis, no `fetch`, no picture work. Only `apply`, `fit`, `resolve`.
 4. **The version is the draft as it stood.** `withoutEmpty` runs when a page is shown, not before it is stored, so bringing a version back loses nothing.
 
 | `Store` | Database |
 |---|---|
-| `pages.start / get / list / keep` | `page_start`, `page_get` (files, stills and address come with it), `page_list` (lines: use `kind` and `name`), `page_keep` |
+| `pages.start / get / open / list / keep / owns` | `page_start`, `page_get` (files, stills and address come with it), `page_get` with `steps_list`, `page_list` (lines: use `kind` and `name`), `page_keep`; `owns` is `steps_list` of nothing. Opening a page or the list of them signed in keeps what this browser began |
 | new: `pages.delete`, `pages.beside` | `page_delete`; `page_beside(id, owner, changes)`: up to 16 KB of private notes beside a page, for the brain's `{ no: […] }`. `page_get` answers it as `beside` |
 | `steps.since / list` | `steps_since`; `steps_list(…, whole)`. `first` goes: the browser walks back from the page now |
-| `files.add / get / here / facts` | `file_add`, `files_known`, `file_here`. The page may be null in the first and the last. Only `state: 'here'` counts as known |
+| `files.add / known / here` | `file_add`, `files_known`, `file_here`. The page may be null in the first and the last. A file still `coming` may stand on a page; publishing asks for `here` |
 | `docs` | `file_add` with sort `doc`, the object, `file_here`. Reading is `/files/<id>/doc` |
 | `links.*` | `links_list`, `link_make`, `link_set` (what was just switched), `link_drop`, `link_page` |
 | `versions.*` | `page_publish`, `page_versions` (lines), `page_version` (one whole) |

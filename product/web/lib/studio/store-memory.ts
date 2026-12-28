@@ -1,17 +1,30 @@
 import { mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  apply,
+  bytesOf,
   docsOf,
   type FileFacts,
   type Files,
+  filesOf,
   type Json,
   LIMITS,
-  type Page,
   type Step,
 } from '@hrizzup/page';
 import { isGone, isNotYours, Refusal } from './refusal.ts';
-import type { FileRow, LinkRow, Me, PageRow, Standing, Store, Version } from './store.ts';
+import {
+  type FileRow,
+  type FileRows,
+  type Held,
+  type LinkRow,
+  type LiveAt,
+  type Me,
+  type PageRow,
+  type Since,
+  STEPS_OPENED,
+  type Standing,
+  type Store,
+  type Version,
+} from './store.ts';
 
 /**
  * The stand-in for the database, for development only (`server.ts` never opens it on Vercel). Everything is held in this process and
@@ -19,10 +32,10 @@ import type { FileRow, LinkRow, Me, PageRow, Standing, Store, Version } from './
  * it needs in one go, without waiting in between, and a file is written beside the old one and then takes its place.
  */
 
-type Kept = Omit<PageRow, 'page'> & {
-  page: Page;
+type Kept = Omit<PageRow, 'files' | 'live' | 'isKept'> & {
+  /** Whose it is: a signed-in person's, or this browser's until then. */
+  account: string | null;
   secret: string | null;
-  first: { n: number; page: Page };
   steps: Step[];
   versions: Version[];
   links: LinkRow[];
@@ -33,6 +46,8 @@ type Account = { name: string; page: string; v: number };
 
 const VERSIONS_KEPT = 20;
 const DRAFTS_EACH = 20;
+/** Steps answered as steps; after more of them the whole page is shorter. */
+const STEPS_ANSWERED = 200;
 /** A screen that hasn't asked for this long has gone. */
 const HERE_FOR = 15_000;
 
@@ -53,6 +68,8 @@ export function memoryStore(folder: string): Store {
   }
   const accounts = new Map<string, Account>(read(accountsIn));
   const screens = new Map<string, Map<string, number>>();
+  /** Files that came before there was a page, each with the browser that sent it. Gone with a restart. */
+  const waiting = new Map<string, { secret: string | null; file: FileRow }>();
 
   function read(path: string): [string, Account][] {
     try {
@@ -69,8 +86,9 @@ export function memoryStore(folder: string): Store {
   const save = (kept: Kept) => write(`${pagesIn}/${kept.id}.json`, kept);
 
   const holds = (me: Me, kept: Kept) =>
-    (me.account !== null && kept.account === me.account) ||
-    (me.secret !== null && kept.account === null && kept.secret === me.secret);
+    kept.account === null
+      ? me.secret !== null && kept.secret === me.secret
+      : kept.account === me.account;
 
   function mine(me: Me, id: string): Kept {
     const kept = pages.get(id);
@@ -78,22 +96,49 @@ export function memoryStore(folder: string): Store {
     if (!holds(me, kept)) throw isNotYours();
     return kept;
   }
-  const row = ({ id, sort, rev, page, account, started, made, touched }: Kept): PageRow => ({
-    id,
-    sort,
-    rev,
-    page,
-    account,
-    started,
-    made,
-    touched,
-  });
-  const fileOf = (id: string): [Kept, FileRow] | null => {
-    for (const kept of pages.values()) {
-      const file = kept.files.find((one) => one.id === id);
-      if (file) return [kept, file];
-    }
-    return null;
+  const liveAt = (page: string): LiveAt | null => {
+    const at = liveOf(page);
+    return at ? { name: at.name, v: at.v, off: false } : null;
+  };
+  const here = (files: readonly FileRow[]): Files =>
+    Object.fromEntries(
+      files
+        .map((file) => file.facts)
+        .filter((facts): facts is FileFacts => facts !== null)
+        .map((facts) => [facts.id, facts]),
+    );
+  const row = (kept: Kept): PageRow => {
+    const { id, sort, rev, page, account, started, made, touched, files } = kept;
+    const more = { files: here(files), isKept: account !== null, live: liveAt(id) };
+    return { id, sort, rev, page, started, made, touched, ...more };
+  };
+  const known = (me: Me, ids: readonly string[]): FileRows => {
+    const mine = [...pages.values()].filter((kept) => holds(me, kept));
+    const sent = [...waiting.values()].filter(
+      (one) => me.secret !== null && one.secret === me.secret,
+    );
+    const docs = mine.flatMap((kept) =>
+      kept.docs.map(
+        ({ id, body }): FileRow => ({
+          id,
+          sort: 'doc',
+          state: 'here',
+          bytes: bytesOf(body),
+          facts: null,
+        }),
+      ),
+    );
+    const files = [...mine.flatMap((kept) => kept.files), ...sent.map((one) => one.file), ...docs];
+    return Object.fromEntries(
+      files.filter((file) => ids.includes(file.id)).map((file) => [file.id, file]),
+    );
+  };
+  const since = (kept: Kept, rev: number): Since => {
+    const answer = { rev: kept.rev, files: here(kept.files) };
+    const steps = kept.steps.filter((step) => step.n > rev);
+    const isWhole = rev <= kept.rev && steps.length === kept.rev - rev;
+    if (isWhole && steps.length <= STEPS_ANSWERED) return { ...answer, steps };
+    return { ...answer, page: kept.page, steps: kept.steps.slice(-STEPS_OPENED) };
   };
   const standing = (kept: Kept, name: string, link: LinkRow, v: number): Standing | null => {
     const version = kept.versions.find((one) => one.v === v);
@@ -104,123 +149,170 @@ export function memoryStore(folder: string): Store {
     [...accounts.values()].find((one) => one.page === page);
   const now = () => new Date().toISOString();
 
+  /** A file somebody puts on a page is that page's too from then on. */
+  const take = (me: Me, kept: Kept, files: readonly string[] = []) => {
+    const own = new Set(kept.files.map((file) => file.id));
+    const more = [...filesOf(kept.page), ...files].filter((id) => !own.has(id));
+    kept.files.push(...Object.values(known(me, more)));
+    for (const id of more) waiting.delete(id);
+  };
+
+  /** Whoever changes a page waits for the one before. */
+  const lines = new Map<string, Promise<unknown>>();
+  const held = (me: Me, kept: Kept): Held => {
+    const at = row(kept);
+    return {
+      row: at,
+      async files(ids) {
+        const own = kept.files.filter((file) => ids.includes(file.id));
+        return { ...known(me, ids), ...Object.fromEntries(own.map((file) => [file.id, file])) };
+      },
+      async lines() {
+        return kept.steps.map(({ ops: _, back: __, ...line }) => line);
+      },
+      async steps(numbers) {
+        return kept.steps.filter((step) => numbers.includes(step.n));
+      },
+      async write(page, steps) {
+        const there = kept.steps.filter((one) => steps.some((step) => step.ref === one.ref));
+        if (there.length > 0) return new Map(there.map((step) => [step.ref, step.n]));
+        kept.page = page;
+        take(me, kept);
+        kept.touched = now();
+        for (const step of steps) {
+          kept.rev += 1;
+          kept.steps.push({ ...step, n: kept.rev, at: kept.touched });
+        }
+        kept.steps.splice(0, Math.max(0, kept.steps.length - LIMITS.steps));
+        save(kept);
+        return null;
+      },
+      async since(rev) {
+        return since(kept, rev);
+      },
+    };
+  };
+
   return {
     pages: {
-      async start(me, { id, page, started, sort }) {
-        const drafts = [...pages.values()].filter((kept) => holds(me, kept) && !kept.account);
-        if (drafts.length >= DRAFTS_EACH) {
+      async start(me, { id, page, started, sort, files }) {
+        const mine = [...pages.values()].filter((kept) => holds(me, kept));
+        if (mine.length >= DRAFTS_EACH) {
           throw new Refusal(
             'full',
             `You have ${DRAFTS_EACH} pages here already. Go on with one of them.`,
           );
         }
         const at = now();
+        const { account } = me;
         const kept: Kept = {
           id,
           sort,
           rev: 0,
           page,
-          account: null,
-          secret: me.secret,
+          account,
+          secret: account === null ? me.secret : null,
           started,
           made: at,
           touched: at,
-          first: { n: 0, page },
           steps: [],
           versions: [],
           links: [],
           files: [],
           docs: [],
         };
+        take(me, kept, files);
         pages.set(id, kept);
         save(kept);
       },
+      async owns(me, id) {
+        mine(me, id);
+      },
       async get(me, id) {
         return row(mine(me, id));
+      },
+      async open(me, id, count) {
+        const kept = mine(me, id);
+        return { row: row(kept), steps: kept.steps.slice(-count) };
       },
       async list(me) {
         return [...pages.values()]
           .filter((kept) => holds(me, kept))
           .sort((a, b) => b.touched.localeCompare(a.touched))
-          .map(row);
+          .map((kept) => {
+            const { id, sort, rev, isKept, live, touched, page } = row(kept);
+            return { id, sort, rev, isKept, live, touched, kind: page.kind, name: page.name };
+          });
       },
       async keep(me) {
-        if (me.account === null || me.secret === null) return;
-        for (const kept of pages.values()) {
-          if (kept.account === null && kept.secret === me.secret) {
-            kept.account = me.account;
-            kept.secret = null;
-            save(kept);
-          }
+        if (me.account === null) throw new Refusal('sign-in', 'Sign in to keep your page.');
+        const own = [...pages.values()].filter(
+          (kept) => kept.account === null && kept.secret === me.secret,
+        );
+        for (const kept of own) {
+          kept.account = me.account;
+          kept.secret = null;
+          save(kept);
         }
+        return own.map((kept) => kept.id);
+      },
+      async hold(me, id, work) {
+        const before = lines.get(id) ?? Promise.resolve();
+        const mineNow = before.then(() => work(held(me, mine(me, id))));
+        lines.set(
+          id,
+          mineNow.catch(() => undefined),
+        );
+        return mineNow;
       },
     },
 
     steps: {
-      async write(me, id, was, page, steps) {
-        const kept = mine(me, id);
-        if (kept.rev !== was) return false;
-        kept.page = page;
-        kept.steps.push(...steps);
-        kept.rev = was + steps.length;
-        kept.touched = now();
-        const over = kept.steps.length - LIMITS.steps;
-        if (over > 0) {
-          for (const step of kept.steps.splice(0, over)) {
-            kept.first = { n: step.n, page: apply(kept.first.page, step.ops).page };
-          }
-        }
-        save(kept);
-        return true;
-      },
       async since(me, id, rev) {
-        const kept = mine(me, id);
-        if (rev < kept.first.n || rev > kept.rev) return null;
-        return kept.steps.filter((step) => step.n > rev);
+        return since(mine(me, id), rev);
       },
-      async list(me, id) {
-        const kept = mine(me, id);
-        return { first: kept.first.page, steps: [...kept.steps] };
+      async list(me, id, before, count) {
+        const { steps } = mine(me, id);
+        const some = before === null ? steps : steps.filter((step) => step.n < before);
+        return { steps: some.slice(-count), oldest: steps[0]?.n ?? null };
       },
     },
 
     files: {
-      async add(me, file) {
-        const kept = mine(me, file.page);
-        kept.files.push({ ...file, state: 'coming', facts: null });
-        save(kept);
+      async add(me, { id, page, sort, bytes }) {
+        const had = known(me, [id])[id];
+        if (had) return had.state;
+        const file: FileRow = { id, sort, bytes, state: 'coming', facts: null };
+        if (page === null) {
+          waiting.set(id, { secret: me.secret, file });
+        } else {
+          const kept = mine(me, page);
+          kept.files.push(file);
+          save(kept);
+        }
+        return file.state;
       },
-      async get(me, id) {
-        const found = fileOf(id);
-        if (!found) throw new Refusal('gone', 'This file is gone.');
-        if (!holds(me, found[0])) throw isNotYours();
-        return found[1];
+      async known(me, ids) {
+        return known(me, ids);
       },
-      async here(me, id, facts) {
-        const found = fileOf(id);
-        if (!found) throw new Refusal('gone', 'This file is gone.');
-        const [kept, file] = found;
-        if (!holds(me, kept)) throw isNotYours();
+      async here(me, { id, page }, facts) {
+        const kept = page === null ? null : mine(me, page);
+        const file = kept ? kept.files.find((one) => one.id === id) : known(me, [id])[id];
+        if (!file) throw new Refusal('gone', 'This file is gone.');
+        if (file.facts) return file.facts;
         file.state = 'here';
         file.facts = facts;
-        save(kept);
+        if (kept) save(kept);
+        return facts;
       },
-      async facts(ids) {
-        const out: Files = {};
-        for (const id of ids) {
-          const facts = fileOf(id)?.[1].facts;
-          if (facts) out[id] = facts;
-        }
-        return out;
+    },
+
+    // Nothing is ever thrown away in a folder of its own.
+    trash: {
+      async take() {
+        return [];
       },
-      async of(me, page) {
-        const here = mine(me, page).files.map((file) => file.facts);
-        return Object.fromEntries(
-          here
-            .filter((facts): facts is FileFacts => facts !== null)
-            .map((facts) => [facts.id, facts]),
-        );
-      },
+      async done() {},
     },
 
     docs: {
