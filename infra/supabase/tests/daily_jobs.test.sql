@@ -148,7 +148,7 @@ select is(
 );
 select is(
   (select answer from first_run),
-  '{"requests": 1, "media_expired": 2, "common": {"requests": 0}, "identity": {"names_released": 0, "creations_cleared": 0}, "studio": {"drafts": 0, "files": 0}}'::jsonb,
+  '{"requests": 1, "media_expired": 2, "common": {"requests": 0}, "identity": {"names_released": 0, "creations_cleared": 0}, "studio": {"drafts": 0, "files": 0, "meetings": 0}}'::jsonb,
   'the tidy says what it did: one request gone, two uploads expired'
 );
 
@@ -156,7 +156,7 @@ select is(
 
 select is(
   private.tidy(),
-  '{"requests": 0, "media_expired": 0, "common": {"requests": 0}, "identity": {"names_released": 0, "creations_cleared": 0}, "studio": {"drafts": 0, "files": 0}}'::jsonb,
+  '{"requests": 0, "media_expired": 0, "common": {"requests": 0}, "identity": {"names_released": 0, "creations_cleared": 0}, "studio": {"drafts": 0, "files": 0, "meetings": 0}}'::jsonb,
   'a second run finds nothing to do'
 );
 

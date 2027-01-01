@@ -4,8 +4,8 @@ import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 /**
- * The studio's calls at the same moment, on the real database (migrations/*_studio_drafts.sql, *_studio_live.sql): no change is
- * lost or doubled, no limit is passed by twenty at once, and a page that is deleted leaves nothing behind. Every call commits for real as the
+ * The studio's calls at the same moment, on the real database (migrations/*_studio_drafts.sql, *_studio_live.sql, *_studio_people.sql):
+ * no change is lost or doubled, no limit is passed by twenty at once, and a page that is deleted leaves nothing behind. Every call commits for real as the
  * app's role, through `@hrizzup/db`'s `transaction()`, the way the server's do.
  *
  * It runs inside `@hrizzup/database#test:db`, after the pgTAP tests, on the same database; files run one after another
@@ -28,7 +28,13 @@ const fileId = (n: number) => `f_r${String(n).padStart(15, '0')}`;
 
 /** Usernames of this run alone, so a run after a broken one finds them free. */
 const run = randomUUID().slice(0, 8);
-const names = { two: `race_two_${run}`, shared: `race_one_${run}`, five: `race_five_${run}` };
+const names = {
+  two: `race_two_${run}`,
+  shared: `race_one_${run}`,
+  five: `race_five_${run}`,
+  met: `race_met_${run}`,
+  other: `race_oth_${run}`,
+};
 
 type Doc = { v: 2; kind: 'person'; name: string; line: string; things: string[] };
 const doc = (name = 'A'): Doc => ({ v: 2, kind: 'person', name, line: '', things: [] });
@@ -39,8 +45,8 @@ const ask = async <T>(tx: Transaction, call: string, values: unknown[]): Promise
   (await tx.query<{ answer: T }>(`select (${call}) as answer`, values)).rows[0]?.answer as T;
 
 /** One call in its own transaction, as this person or, with null, as nobody. */
-const call = <T>(who: string | null, text: string, values: unknown[]): Promise<T> =>
-  transaction(pool, (tx) => ask<T>(tx, text, values), { account: who });
+const call = <T>(who: string | null, text: string, values: readonly unknown[]): Promise<T> =>
+  transaction(pool, (tx) => ask<T>(tx, text, [...values]), { account: who });
 
 const start = (who: string | null, owner: Buffer | null, id: string) =>
   call(who, 'studio.page_start($1, $2, $3, $4, null, null, null)', [id, owner, 'mine', doc()]);
@@ -72,8 +78,8 @@ async function clean() {
   await admin.query("delete from auth.users where id::text like '%0000005e%'");
   // Names are held for a while after their account goes.
   await admin.query(
-    "delete from identity.usernames where name = any ($1) and state = 'held' and account_id is null",
-    [Object.values(names)],
+    "delete from identity.usernames where name like $1 and state = 'held' and account_id is null",
+    [`race\\_%\\_${run}`],
   );
   await admin.query("delete from studio.pages where id like 'p\\_r00%'");
   await admin.query("delete from studio.files where id like 'f\\_r00%'");
@@ -89,7 +95,7 @@ beforeAll(async () => {
   admin = new pg.Client({ connectionString: address, application_name: 'studio-races-admin' });
   await admin.connect();
   await clean();
-  for (let n = 1; n <= 6; n++) {
+  for (let n = 1; n <= 8; n++) {
     await admin.query(
       'insert into auth.users (id, email, email_confirmed_at) values ($1, $2, now())',
       [person(n), `studio-race-${n}@races.test`],
@@ -679,6 +685,688 @@ describe('publishing at the same moment', () => {
       [rows[0]?.id],
     );
     expect(after).toEqual([{ n: 12 }]);
+  });
+});
+
+describe('people who write, meet and give at the same moment', () => {
+  type Talk = { talk: { id: string; turn: string; notes: { mine: boolean; says: string }[] } };
+  type Pile = { talks: Talk['talk'][]; meetings: { id: string; state: string }[] };
+  const send = (n: number, says: string, to = names.met) =>
+    call<Talk>(null, "studio.talk_send($1, $2, 'Met', $3, null, 'Ann', null)", [
+      browser(n),
+      to,
+      says,
+    ]);
+  const pile = (who: number) => call<Pile>(person(who), 'studio.talk_pile(null)', []);
+  const secret = (n: number) => String(n).padStart(22, 'R');
+  let code = '';
+  const leave = (n: number, line = 'By the river') =>
+    call(null, "studio.meet_leave($1, $2, $3, current_date, null, 'Ann', null)", [
+      browser(n),
+      code,
+      line,
+    ]);
+
+  /** Everything written to one person's page goes, so that each test counts from nothing. */
+  const forget = () =>
+    admin.query(
+      `with who as (select account_id from identity.usernames where name = $1),
+            gone as (delete from studio.meetings where account_id in (select account_id from who))
+       delete from studio.talks where account_id in (select account_id from who)`,
+      [names.met],
+    );
+
+  beforeAll(async () => {
+    for (const [who, name] of [
+      [7, names.met],
+      [8, names.other],
+    ] as const) {
+      await start(person(who), null, pageId(900 + who));
+      await call(person(who), 'studio.page_publish($1, $2, null, 0, $3, false, null)', [
+        randomUUID(),
+        pageId(900 + who),
+        name,
+      ]);
+    }
+    const held = await call<{ code: string }>(person(7), 'studio.meet_code(null, $1, false)', [
+      run.toUpperCase().padEnd(12, 'M'),
+    ]);
+    code = held.code;
+  });
+
+  it('one press that arrives twenty times is one message', async () => {
+    const results = await Promise.allSettled(Array.from({ length: 20 }, () => send(901, 'Hello')));
+    expect(refusals(results)).toEqual([]);
+    expect((await pile(7)).talks.map((one) => one.notes.length)).toEqual([1]);
+    await forget();
+  });
+
+  it('twenty different first messages of one browser: one talk with one of them', async () => {
+    const results = await Promise.allSettled(
+      Array.from({ length: 20 }, (_, n) => send(902, `Hello ${n}`)),
+    );
+    expect(refusals(results)).toEqual(Array(19).fill('HZB05'));
+    expect((await pile(7)).talks.map((one) => one.notes.length)).toEqual([1]);
+    await forget();
+  });
+
+  it('twenty browsers with room for five an hour: five', async () => {
+    await withLimits({ talks_to_one_per_hour: 5 }, async () => {
+      const results = await Promise.allSettled(
+        Array.from({ length: 20 }, (_, n) => send(910 + n, 'Hello')),
+      );
+      expect(refusals(results)).toEqual(Array(15).fill('HZB02'));
+    });
+    expect((await pile(7)).talks).toHaveLength(5);
+    await forget();
+  });
+
+  it('one browser that writes to two at once with one new person an hour: one', async () => {
+    await withLimits({ talks_new_per_hour: 1 }, async () => {
+      const results = await Promise.allSettled([
+        send(940, 'Hello'),
+        send(940, 'Hello', names.other),
+      ]);
+      expect(refusals(results)).toEqual(['HZB02']);
+    });
+    await forget();
+  });
+
+  it('two answers at once: one goes, the other has to wait for its turn', async () => {
+    const { talk } = await send(941, 'Hello');
+    const results = await Promise.allSettled(
+      ['Yes', 'No'].map((says) =>
+        call<Talk>(person(7), 'studio.talk_answer(null, $1, $2)', [talk.id, says]),
+      ),
+    );
+    expect(refusals(results)).toEqual(['HZB05']);
+    expect((await pile(7)).talks[0]?.notes).toHaveLength(2);
+    await forget();
+  });
+
+  it('blocked while they are writing: it is not read, and nobody is told', async () => {
+    const { talk } = await send(942, 'Hello');
+    await call(person(7), 'studio.talk_answer(null, $1, $2)', [talk.id, 'Hello']);
+    await whileHeld(
+      (client) => asApp(client, person(7), 'studio.talk_block(null, $1, true)', [talk.id]),
+      () => send(942, 'Something else'),
+    );
+    expect((await pile(7)).talks[0]?.notes).toHaveLength(2);
+    await forget();
+  });
+
+  it('one line left twenty times is one, and with room for five an hour twenty people leave five', async () => {
+    const same = await Promise.allSettled(Array.from({ length: 20 }, () => leave(950)));
+    expect(refusals(same)).toEqual([]);
+    expect((await pile(7)).meetings).toHaveLength(1);
+    await forget();
+    await withLimits({ meets_to_one_per_hour: 5 }, async () => {
+      const results = await Promise.allSettled(
+        Array.from({ length: 20 }, (_, n) => leave(951 + n)),
+      );
+      expect(refusals(results)).toEqual(Array(15).fill('HZB02'));
+    });
+    await forget();
+  });
+
+  it('a yes to somebody met who is just writing: one talk, whoever comes first', async () => {
+    for (let round = 0; round < 10; round++) {
+      const who = 980 + round;
+      await leave(who);
+      const [meeting] = (await pile(7)).meetings;
+      const results = await Promise.allSettled([
+        call(person(7), 'studio.meet_set(null, $1, $2)', [meeting?.id, 'shown']),
+        send(who, 'It was nice'),
+        call(person(7), 'studio.meet_set(null, $1, $2)', [meeting?.id, 'shown']),
+      ]);
+      // Their line came first and waits for an answer, or it was the message that did.
+      expect(refusals(results).filter((one) => one !== 'HZB05')).toEqual([]);
+      expect((await pile(7)).talks).toHaveLength(1);
+      await forget();
+    }
+  });
+
+  const give = async (page: number, owner: number) => {
+    await start(null, browser(owner), pageId(page));
+    await call(null, 'studio.gift_make($1, $2, $3, true, null)', [
+      pageId(page),
+      browser(owner),
+      secret(page),
+    ]);
+  };
+  const keep = (who: number, page: number, rev = 0) =>
+    call<{ ok: boolean }>(person(who), 'studio.gift_keep($1, $2, $3, $4, null, false)', [
+      randomUUID(),
+      secret(page),
+      rev,
+      doc(),
+    ]);
+
+  it('two who keep one gift: one has it, for the other there is none', async () => {
+    await give(950, 1000);
+    const results = await Promise.allSettled([keep(7, 950), keep(8, 950)]);
+    expect(refusals(results)).toEqual(['P0002']);
+    const { rows } = await admin.query('select user_id from studio.pages where id = $1', [
+      pageId(950),
+    ]);
+    const kept = results.findIndex((one) => one.status === 'fulfilled');
+    expect(rows).toEqual([{ user_id: person(7 + kept) }]);
+  });
+
+  it('taken back or kept, never both', async () => {
+    for (let n = 0; n < 6; n++) {
+      await give(960 + n, 1001 + n);
+      const [back, kept] = await Promise.allSettled([
+        call(null, 'studio.gift_back($1, $2)', [pageId(960 + n), browser(1001 + n)]),
+        keep(7, 960 + n),
+      ]);
+      expect([back.status, kept.status].sort()).toEqual(['fulfilled', 'rejected']);
+      const { rows } = await admin.query('select user_id from studio.pages where id = $1', [
+        pageId(960 + n),
+      ]);
+      expect(rows[0]?.user_id).toBe(kept.status === 'fulfilled' ? person(7) : null);
+    }
+  });
+
+  it('a gift that its giver is just changing is kept only as it was seen', async () => {
+    await give(970, 1010);
+    const answer = await whileHeld(
+      (client) =>
+        asApp(client, null, 'studio.steps_write($1, $2, 0, $3, $4)', [
+          pageId(970),
+          browser(1010),
+          doc('Later'),
+          added('later_x'),
+        ]),
+      () => keep(8, 970),
+    );
+    expect(answer).toEqual({ ok: false, rev: 1 });
+    expect((await keep(8, 970, 1)).ok).toBe(true);
+  });
+});
+
+/**
+ * The site tries a deadlock again, so `call` would hide one, and Supabase Auth, which deletes sign-ins, doesn't. Here each pair runs
+ * against each other many times with nobody trying again: neither may ever be the victim of the other.
+ */
+describe('no two of these ever wait for each other', () => {
+  const once = async (who: string | null, text: string, values: readonly unknown[]) => {
+    const client = await pool.connect();
+    try {
+      await client.query('begin');
+      const answer = await asApp(client as unknown as pg.Client, who, text, [...values]);
+      await client.query('commit');
+      return answer;
+    } catch (error) {
+      await client.query('rollback');
+      throw error;
+    } finally {
+      client.release();
+    }
+  };
+  const deadlocks = async (rounds: number, pair: (n: number) => Promise<Promise<unknown>[]>) => {
+    const codes: (string | undefined)[] = [];
+    for (let n = 0; n < rounds; n++)
+      codes.push(...refusals(await Promise.allSettled(await pair(n))));
+    return codes.filter((code) => code === '40P01');
+  };
+  const signIn = async (n: number) => {
+    await admin.query(
+      'insert into auth.users (id, email, email_confirmed_at) values ($1, $2, now())',
+      [person(n), `studio-race-${n}@races.test`],
+    );
+  };
+  const signOut = (n: number) => admin.query('delete from auth.users where id = $1', [person(n)]);
+  const named = (n: number) => `race_${n}_${run}`;
+  const publish = (who: number, page: number, name: string) =>
+    [
+      person(who),
+      `studio.page_publish('${randomUUID()}', $1, null, 0, $2, true, null)`,
+      [pageId(page), name],
+    ] as const;
+
+  it('a yes to somebody who deletes their sign-in at that moment', async () => {
+    const { code } = await call<{ code: string }>(person(8), 'studio.meet_code(null, $1, false)', [
+      run.toUpperCase().padEnd(12, 'N'),
+    ]);
+    const found = await deadlocks(20, async (n) => {
+      await signIn(100 + n);
+      await call(
+        person(100 + n),
+        "studio.meet_leave(null, $1, 'Hi', current_date, null, 'Ann', null)",
+        [code],
+      );
+      if (n % 2 === 0) {
+        await start(person(100 + n), null, pageId(1300 + n));
+        await call(...publish(100 + n, 1300 + n, named(100 + n)));
+      }
+      const { rows } = await admin.query<{ id: string }>(
+        'select id from studio.meetings where by_user = $1',
+        [person(100 + n)],
+      );
+      return [
+        once(person(8), 'studio.meet_set(null, $1, $2)', [rows[0]?.id, 'shown']),
+        signOut(100 + n),
+      ];
+    });
+    expect(found).toEqual([]);
+  });
+
+  it('a message by somebody whose account goes at that moment', async () => {
+    const found = await deadlocks(15, async (n) => {
+      const who = 130 + n;
+      await signIn(who);
+      const say = (says: string) =>
+        [
+          person(who),
+          "studio.talk_send(null, $1, 'Other', $2, null, 'Ann', null)",
+          [names.other, says],
+        ] as const;
+      const { talk } = await call<{ talk: { id: string } }>(...say('Hello'));
+      await call(person(8), "studio.talk_answer(null, $1, 'Yes?')", [talk.id]);
+      await start(person(who), null, pageId(1000 + n));
+      await call(...publish(who, 1000 + n, named(who)));
+      return [once(...say('I have a page now')), signOut(who)];
+    });
+    expect(found).toEqual([]);
+  });
+
+  it('two pages that were taken off and change places', async () => {
+    await signIn(150);
+    for (const n of [0, 1]) {
+      await start(person(150), null, pageId(1100 + n));
+      await admin.query('update studio.pages set doc = doc || $2 where id = $1', [
+        pageId(1100 + n),
+        { kind: n === 0 ? 'person' : 'business' },
+      ]);
+    }
+    const at = [named(150), named(151)];
+    const found = await deadlocks(20, async (n) => {
+      const here = [at[n % 2], at[1 - (n % 2)]] as string[];
+      for (const k of [0, 1]) {
+        await call(...publish(150, 1100 + k, here[k] as string));
+        await call(person(150), 'studio.page_hide($1, null, true)', [pageId(1100 + k)]);
+      }
+      return [
+        once(...publish(150, 1100, here[1] as string)),
+        once(...publish(150, 1101, here[0] as string)),
+      ];
+    });
+    expect(found).toEqual([]);
+    await signOut(150);
+  });
+
+  it('a page kept at the address of a shop that its other admin is just emptying', async () => {
+    await signIn(160);
+    await signIn(161);
+    const page = (n: number) => pageId(1200 + n);
+    const shop = named(160);
+    const found = await deadlocks(45, async (n) => {
+      await start(person(160), null, page(n));
+      await admin.query('update studio.pages set doc = doc || $2 where id = $1', [
+        page(n),
+        { kind: 'business' },
+      ]);
+      await call(...publish(160, 1200 + n, shop));
+      if (n === 0) {
+        await admin.query(
+          `insert into identity.account_members (account_id, account_kind, user_id, role)
+           select account_id, 'business', $2, 'admin' from identity.usernames where name = $1`,
+          [shop, person(161)],
+        );
+      }
+      const code = String(n).padStart(22, 'S');
+      await call(person(160), 'studio.gift_make($1, null, $2, true, null)', [page(n), code]);
+      return [
+        once(person(161), 'studio.gift_keep($1, $2, 0, $3, $4, true)', [
+          randomUUID(),
+          code,
+          { ...doc(), kind: 'business' },
+          shop,
+        ]),
+        once(person(160), 'studio.address_clear($1)', [shop]),
+      ];
+    });
+    expect(found).toEqual([]);
+    const { rows } = await admin.query<{ kept: number }>(
+      'select count(*)::int as kept from studio.pages where user_id = $1',
+      [person(161)],
+    );
+    expect(rows[0]?.kept).toBeGreaterThan(0);
+    await signOut(160);
+    await signOut(161);
+  });
+
+  it('two pages whose older versions are put where the other one stood', async () => {
+    await signIn(170);
+    for (const n of [0, 1]) {
+      await start(person(170), null, pageId(1300 + n));
+      await admin.query('update studio.pages set doc = doc || $2 where id = $1', [
+        pageId(1300 + n),
+        { kind: n === 0 ? 'person' : 'business' },
+      ]);
+    }
+    const at = [named(170), named(171)];
+    const back = (page: number, name: string) =>
+      once(person(170), 'studio.page_back($1, null, 1, $2, true)', [pageId(page), name]);
+    const found = await deadlocks(20, async (n) => {
+      const here = [at[n % 2], at[1 - (n % 2)]] as string[];
+      for (const k of [0, 1]) {
+        await call(...publish(170, 1300 + k, here[k] as string));
+        await call(person(170), 'studio.page_hide($1, null, true)', [pageId(1300 + k)]);
+      }
+      return [back(1300, here[1] as string), back(1301, here[0] as string)];
+    });
+    expect(found).toEqual([]);
+    await signOut(170);
+  });
+
+  it('a gift that is made, and a browser taken along, by a sign-in that is deleted at that moment', async () => {
+    const found = await deadlocks(15, async (n) => {
+      const who = 180 + n;
+      await signIn(who);
+      await start(person(who), null, pageId(1400 + n));
+      await call(...publish(who, 1400 + n, named(who)));
+      await start(null, browser(1500 + n), pageId(1500 + n));
+      return [
+        once(person(who), 'studio.gift_make($1, null, $2, true, null)', [
+          pageId(1400 + n),
+          String(n).padStart(22, 'D'),
+        ]),
+        once(person(who), 'studio.page_keep($1)', [browser(1500 + n)]),
+        signOut(who),
+      ];
+    });
+    expect(found).toEqual([]);
+  });
+
+  it('a gift that somebody keeps while its giver deletes their sign-in', async () => {
+    await signIn(200);
+    const found = await deadlocks(15, async (n) => {
+      const who = 201 + n;
+      await signIn(who);
+      await start(person(who), null, pageId(1600 + n));
+      await call(...publish(who, 1600 + n, named(who)));
+      const code = String(n).padStart(22, 'E');
+      await call(person(who), 'studio.gift_make($1, null, $2, true, null)', [
+        pageId(1600 + n),
+        code,
+      ]);
+      return [
+        once(person(200), 'studio.gift_keep($1, $2, 0, $3, null, false)', [
+          randomUUID(),
+          code,
+          doc(),
+        ]),
+        signOut(who),
+      ];
+    });
+    expect(found).toEqual([]);
+    await signOut(200);
+  });
+
+  it('two who block each other, in two talks, while one of them deletes their sign-in', async () => {
+    const found = await deadlocks(15, async (n) => {
+      const who = 220 + n;
+      await signIn(who);
+      await start(person(who), null, pageId(1700 + n));
+      await call(...publish(who, 1700 + n, named(who)));
+      const to = (from: number, name: string) =>
+        call<{ talk: { id: string } }>(
+          person(from),
+          "studio.talk_send(null, $1, 'Other', 'Hello', null, null, null)",
+          [name],
+        );
+      const [mine, theirs] = [await to(who, names.other), await to(8, named(who))];
+      const block = (by: number, talk: string) =>
+        once(person(by), 'studio.talk_block(null, $1, true)', [talk]);
+      return [
+        block(8, mine.talk.id),
+        block(who, theirs.talk.id),
+        block(who, mine.talk.id),
+        signOut(who),
+      ];
+    });
+    expect(found).toEqual([]);
+  });
+
+  it('somebody who blocks a page whose owner deletes their sign-in at that moment', async () => {
+    const found = await deadlocks(20, async (n) => {
+      const who = 260 + n;
+      await signIn(who);
+      await start(person(who), null, pageId(1900 + n));
+      await call(...publish(who, 1900 + n, named(who)));
+      const { talk } = await call<{ talk: { id: string } }>(
+        person(8),
+        "studio.talk_send(null, $1, 'Other', 'Hello', null, null, null)",
+        [named(who)],
+      );
+      return [once(person(8), 'studio.talk_block(null, $1, true)', [talk.id]), signOut(who)];
+    });
+    expect(found).toEqual([]);
+  });
+
+  describe('blocked while something new begins between the two: it is not read, whichever came first', () => {
+    /** What person 8 can read of talks that person 240 began with them, once both calls are done. */
+    const read = async () => {
+      const { rows } = await admin.query<{ heard: number }>(
+        `select count(*)::int as heard
+         from studio.talks t join studio.messages m on m.talk_id = t.id and m.side = 'writer'
+         where t.from_user = $1 and m.n <= coalesce(t.owner_blocked, t.last_n)`,
+        [person(240)],
+      );
+      return rows[0]?.heard;
+    };
+    const say = (from: number, to: string, says: string) =>
+      [
+        person(from),
+        "studio.talk_send(null, $1, 'Other', $2, null, 'Somebody', null)",
+        [to, says],
+      ] as const;
+    /** Person 8 has blocked them, and it isn't kept yet when `next` begins. */
+    const whileBlocking = (talk: string, next: () => Promise<unknown>) =>
+      whileHeld(
+        (client) => asApp(client, person(8), 'studio.talk_block(null, $1, true)', [talk]),
+        next,
+      );
+    const anew = () =>
+      admin.query(
+        `with m as (delete from studio.meetings where by_user = any($1)),
+              b as (delete from studio.blocks where by_user = any($1))
+         delete from studio.talks where from_user = any($1)`,
+        [[person(8), person(240)]],
+      );
+
+    beforeAll(async () => {
+      await signIn(240);
+      await start(person(240), null, pageId(1800));
+      await call(...publish(240, 1800, named(240)));
+    });
+    afterAll(() => signOut(240));
+
+    const hello = async () => {
+      await anew();
+      return (await call<{ talk: { id: string } }>(...say(8, named(240), 'Hello'))).talk.id;
+    };
+
+    it('a first message', async () => {
+      await whileBlocking(await hello(), () => call(...say(240, names.other, 'Rude')));
+      expect(await read()).toBe(0);
+    });
+
+    it('a first message to somebody who had no page when they wrote themselves', async () => {
+      const talk = await hello();
+      await admin.query('update studio.talks set from_account = null where id = $1', [talk]);
+      await whileBlocking(talk, () => call(...say(240, names.other, 'Rude')));
+      expect(await read()).toBe(0);
+    });
+
+    it('a line for when they met', async () => {
+      const talk = await hello();
+      const { code } = await call<{ code: string }>(
+        person(8),
+        'studio.meet_code(null, $1, false)',
+        [run.toUpperCase().padEnd(12, 'B')],
+      );
+      await whileBlocking(talk, () =>
+        call(person(240), 'studio.meet_leave(null, $1, $2, current_date, null, null, null)', [
+          code,
+          'By the river',
+        ]),
+      );
+      const { rows } = await admin.query('select state from studio.meetings where by_user = $1', [
+        person(240),
+      ]);
+      expect(rows).toEqual([{ state: 'away' }]);
+    });
+
+    it('their own yes to a line that was left before', async () => {
+      const talk = await hello();
+      const { code } = await call<{ code: string }>(
+        person(8),
+        'studio.meet_code(null, $1, false)',
+        [run.toUpperCase().padEnd(12, 'B')],
+      );
+      await call(person(240), 'studio.meet_leave(null, $1, $2, current_date, null, null, null)', [
+        code,
+        'By the river',
+      ]);
+      const { rows } = await admin.query('select id from studio.meetings where by_user = $1', [
+        person(240),
+      ]);
+      await whileBlocking(talk, () =>
+        call(person(8), 'studio.meet_set(null, $1, $2)', [rows[0]?.id, 'shown']),
+      );
+      expect(await read()).toBe(0);
+    });
+  });
+
+  describe('a call that needs two things takes them in the one order', () => {
+    /**
+     * Somebody holds `before`, so the call has to wait; meanwhile `after` must still be free. Were it taken already, whoever holds
+     * the first and asks for the second would wait for the call, and the call for them.
+     */
+    const inOrder = async (
+      before: readonly [string, unknown[]],
+      after: [string, unknown[]],
+      work: () => Promise<unknown>,
+    ) => {
+      let isFree = false;
+      const holder = new pg.Client({
+        connectionString: address,
+        application_name: 'studio-races-hold',
+      });
+      await holder.connect();
+      try {
+        await holder.query('begin');
+        expect((await holder.query(`${before[0]} for update`, before[1])).rowCount).toBe(1);
+        const done = work();
+        done.catch(() => {});
+        for (let waited = 0; waited < 500; waited++) {
+          const { rows } = await admin.query<{ n: number }>(
+            `select count(*)::int as n from pg_stat_activity
+             where wait_event_type = 'Lock' and application_name like 'studio-races%'`,
+          );
+          if ((rows[0]?.n ?? 0) > 0) break;
+          await new Promise((resolve) => setTimeout(resolve, 10));
+        }
+        isFree = (await holder.query(...after)).rowCount === 1;
+        await holder.query('rollback');
+        await done;
+      } finally {
+        await holder.end();
+      }
+      expect(isFree).toBe(true);
+    };
+    const row = ([text, values]: readonly [string, unknown[]]): [string, unknown[]] => [
+      `${text} for update nowait`,
+      values,
+    ];
+    const account = (name: string) =>
+      [
+        'select 1 from identity.accounts where id = (select account_id from identity.usernames where name = $1)',
+        [name],
+      ] as const satisfies readonly [string, unknown[]];
+
+    beforeAll(async () => {
+      await signIn(280);
+      await signIn(281);
+      for (const who of [280, 281]) {
+        await start(person(who), null, pageId(1700 + who));
+        await call(...publish(who, 1700 + who, named(who)));
+      }
+    });
+    afterAll(async () => {
+      await signOut(280);
+      await signOut(281);
+    });
+
+    it('blocking somebody: their page, then the talk', async () => {
+      const { talk } = await call<{ talk: { id: string } }>(
+        person(280),
+        "studio.talk_send(null, $1, 'Other', 'Hello', null, null, null)",
+        [named(281)],
+      );
+      await inOrder(
+        account(named(281)),
+        row(['select 1 from studio.talks where id = $1', [talk.id]]),
+        () => call(person(280), 'studio.talk_block(null, $1, true)', [talk.id]),
+      );
+    });
+
+    it('keeping a page: the address it stands at, then what stands there', async () => {
+      const code = 'K'.repeat(22);
+      await call(person(281), 'studio.gift_make($1, null, $2, true, null)', [pageId(1981), code]);
+      await inOrder(
+        account(named(281)),
+        row(['select 1 from studio.live where page_id = $1', [pageId(1981)]]),
+        () =>
+          call(person(280), 'studio.gift_keep($1, $2, 0, $3, null, false)', [
+            randomUUID(),
+            code,
+            doc(),
+          ]),
+      );
+    });
+
+    it('keeping what a browser made: what it gave, then whatever it writes', async () => {
+      const code = 'M'.repeat(22);
+      await start(null, browser(1991), pageId(1991));
+      await call(null, 'studio.gift_make($1, $2, $3, true, null)', [
+        pageId(1991),
+        browser(1991),
+        code,
+      ]);
+      await inOrder(
+        ['select 1 from studio.gifts where code = $1', [code]],
+        [
+          `select 1 where pg_try_advisory_xact_lock(hashtextextended('studio:writer:' || encode($1::bytea, 'hex'), 0))`,
+          [browser(1991)],
+        ],
+        () => call(person(280), 'studio.page_keep($1)', [browser(1991)]),
+      );
+    });
+
+    it('publishing from a browser that gave something: the gift, then the address', async () => {
+      const code = 'L'.repeat(22);
+      await start(null, browser(1990), pageId(1990));
+      await call(null, 'studio.gift_make($1, $2, $3, true, null)', [
+        pageId(1990),
+        browser(1990),
+        code,
+      ]);
+      await inOrder(
+        ['select 1 from studio.gifts where code = $1', [code]],
+        row(account(named(280))),
+        () =>
+          call(person(280), 'studio.page_publish($1, $2, $3, 0, $4, true, null)', [
+            randomUUID(),
+            pageId(1980),
+            browser(1990),
+            named(280),
+          ]),
+      );
+    });
   });
 });
 

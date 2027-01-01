@@ -205,9 +205,9 @@ update studio.settings set private_links_max = 50;
 
 -- C. What visitors' pages are drawn from ------------------------------------------------------------------------------------------------------
 create function pg_temp.open(n integer) returns jsonb language sql as $$ select pg_temp.q(null, format('studio.link_page(%L)', pg_temp.code22(n))) $$;
-select is((select array_agg(k order by k) from jsonb_object_keys(pg_temp.q(null, 'studio.public_page(''mali'', null)')) k), array['account', 'doc', 'files', 'format', 'found', 'link', 'page', 'published_at', 'stills', 'v'], 'the main page, for the server');
+select is((select array_agg(k order by k) from jsonb_object_keys(pg_temp.q(null, 'studio.public_page(''mali'', null)')) k), array['account', 'doc', 'files', 'format', 'found', 'link', 'met', 'page', 'published_at', 'stills', 'v'], 'the main page, for the server');
 select is(pg_temp.q(null, 'studio.public_page(''mali'', null)') -> 'link', jsonb_build_object('id', pg_temp.main(1), 'show', '[]'::jsonb, 'hide', '["t_a"]'::jsonb, 'new_things', 'show'), 'with what its link hides');
-select is((select array_agg(k order by k) from jsonb_object_keys(pg_temp.open(1)) k), array['doc', 'files', 'format', 'found', 'link', 'page', 'stills'], 'a private link names no account, no version and no date');
+select is((select array_agg(k order by k) from jsonb_object_keys(pg_temp.open(1)) k), array['doc', 'files', 'format', 'found', 'link', 'met', 'page', 'stills'], 'a private link names no account, no version and no date');
 select ok(pg_temp.open(1)::text !~ 'mali|For Anna|Secret|username', 'nor its own name or code');
 select is(pg_temp.open(1) #>> '{doc,name}', 'V5', 'it opens the live version');
 -- Every closed door is the same answer.

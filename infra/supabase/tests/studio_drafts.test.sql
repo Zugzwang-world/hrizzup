@@ -121,18 +121,18 @@ select is(pg_temp.code(1, format(c.sql, pg_temp.pid(99), pg_temp.hq(1))), 'P0002
 select is((select count(*)::int from studio.pages where id like 'p\_0000000%'), 5, 'and nothing went');
 
 -- D. Reading, listing, keeping ----------------------------------------------------------------------------------------------------------
-select is(pg_temp.q(null, format('studio.page_get(%L, %s)', pg_temp.pid(1), pg_temp.hq(1))) - array['ends_at', 'made_at', 'touched_at'], jsonb_build_object('id', pg_temp.pid(1), 'sort', 'mine', 'rev', 0, 'doc', pg_temp.doc('Mali'), 'started', null, 'made_from', null, 'beside', '{}'::jsonb, 'kept', false, 'live', null, 'files', '{}'::jsonb, 'stills', '{}'::jsonb), 'its owner reads all of it');
+select is(pg_temp.q(null, format('studio.page_get(%L, %s)', pg_temp.pid(1), pg_temp.hq(1))) - array['ends_at', 'made_at', 'touched_at'], jsonb_build_object('id', pg_temp.pid(1), 'sort', 'mine', 'rev', 0, 'doc', pg_temp.doc('Mali'), 'started', null, 'made_from', null, 'beside', '{}'::jsonb, 'kept', false, 'live', null, 'gift', null, 'files', '{}'::jsonb, 'stills', '{}'::jsonb), 'its owner reads all of it');
 update studio.pages set touched_at = now() - interval '20 days' where id = pg_temp.pid(1);
 select pg_temp.q(null, format('studio.page_get(%L, %s)', pg_temp.pid(1), pg_temp.hq(1)));
 select ok((select touched_at > now() - interval '1 minute' from studio.pages where id = pg_temp.pid(1)), 'opening a draft counts as touching it');
 select is(jsonb_path_query_array(pg_temp.q(null, format('studio.page_list(%s)', pg_temp.hq(1))), '$.pages[*].id'), '["p_000000000001", "p_000000000004"]', 'a browser lists its drafts, last touched first');
 select is(jsonb_path_query_array(pg_temp.q(1, format('studio.page_list(%s)', pg_temp.hq(1))), '$.pages[*].kept'), '[false, true, false, true]', 'a person lists their pages, and this browser''s drafts');
-select is(pg_temp.q(null, 'studio.page_list(null)'), '{"pages": []}', 'nobody lists nothing');
+select is(pg_temp.q(null, 'studio.page_list(null)'), '{"pages": [], "given": []}', 'nobody lists nothing');
 select is(pg_temp.code(null, format('studio.page_keep(%s)', pg_temp.hq(1))), '42501', 'keeping needs somebody signed in');
-select is(pg_temp.q(3, format('studio.page_keep(%s)', pg_temp.hq(1))), '{"kept": ["p_000000000001", "p_000000000004"]}', 'they take this browser''s drafts');
+select is(pg_temp.q(3, format('studio.page_keep(%s)', pg_temp.hq(1))), '{"kept": ["p_000000000001", "p_000000000004"], "purge": {"account": null, "names": [], "directory": false}}', 'they take this browser''s drafts');
 select is(pg_temp.code(null, format('studio.page_get(%L, %s)', pg_temp.pid(1), pg_temp.hq(1))), '42501', 'and the browser''s secret opens them no more');
 select is(pg_temp.q(3, format('studio.page_get(%L, null)', pg_temp.pid(1))) -> 'ends_at', 'null', 'a kept page has no end');
-select is(pg_temp.q(3, format('studio.page_keep(%s)', pg_temp.hq(1))), '{"kept": []}', 'a second time there is nothing to take');
+select is(pg_temp.q(3, format('studio.page_keep(%s)', pg_temp.hq(1))), '{"kept": [], "purge": {"account": null, "names": [], "directory": false}}', 'a second time there is nothing to take');
 select is(pg_temp.q(3, format('studio.page_beside(%L, null, ''{"no": ["idea_1"], "seen": true}''::jsonb)', pg_temp.pid(1))), '{"beside": {"no": ["idea_1"], "seen": true}}', 'something is remembered beside a page');
 select is(pg_temp.q(3, format('studio.page_beside(%L, null, ''{"no": ["idea_1", "idea_2"], "seen": null}''::jsonb)', pg_temp.pid(1))), '{"beside": {"no": ["idea_1", "idea_2"]}}', 'a key takes the place of the old one, null takes it away');
 select is(pg_temp.q(3, format('studio.page_get(%L, null)', pg_temp.pid(1))) -> 'beside', '{"no": ["idea_1", "idea_2"]}', 'its owner reads it');

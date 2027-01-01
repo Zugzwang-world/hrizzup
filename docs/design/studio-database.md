@@ -66,20 +66,42 @@ How the page builder keeps drafts, their steps, files, published versions and li
 - **With database 1:** its tests; `newest-migration.txt`; `reserved-names.ts` (gift, market, meet, messages: 169 words); 165 becomes 169 in `identity_tidy.test.sql` and `identity_usernames.test.sql`; `studio` in the schema list of `function_references.test.sql`; `"studio": {"drafts": 0, "files": 0}` in the tidy's pinned answers (`daily_jobs.test.sql` twice, `social_media.test.sql` once, the key in `identity_tidy.test.sql`).
 - **With database 2:** its tests; `newest-migration.txt`. Drafts made in between get their main link.
 
-### Database 3, to be written in the same style
+### Database 3: messages, gifts, people met (`20261228190000_studio_people.sql`)
 
 | Table | Holds |
 |---|---|
-| `gifts` | `page_id` key, `v` (the version given), `code` (22), names, words, day, `plain` (a hand-over without wrapping), `ends_at` for a plain one, opened, kept, who kept it, two yeses for the landing page |
-| `talks`, `messages` | To an account, from a sign-in or a browser's hash (one of them); through which link; whose turn; blocked. Messages numbered within a talk, 500 letters |
-| `meets`, `meetings` | One code (12) for an account. A line, a name, a day, a place; by a sign-in, an account or a browser's hash; `waits`, `shown`, `away`; one a day from one person to one page |
-| `remixes`, `features` | What people made from something and offered to others, with what it was made from; and what stands in the three parts of the landing page |
+| `talks`, `messages` | One talk between one address of an account (the page's own or one private link) and one person, by their sign-in or their browser's hash: whose turn it is, how far each side has read and thrown away, and from which message on it hears nothing. Messages are numbered within a talk, 500 letters |
+| `blocks` | Whom somebody blocks, and by what they know them: as a page, as somebody without one (`guest`), or as a private link |
+| `meets`, `meetings` | One code (12) for an account. A line, a name, a day, a place, and what each of the two does with it: `waits`, `shown`, `kept`, `away` |
+| `gifts` | `page_id` key, `code` (22), wrapped or `plain`, `ends_at`, opened, kept, and whose name was on it |
 
-1. **`gift_keep(request, code, username)` is one transaction:** the page moves to the new owner, `page_publish` runs inside it, and **these go: every private link (the giver knows the codes), all steps, `started`, `beside`, an open AI invite.** What the giver wrote and took out stays the giver's. `page.take` does the same without publishing.
-2. A page with a gift is never tidied away, signed or not. "Opened" is set by the tap (a POST), never by loading the address: messengers load it first.
-3. `talk_send(id, to, …)` takes a name or a link's code and finds the owner itself; its answer never names the account. Only the one whose turn it is may write (`HZB05`). A blocked writer's message is stored for the writer alone, so nothing tells them.
-4. `page_keep` and `page_publish` take this browser's meetings and talks along.
-5. `public_page` and `link_page` add `met`: the shown meetings, each with its ID. `meet_yes` and `meet_away` answer a purge for each page that shows it.
+1. **One message, then an answer.** `talk_send` and `talk_answer` write only for the side whose turn it is (`HZB05` turn). The same words sent again within ten minutes are one message. A talk's row stays when it is thrown away, so nobody gains a turn that way, and what is sent again then gets the same answer as before.
+2. **Neither side learns what the other did with it.** Each side has its own numbers for read, thrown away and blocked. Unblocked, what was written meanwhile arrives, unless it was thrown away before that. A block is a row in `blocks`, never worked out from talks: **every message is held against that list when it is written,** whichever talk it goes into. However a block ends (taken back, or gone with a page or a sign-in), a trigger lets through what it held back, and only that.
+   - **Who blocks:** a person for themselves, whichever page they go by, and also at a page they make later; a business for its own page, whoever of those who run it did it. Neither touches the other.
+   - **Whom: what they showed themselves to be, never what we know besides.** Whoever writes is one thing for as long as the talk is there: the page they began it as, whoever writes for it, or a guest, known by their browser's hash or a digest of their sign-in, also after they sign in. So neither a mark, nor a refusal, nor a message that arrives tells who signed in at a browser, who made a page since, or who writes for a shop.
+   - **A talk stays with whoever began it.** Whoever makes a page, or goes by another one, begins another talk with it; the older one goes on in their pile, as who they were. Because that never depends on a block, nobody finds out by it that they are blocked. When a page is deleted, whoever wrote as it is known in that talk alone (`_left_alone`).
+   - **Nothing of what is held back shows:** no newer time, no way to be reached, no talk begun meanwhile, not whose turn it is, and no other refusal (`blocked` comes before `turn`). Whom somebody blocked stays in their pile, thrown away or not and however many others wrote, so that it can be taken back. When the last talk that shows a block goes with a deleted sign-in, the block goes too: whoever writes for that shop from then on is somebody new.
+   - Someone blocked as a page can still write as a guest, as from any other browser, and someone blocked as a guest can write as a page they make, with their name on it. Someone blocked in a browser doesn't get by with signing in there. Someone blocked by their sign-in can write signed out, as from any other browser: we don't keep which browser was theirs.
+   - **What went by a private link counts for that link alone,** in every talk that went by it, or a block would tell whose link it is.
+   - A line left by somebody who is blocked goes nowhere, silently. A block is about what is written, not about who met whom: a line both showed is taken off with "Throw away", by either. Whoever writes to somebody they blocked themselves is told so (`HZB05` blocked).
+   - What somebody wrote for a business is theirs to read and go on with as long as they run it. After that they begin anew, as themselves, and may still take back whom they blocked there. Whoever blocked a shop and runs it now reads what it writes; the block waits until they leave.
+   - **The list, `talk_pile`,** gives a hundred talks at a time (`older` asks for the next ones) and with the first hundred everybody they block, up to 500. It takes the same time with forty thousand talks as with two hundred: 30 ms.
+3. **`talk_send(owner, to_whom, …)` takes a name or a private link's code** and finds the account itself. Each private link has a talk and an hourly limit of its own, so nobody can tell from an answer that two links are one person's. Whoever came by one reads the name as that link showed it, never the address.
+4. **A meeting needs two yeses.** It stands on the owner's page after theirs, and on the other one's page after theirs too; "away" by either side takes it off both and empties the row; a no to the first offer only keeps it off their own page. **Whoever left a line can always take it off again,** by their sign-in or the same browser, with a page of their own or without. The first yes, and no later one, makes a talk with their line as its first message. One line in 20 hours from one person to one page; the limits are higher than for messages, since people meet many at a gathering.
+5. **A gift is the draft as it is now**, so its giver can change it until it is kept. While its code is open the page can't be published (`HZB06`). A gift whose time has run out stands in nobody's way. The giver's own tap isn't "opened". Reading a gift's address isn't opening it: messengers load it first.
+6. **`gift_keep` is one transaction:** the page moves to its new owner and is published at their name if they say one. The call brings the page as the new owner may have it, without what the main link switched off; the database takes it only if it names no file the draft didn't have. These go: every private link (the giver knows the codes), all steps, versions, stills (they show things as the giver had them), `started`, `beside`, what the main link hid. Nobody keeps what they gave themselves (22023 `own`). `files` and `stills` in the answer are the ones that went, as with `page_delete`. `giver_yes` and `keeper_yes` are for the front page's part "for others": it shows a gift only with both. What the giver wrote and took out stays the giver's.
+7. **Whoever is signed in and comes with a browser's secret: the server calls `page_keep` before anything they write, leave or keep,** so that what the browser did is theirs already. `page_keep` and `page_publish` take this browser's messages, blocks, meetings and gifts along, and answer in `purge` whose pages now show a line of theirs with their page's address. `page_list` also answers `given`: what somebody made and another one kept. A page that was given is never tidied away.
+8. `public_page` and `link_page` add `met`: the shown meetings, each with its ID, so that a link's switches hold for each. Every call that changes them answers `purges`.
+9. **What people type is cleaned where it is kept:** names, places and lines are one line without invisible letters, and a message with letters that turn the reading direction is refused.
+10. `address_clear(username)` empties an address its owner runs, whoever's page stands there. `versions_whole` answers all versions with their pages in one trip. `still_here(names)` says which stills are there, by names nobody can guess, and marks them as seen, once a day: what visitors saw in the last two days is the last to go when `still_want` tidies a page, however often its draft changes its colours.
+
+**The one order in which these calls lock,** so that no two ever wait for each other: whoever publishes or keeps, by their sign-in; the page and its gift; whoever writes; the people a talk or meeting is between (all their sign-ins, then their accounts, by ID); the accounts that hold an address (by ID); whom somebody blocks (an advisory lock: shared to write to them, alone to change it); a page's guests, while a new one is counted (an advisory lock); the talks (by ID) or the meeting. Four tests hold the first of two things and look whether the second is still free.
+
+### Database 4, to be written in the same style
+
+| Table | Holds |
+|---|---|
+| `remixes`, `features` | What people made from something and offered to others, with what it was made from; and what stands in the three parts of the landing page |
 
 ## 4. Edge cases
 
@@ -94,6 +116,10 @@ How the page builder keeps drafts, their steps, files, published versions and li
 | Another page takes the address | The old one stays whole; its private links are closed until it stands again |
 | A picture was let go, then its step is taken back | The picture is left out, the rest comes back |
 | The sign-in is deleted | Pages, versions, links go; objects land in the trash |
+| Two write to each other at once | Each has a talk with the other's page only if both wrote first; an answer has one writer |
+| Two keep one gift | One has it, for the other there is none |
+| The giver changes it while it is being kept | `ok: false` with the new `rev`: the keeper sees the page again first |
+| Met, and writing at the same moment | One talk, whoever comes first |
 | Redis or the brain is down | Drafts and publishing go on. Only presence and per-address limits rest |
 
 ## 5. Tests that must exist
