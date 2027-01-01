@@ -28,6 +28,7 @@ Seven lanes build side by side. Each keeps its own file in `docs/status/two-days
 
 ## Decisions in force
 
+- **Free people to create; agents do the rest** (1 January 2027; PLAN.md section 2, rule 17): a principle for now. How agents do business with each other is still to be discussed with you.
 - **The first cut of the builder** (28 December 2026): test the whole product first, refine after. A page is a real website, and loose placing is one kind among many. Claude, ChatGPT and OpenRouter all work, with a guide for open-source models. No numbers beside remixes, only what each was remixed from. Print is the A4 flyer and the business card. Claude designs these first screens: elegant, simple, calm. How a person first comes in stays open with you.
 - **The link is what people share** (28 December 2026): each person decides what every link shows, and a private link opens only for whoever has it.
 - **The brain is an engine of its own, and the most important part** (28 December 2026), by its written charter. People decide what is beautiful.
