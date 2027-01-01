@@ -3,7 +3,7 @@ import { filesOf, OWN, type Page, type Records } from '@hrizzup/page';
 import type { Look } from '@hrizzup/shelf';
 import { shelf as cards } from '@hrizzup/shelf/all';
 import type { PageRow } from '../studio/store.ts';
-import { shelfLine } from './told.ts';
+import { plain, shelfLine } from './told.ts';
 import { forBrain } from './work.ts';
 
 /** What the shelf's own words are, so an AI is told those it may use. */
@@ -17,6 +17,26 @@ export const SHELF_WORDS = {
 };
 export const TAKES = ['list', 'picture', 'pictures', 'text', 'links', 'cut', 'sound'];
 const FOUND_MOST = 10;
+/** Words that say nothing about who it is for. */
+const LITTLE = new Set(
+  'a an and at by for from has have in is it my of on or our page some someone something that the their this to who with'.split(
+    ' ',
+  ),
+);
+/** Whether a card is about one of these: a word that begins like it, or, when it is as short as "dj", that word itself. */
+const about = (wanted: readonly string[]) => {
+  const like = wanted.map((one) => {
+    const word = one.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(
+      `(?<![\\p{L}\\p{N}])${word}${one.length > 3 ? '' : 's?(?![\\p{L}\\p{N}])'}`,
+      'iu',
+    );
+  });
+  return ({ does, says, suits = [], goes = [], bound = [] }: (typeof cards.cards)[number]) => {
+    const text = [does, says, ...suits, ...goes, ...bound].join(' ');
+    return like.some((one) => one.test(text));
+  };
+};
 
 /** In the order that suits this page: what it doesn't have yet, close to its life and mood. */
 function ordered(keys: readonly string[], page: Page, shelf: Records): string[] {
@@ -42,14 +62,28 @@ export function findText(
     else lines.push(`${name} is one of: ${SHELF_WORDS[name].join(', ')}.`);
   }
   if (TAKES.includes(said('takes'))) wish.takes = said('takes');
-  const people = said('for')
-    .split(/[\s,]+/)
-    .filter((one) => one.length > 2);
-  const forThem = people.length > 0 ? { for: [said('for'), ...people] } : {};
-  let found = cards.find({ ...wish, ...forThem });
+  const words = said('for')
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter((one) => one.length > 1 && !LITTLE.has(one))
+    // "boats" finds what is for a boat, too.
+    .flatMap((one) => (/[^s]s$/.test(one) && one.length > 3 ? [one, one.slice(0, -1)] : [one]));
+  const isAbout = words.length > 0 ? about(words) : () => true;
+  if (said('for') && words.length === 0) {
+    lines.push('Say in a word or two who or what it is for: bread, a band, weddings.');
+  }
+  let found = cards.find(wish).filter(isAbout);
   if (found.length === 0) {
-    found = [wish, forThem, {}].map((one) => cards.find(one)).find((some) => some.length > 0) ?? [];
-    lines.push('Nothing fits all of that. The nearest:');
+    const ofIt = cards.find({}).filter(isAbout);
+    if (ofIt.length === 0) {
+      // Said plainly, or it searches for the same thing in other words again and again.
+      lines.push(
+        `Nothing on the shelf is about “${plain(said('for'), 60)}”. Most things take any words and photos, so go by what one does. ${Object.keys(wish).length > 0 ? 'These fit the rest of what you asked' : 'These suit this page'}:`,
+      );
+    } else lines.push('Nothing fits all of that. The nearest:');
+    found =
+      [ofIt.length > 0 && words.length > 0 ? ofIt : [], cards.find(wish), cards.find({})].find(
+        (some) => some.length > 0,
+      ) ?? [];
   }
   const keys = ordered(
     found.map((one) => one.key),

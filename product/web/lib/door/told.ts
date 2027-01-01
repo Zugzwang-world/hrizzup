@@ -1,6 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import { brief } from '@hrizzup/brain';
 import {
+  addressesOf,
   type Band,
   byBand,
   fit as check,
@@ -9,15 +10,19 @@ import {
   type Fields,
   type FileFacts,
   type Files,
+  factsShown,
   filesOf,
+  isEmpty,
   isObject,
   isOwn,
   type Json,
   type List,
   nameOf,
+  type Op,
   type Page,
   type Records,
   recordOf,
+  resolve,
   type Thing,
   wordsOf,
 } from '@hrizzup/page';
@@ -65,19 +70,40 @@ export const heldOf = ({ page, files, started }: Told): Held =>
     ...(started?.words ? { words: started.words } : {}),
   });
 
-/** The whole page. `most` letters: words get shorter first, then things are only counted. */
-export function pageText(held: Held, shelf: Records, most: number, isClose = false): string {
-  const long = isClose ? [200, 60, 24] : [120, 60, 24];
+/** As much as fits into `most` letters: words get shorter first, then things are only counted. */
+function fitting(
+  most: number,
+  long: readonly number[],
+  text: (letters: number, each: number) => string,
+): string {
   for (const letters of long) {
-    const text = written(held, shelf, letters, 0);
-    if (text.length <= most) return text;
+    const all = text(letters, 0);
+    if (all.length <= most) return all;
   }
-  for (const each of [6, 3, 1]) {
-    const text = written(held, shelf, 24, each);
-    if (text.length <= most || each === 1) return text.slice(0, most);
+  let some = '';
+  for (const each of [60, 24, 6, 3, 1]) {
+    some = text(long.at(-1) ?? 24, each);
+    if (some.length <= most) return some;
   }
-  return '';
+  return some.slice(0, most);
 }
+/** The whole page, in at most `most` letters. */
+export const pageText = (held: Held, shelf: Records, most: number, isClose = false): string =>
+  fitting(most, isClose ? [200, 60, 24] : [120, 60, 24], (letters, each) =>
+    written(held, shelf, letters, each),
+  );
+
+/** The parts of one page of the site; of each part `each` things, or all with 0. */
+const partsText = (page: Page, room: string, shelf: Records, letters: number, each: number) =>
+  byBand(page, room).flatMap(({ band, things }) => {
+    const shown = each === 0 ? things : things.slice(0, each);
+    const left = things.length - shown.length;
+    return [
+      ` ${bandLine(band)}`,
+      ...shown.map((one) => `  ${thingLine(page, one, shelf, letters)}`),
+      ...(left > 0 ? [`  ${left} more: look at ${band.id}`] : []),
+    ];
+  });
 
 function written({ page, files, words }: Held, shelf: Records, letters: number, each: number) {
   const lines = [
@@ -87,26 +113,28 @@ function written({ page, files, words }: Held, shelf: Records, letters: number, 
   ];
   for (const room of ['', ...page.rooms.map((one) => one.id)]) {
     const at = page.rooms.find((one) => one.id === room);
-    lines.push(at ? `Further page ${room} “${plain(at.name)}”` : 'Front page');
-    for (const { band, things } of byBand(page, room)) {
-      lines.push(` ${bandLine(band)}`);
-      const shown = each === 0 ? things : things.slice(0, each);
-      for (const thing of shown) lines.push(`  ${thingLine(page, thing, shelf, letters)}`);
-      const left = things.length - shown.length;
-      if (left > 0) lines.push(`  ${left} more: look at ${band.id}`);
-    }
+    lines.push(
+      at ? `Further page ${room} “${plain(at.name)}”` : 'Front page',
+      ...partsText(page, room, shelf, letters, each),
+    );
   }
   if (page.lists.length > 0)
     lines.push('Lists', ...page.lists.map((one) => ` ${listLine(one, letters * 4)}`));
-  const unused = Object.values(files).filter((file) => !filesOf(page).includes(file.id));
+  const placed = new Set(filesOf(page));
+  const unused = Object.values(files).filter((file) => !placed.has(file.id));
   if (unused.length > 0) {
     lines.push(
       'Theirs, and nowhere on the page yet',
-      ...unused.slice(0, 12).map((one) => ` ${fileLine(one)}`),
+      ...unused.slice(0, UNUSED_MOST).map((one) => ` ${fileLine(one)}`),
+      ...(unused.length > UNUSED_MOST ? [` ${unused.length - UNUSED_MOST} more`] : []),
     );
   }
   return lines.join('\n');
 }
+
+const UNUSED_MOST = 12;
+/** What can be shown to an AI as a picture. */
+export const isSeen = ({ sort }: FileFacts): boolean => sort !== 'sound' && sort !== 'model';
 
 function factLines({ facts }: Page, letters: number, words?: string): string[] {
   const { hours, place } = facts;
@@ -115,7 +143,10 @@ function factLines({ facts }: Page, letters: number, words?: string): string[] {
     ...say('people come for', facts.for?.join(', ')),
     ...say('they love', facts.loves?.join(', ')),
     ...say('hours', hours && hoursText(hours)),
-    ...say('place', place && [place.words, place.city, place.country].filter(Boolean).join(', ')),
+    ...say(
+      'place',
+      place && [...new Set([place.words, place.city, place.country])].filter(Boolean).join(', '),
+    ),
     ...say('phone', facts.phone && 'there'),
     ...say('mail', facts.mail && 'there'),
     ...say('links', facts.links?.map(({ says, to }) => `${says} (${to})`).join(', ')),
@@ -150,9 +181,23 @@ const bandLine = ({ id, way, wide, title, hidden, air }: Band) =>
     .filter(Boolean)
     .join(' ');
 
+/** Times and weekdays. A whole week of them stands further up, under `hours`, and needn't be said by each thing that shows it. */
+const CLOCK = /^(?:\d{1,2}:\d{2}|(?:mon|tues|wednes|thurs|fri|satur|sun)day)$/i;
+const FILE = /\bf_[A-Za-z0-9]{16}\b/g;
+const isWeek = (words: readonly string[]) =>
+  words.filter((one) => CLOCK.test(one.trim())).length > 4;
 function thingLine(page: Page, thing: Thing, shelf: Records, letters: number): string {
   const name = nameOf(thing, shelf);
-  const says = plain(wordsOf(page, thing, shelf).join(' / '), letters);
+  const isFacts = thing.is === 'own/facts';
+  const all = isFacts ? [] : wordsOf(page, thing, shelf);
+  const words = isWeek(all) ? all.filter((one) => !CLOCK.test(one.trim())) : all;
+  const says = plain(words.join(' / '), letters);
+  // With what it takes from a list.
+  const filled = [resolve(page, thing, recordOf(thing, shelf)), thing.look];
+  const shows = [...new Set(JSON.stringify(filled).match(FILE) ?? [])];
+  const opens = thing.does?.open;
+  const leads = addressesOf(page, thing, shelf).filter((one) => one !== opens);
+  const facts = isFacts ? factsShown(thing).filter((one) => page.facts[one] !== undefined) : [];
   const from = [
     ...new Set(
       [...JSON.stringify(thing.fill ?? {}).matchAll(/"\$from":"([^"]+)"/g)].map(([, path]) =>
@@ -164,11 +209,26 @@ function thingLine(page: Page, thing: Thing, shelf: Records, letters: number): s
     `${thing.id} ${name}${isOwn(thing.is) ? '' : ` (${thing.is})`}`,
     thing.hidden ? 'put aside' : '',
     from.length ? `from ${from.join(', ')}` : '',
-    says ? `“${says}”` : thing.is === 'own/picture' ? 'nobody has said what is on it' : '',
+    shows.length
+      ? `shows ${shows.slice(0, SHOWS_MOST).join(', ')}${shows.length > SHOWS_MOST ? ` and ${shows.length - SHOWS_MOST} more` : ''}`
+      : '',
+    facts.length ? `shows ${facts.join(', ')}` : '',
+    isEmpty(page, thing, shelf) ? 'still empty' : '',
+    opens ? `a tap opens ${plain(opens, 80)}` : '',
+    leads.length
+      ? `leads to ${leads
+          .slice(0, LEADS_MOST)
+          .map((one) => plain(one, 80))
+          .join(', ')}${leads.length > LEADS_MOST ? ` and ${leads.length - LEADS_MOST} more` : ''}`
+      : '',
+    says ? `“${says}”` : shows.length && isOwn(thing.is) ? 'nobody has said what is on it' : '',
   ]
     .filter(Boolean)
     .join(' · ');
 }
+
+const SHOWS_MOST = 6;
+const LEADS_MOST = 3;
 
 const listLine = ({ id, name, items }: List, letters: number) =>
   `${id} ${plain(name, 80)}, ${items.length}: ${plain(items.map((one) => [one.name, one.price, one.off ? '(off)' : ''].filter(Boolean).join(' ')).join(' · '), letters)}`;
@@ -186,7 +246,9 @@ const fileLine = ({ id, sort, wide, tall, colours, seconds }: FileFacts) =>
 /** What the check finds, each with where: empty things, words that lie under something. */
 export const faultsText = ({ page, files }: Held, shelf: Records): string => {
   const { hide } = reachOf({ page });
+  const aside = new Set(page.things.filter((one) => one.hidden).map((one) => one.id));
   return check(page, shelf, { files: { has: (id) => id in files } })
+    .filter(({ id }) => !id || !aside.has(id))
     .slice(0, 10)
     .map(({ id, says }) => `${id ? `${id}: ` : ''}${plain(hide(says))}`)
     .join('\n');
@@ -227,8 +289,13 @@ export const briefText = (page: Page, shelf: Records): string =>
 
 // ———— one thing
 
-/** Everything about one thing, part or list, or null when it isn't there. */
-export function oneText({ page, files }: Held, shelf: Records, at: string): string | null {
+/** Everything about one thing, part, further page, list or file in at most `most` letters, or null when it isn't there. */
+export function oneText(
+  { page, files }: Held,
+  shelf: Records,
+  at: string,
+  most: number,
+): string | null {
   const id = at.trim();
   const thing = page.things.find((one) => one.id === id);
   if (thing) return thingText(page, thing, shelf);
@@ -236,39 +303,115 @@ export function oneText({ page, files }: Held, shelf: Records, at: string): stri
   if (band) {
     const things = page.things.filter((one) => one.band === id);
     const ground = band.ground ? `Ground of its own: ${band.ground.is ?? band.ground.sort}` : '';
-    return [bandLine(band), ground, ...things.map((one) => ` ${thingLine(page, one, shelf, 400)}`)]
-      .filter(Boolean)
-      .join('\n');
+    return fitting(most, [400, 120, 40], (letters, each) => {
+      const shown = each === 0 ? things : things.slice(0, each);
+      const left = things.slice(shown.length).map((one) => one.id);
+      return [
+        bandLine(band),
+        ground,
+        ...shown.map((one) => ` ${thingLine(page, one, shelf, letters)}`),
+        left.length > 0 ? ` ${left.length} more: ${left.join(', ')}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n');
+    });
   }
   const list = page.lists.find((one) => one.id === id);
   if (list) {
-    return [
-      `${list.id} ${plain(list.name)}`,
-      ...list.items.map(
-        (item) =>
-          ` ${Object.entries(item)
-            .map(([name, value]) =>
-              name === 'id' ? String(value) : `${name}: ${plain(String(value))}`,
-            )
-            .join(' · ')}`,
-      ),
-    ].join('\n');
+    return fitting(most, [400, 120, 40], (letters, each) => {
+      const shown = each === 0 ? list.items : list.items.slice(0, each);
+      const left = list.items.length - shown.length;
+      return [
+        `${list.id} ${plain(list.name)}`,
+        ...shown.map(
+          (item) =>
+            ` ${Object.entries(item)
+              .map(([name, value]) =>
+                name === 'id' ? String(value) : `${name}: ${plain(String(value), letters)}`,
+              )
+              .join(' · ')}`,
+        ),
+        ...(left > 0 ? [` ${left} more`] : []),
+      ].join('\n');
+    });
+  }
+  const room = page.rooms.find((one) => one.id === id);
+  if (room) {
+    return fitting(most, [200, 60, 24], (letters, each) =>
+      [
+        `Further page ${room.id} “${plain(room.name)}”, at /${plain(room.word)}`,
+        ...partsText(page, room.id, shelf, letters, each),
+      ].join('\n'),
+    );
   }
   const file = files[id];
-  return file ? fileLine(file) : null;
+  return file ? `${fileLine(file)} · ${whereIs(page, id)}` : null;
+}
+
+/** Where on the page a file of theirs stands. */
+function whereIs(page: Page, id: string): string {
+  const holds = (one: unknown) => JSON.stringify(one).includes(id);
+  const at = [
+    ...page.things.filter(holds),
+    ...page.lists.filter(holds),
+    ...page.bands.filter(holds),
+  ].map((one) => one.id);
+  if (holds(page.look)) at.push('the ground of the page');
+  if (holds(page.facts)) at.push('what they told us');
+  return at.length > 0 ? `in ${at.join(', ')}` : 'nowhere on the page yet';
+}
+/** Each of these files, with what we know of it and where it stands. */
+export const filesText = (page: Page, files: readonly FileFacts[]): string =>
+  files.map((one) => `${fileLine(one)} · ${whereIs(page, one.id)}`).join('\n');
+
+/**
+ * What a change brought that its own line doesn't say: new ids and where they stand, what fell away, the colours as they came out.
+ * `page` as it may be read out, after the change; `before`, where that is known.
+ */
+export function cameText(ops: readonly Op[], page: Page, before?: Page): string {
+  const came: string[] = [];
+  const inPart = new Set<string>();
+  for (const op of ops) {
+    if (op.do === 'add' && op.in === 'rooms') came.push(`further page ${op.one.id}`);
+    else if (op.do === 'add' && op.in === 'lists') came.push(`list ${op.one.id}`);
+    else if (op.do === 'add' && op.in === 'bands') {
+      const band = page.bands.find((one) => one.id === op.one.id);
+      const things = page.things.filter((one) => one.band === op.one.id).map((one) => one.id);
+      for (const one of things) inPart.add(one);
+      if (band) {
+        came.push(
+          `part ${bandLine(band)}${band.room ? ` on ${band.room}` : ''}${things.length > 0 ? ` with ${things.join(', ')}` : ''}`,
+        );
+      }
+    } else if (op.do === 'drop' && op.in === 'bands') {
+      const stand = new Set(page.things.map((one) => one.id));
+      const went = before?.things.filter((one) => one.band === op.id && !stand.has(one.id)) ?? [];
+      came.push(
+        went.length > 0
+          ? `${op.id} went, with ${went.map((one) => one.id).join(', ')}`
+          : `${op.id} went`,
+      );
+    } else if (op.do === 'set' && op.at.startsWith('look/colours'))
+      came.push(`colours ${page.look.colours.join(' ')}`);
+  }
+  for (const op of ops) {
+    if (op.do !== 'add' || op.in !== 'things' || inPart.has(op.one.id)) continue;
+    const thing = page.things.find((one) => one.id === op.one.id);
+    if (thing) came.push(`${thing.id} in ${thing.band}`);
+  }
+  return [...new Set(came)].slice(0, 8).join(' · ');
 }
 
 function thingText(page: Page, thing: Thing, shelf: Records): string {
   const record = recordOf(thing, shelf);
   if (!record) return `${thing.id}: we don't have this thing any more.`;
-  const { at, span, tie, tone, does, back, hidden } = thing;
+  const { at, span, tie, tone, back, hidden } = thing;
   const box = at?.phone;
   return [
     thingLine(page, thing, shelf, 400),
     record.says,
     `Stands in ${thing.band}${span ? `, ${span} columns wide` : ''}${box ? `, lies at ${Math.round(box.x)}/${Math.round(box.y)}, ${Math.round(box.w)}×${Math.round(box.h)}, turned ${Math.round(box.r)}` : ''}${tie ? `, held by ${tie}` : ''}${hidden ? ', put aside' : ''}`,
     tone ? `Its own dials: ${JSON.stringify(tone)}` : '',
-    does?.open ? `A tap opens ${plain(does.open)}` : '',
     back?.words || back?.picture ? `Behind it: ${plain(back.words ?? 'a photo')}` : '',
     record.remix === 'look'
       ? 'Its content is theirs to fill in their own panel. You may change its look and its place.'

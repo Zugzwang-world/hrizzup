@@ -185,7 +185,7 @@ export const ai = {
     source: (name: string) => `${name}’s own page about it`,
     can: 'What your AI can do here, and what it can’t',
     cans: [
-      'It sees the page you let it into, and what you wrote there.',
+      'It sees the page you let it into, what you wrote there and your photos.',
       'It can change words, pictures, colours, and how things lie.',
       'You see every change as it happens, and can take back one of them or all.',
       'It can’t publish, write to anybody, or see your links and your other pages.',

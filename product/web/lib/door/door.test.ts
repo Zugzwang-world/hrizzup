@@ -214,6 +214,61 @@ describe('the door', () => {
     }
   }, 30_000);
 
+  it('says what came of a change: new names, what fell away, colours as they came out', async () => {
+    const { code, tap } = await begun();
+    const claude = await app('claude-ai');
+    await Promise.all([claude.use('open_page', { code }), tap()]);
+    const change = async (moves: unknown[]) =>
+      (await claude.use('change', { code, seen: 0, moves })).text;
+    const moves = [
+      { do: 'own', what: 'words', text: 'Ring twice', where: 'below t_words000' },
+      { do: 'room', name: 'The oven', with: ['t_about000', 't_list0000'] },
+      { do: 'look', colours: ['#e9dfca', '#c9b8a0', '#c8b48a'] },
+    ];
+    const text = await change(moves);
+    expect(text).toMatch(/1 done, line 1: .* · now t_\w+ in b_top00000$/m);
+    const room = /2 done.* · now further page (r_\w+) · part b_\w+ \(\w+\) on \1 with /m;
+    expect(text).toMatch(room);
+    expect(text).toMatch(/2 done.* · b_list0000 went$/m);
+    expect(text).toMatch(/3 done.* · now colours #e9dfca( #[0-9a-f]{6}){4}$/m);
+
+    const at = room.exec(text)?.[1] as string;
+    const further = (await claude.use('look', { code, at })).text;
+    expect(further).toMatch(new RegExp(`Further page ${at} “The oven”, at /the-oven`));
+    expect(further).toMatch(/t_about000 Words · “We bake at night\.”/);
+    expect(further).not.toContain('t_title000');
+    // The same once more: some apps only ever see this answer.
+    expect(await change(moves)).toMatch(
+      new RegExp(`line 2: .* · now further page ${at} · part b_`),
+    );
+    await change([{ do: 'look', on: 't_words000', opens: at }]);
+    expect((await claude.use('look', { code })).text).toContain(`a tap opens ${at}`);
+    expect(
+      await change([
+        { do: 'away', on: 't_about000' },
+        { do: 'away', on: 't_list0000' },
+      ]),
+    ).toMatch(/2 done.* · now b_\w+ went, with t_about000, t_list0000$/m);
+  }, 30_000);
+
+  it('says so when nothing on the shelf is about a word, and finds one of many', async () => {
+    const { code, tap } = await begun();
+    const claude = await app('claude-ai');
+    await Promise.all([claude.use('open_page', { code }), tap()]);
+    const find = async (what: object) => (await claude.use('find', { code, ...what })).text;
+    const nothing = await find({ for: 'zeppelins', mood: 'funny' });
+    expect(nothing).toMatch(/^Nothing on the shelf is about “zeppelins”.* the rest of what you/);
+    expect(nothing).toMatch(/^small\/[\w-]+: /m);
+    const [one, many] = [await find({ for: 'bakery' }), await find({ for: 'the bakerys' })];
+    expect(many).toBe(one);
+    expect(one).not.toMatch(/Nothing/);
+    // A short word is that word, not the middle of another one.
+    const [dj, all] = [await find({ for: 'DJ' }), await find({})];
+    expect(dj).toMatch(/^small\/[\w-]+: /m);
+    expect(dj).not.toBe(all);
+    expect(await find({ for: 'the' })).toMatch(/^Say in a word or two who or what it is for/);
+  }, 30_000);
+
   it('finds things, tells chapters and makes ideas happen', async () => {
     const { code, tap } = await begun();
     const claude = await app('claude-ai');

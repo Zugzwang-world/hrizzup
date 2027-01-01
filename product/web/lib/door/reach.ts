@@ -22,7 +22,7 @@ export type Reach = {
 const MAIL = /(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]+@(?:[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*)?/gu;
 const NUMBER = /(?:\(\+?\d{1,5}\)|\+?\d)[\d \t\u00a0().\-/\u2010-\u2015\u2212]*\d/g;
 const STANDS =
-  /\((?:their phone|(?:an?|another) (?:mail address|phone number)|(?:mail address|phone number) [a-z0-9]{2,8})\)/gi;
+  /\((?:their phone|(?:an?|the|their|another) (?:mail address|phone number)|(?:mail address|phone number) [a-z0-9]{2,8})\)/gi;
 
 /** For an answer that has some of those words in it. */
 export const saysHow = (text: string): string =>
@@ -35,15 +35,18 @@ const digitsOf = (text: string) => text.replace(/\D/g, '');
 const endOf = (digits: string) => digits.slice(-7);
 
 const DATE = /\d{1,2}[./-]\d{1,2}[./-](?:19|20)\d{2}|(?:19|20)\d{2}[./-]\d{1,2}[./-]\d{1,2}/;
+/** What stands before the number in an address that opens a chat or a call: whatever follows is one. */
+const LEADS = /(?:wa\.me\/|t\.me\/|signal\.me\/#p\/|phone=|number=|tel:|sms:|%2B)$/i;
 /** Reads like a phone number: +44…, 020…, (555) 123-4567, 98765 43210. Not a price, a date or a part of an address or a name. */
 function isPhone(text: string, before: string): boolean {
-  if (/[\p{L}\p{N}_/=-]$/u.test(before) && !/wa\.me\/$/i.test(before)) return false;
+  const isLed = LEADS.test(before);
+  if (/[\p{L}\p{N}_/=-]$/u.test(before) && !isLed) return false;
   if (DATE.test(text)) return false;
   const digits = digitsOf(text);
   if (digits.length > 15) return false;
   if (/^\(?\+/.test(text) || text.startsWith('00')) return digits.length >= 8;
   if (/^\(?0[\d)]/.test(text)) return digits.length >= 9;
-  if (/wa\.me\/$/i.test(before)) return digits.length >= 8;
+  if (isLed) return digits.length >= 8;
   return /^(?:\(\d{3}\) ?|\d{3}[ .-]?)\d{3}[ .-]?\d{4}$|^\d{5}[ -]\d{5}$/.test(text);
 }
 
@@ -67,7 +70,7 @@ function each(text: string, phone: string, to: (one: Found, as: string) => strin
     .replace(NUMBER, (as, at: number, all: string) => {
       const digits = digitsOf(as);
       if (isTheirs(digits)) return to({ sort: 'phone number', key: endOf(phone) }, as);
-      return isPhone(as, all.slice(Math.max(0, at - 8), at))
+      return isPhone(as, all.slice(Math.max(0, at - 13), at))
         ? to({ sort: 'phone number', key: endOf(digits) }, as)
         : as;
     });
@@ -109,6 +112,18 @@ export function reachOf({ page, words = '' }: { page: Page; words?: string | und
       // One that isn't on the page now, such as in a line about what stood there before.
       ({ sort, key }) => called.get(`${sort} ${key}`) ?? `(another ${sort})`,
     );
+  /** By the name it has now, or by one it had before another came or went. Never a guess between two. */
+  const meant = (says: string) => {
+    const exact = real.get(says);
+    if (exact) return exact;
+    const [, one, sort, tag] =
+      /^\((?:(an?|the|their) )?(mail address|phone number)(?: (\w+))?\)$/.exec(says) ?? [];
+    if (!one && !tag) return undefined;
+    const some = [...all.values()].filter(
+      (it) => it.sort === sort && (!tag || tagOf(it.key, tag.length) === tag),
+    );
+    return some.length === 1 ? some[0] : undefined;
+  };
   return {
     hide,
     hideAll: <T>(held: T) => within(held, hide) as T,
@@ -122,17 +137,23 @@ export function reachOf({ page, words = '' }: { page: Page; words?: string | und
         });
       }
       const ok = within(sent, (text) =>
-        text.replace(STANDS, (says) => {
-          const found = real.get(says.toLowerCase());
-          if (found) return here.get(`${found.sort} ${found.key}`) ?? found.as;
-          no ??= says;
-          return says;
+        text.replace(STANDS, (says, at: number) => {
+          const found = meant(says.toLowerCase());
+          if (!found) {
+            no ??= says;
+            return says;
+          }
+          const as = here.get(`${found.sort} ${found.key}`) ?? found.as;
+          // Grown together with a word it would be none any more, and be told the next time.
+          const [before, after] = [text.slice(0, at), text.slice(at + says.length)];
+          const isGrown = /[\p{L}\p{N}_]$/u.test(before) && !LEADS.test(before);
+          return `${isGrown ? ' ' : ''}${as}${/^[\p{L}\p{N}_]/u.test(after) ? ' ' : ''}`;
         }),
       );
       return no === undefined
         ? { ok }
         : {
-            no: `${no} stands for one you aren't told, and none by that name is on the page now. Look again, or leave it out.`,
+            no: `${no} stands for one you aren't told, and none by that name is on the page now. ${real.size > 0 ? `There ${real.size > 1 ? 'are' : 'is'} ${[...real.keys()].slice(0, 6).join(', ')}.` : 'The page has none.'} Write that, or leave it out.`,
           };
     },
   };

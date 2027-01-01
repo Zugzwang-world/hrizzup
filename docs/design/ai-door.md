@@ -6,7 +6,7 @@ How Claude, ChatGPT or any app that speaks the Model Context Protocol (MCP) work
 
 - **One small record for each page, in Redis, says who may come in.** A table: nothing here outlives the day.
 - **The code is worked out, never kept.** Keeping it: whoever reads Redis could come in.
-- **Answers are text only.** The plan's structured data beside it: fact 4.
+- **Answers are text, with a picture where one was asked for.** The plan's structured data beside it: fact 4.
 - **One flat shape for every move.** A choice between shapes: fact 5.
 - **Paste and free models share one text form.** Tool calls: fact 6, and a second thing to break.
 - **A call waits by asking Redis.** Progress messages: apps show them differently or never.
@@ -65,7 +65,7 @@ then redis.call('SET',KEYS[1],ARGV[1],'PX',ARGV[2]) end return 1
 
 **7. The server** copies `lib/mcp/server.ts`, except: 404 on production before the body is read, never a 401, any `Origin`, no cookie or header used but the app's name. One message, 64 KB. The name comes from the client info or else the `User-Agent`, through a table: Claude, ChatGPT, Gemini, Le Chat, Perplexity, Cursor, Copilot, Grok, otherwise "Your AI", which counts as whoever is in.
 
-**8. One way out,** `tell(ours, theirs)`: `ours` is our own sentences and numbers. Whatever holds a letter of the page goes into `theirs`, between two lines of `-----` and four random letters, each value on one line, without letters nobody sees. Whatever reads like a phone number or a mail address stands there as `(their phone)`, `(a mail address)` or, when there are several, `(mail address k3)`, and one line says so (`reach.ts`). Where the AI writes those words back, the real one stands again, spelt as it was in that thing; words that stand for none on the page now are refused. `isError` only when a code isn't open or we failed.
+**8. One way out,** `tell(ours, theirs)`: `ours` is our own sentences and numbers. Whatever holds a letter of the page goes into `theirs`, between two lines of `-----` and four random letters, each value on one line, without letters nobody sees. Whatever reads like a phone number or a mail address stands there as `(their phone)`, `(a mail address)` or, when there are several, `(mail address k3)`, and one line says so (`reach.ts`). Where the AI writes those words back, the real one stands again, spelt as it was in that thing; words that stand for none on the page now are refused, with the ones there are. A number that is part of a photo is seen: people choose their photos, and code can't read them. A name from before still counts while it can mean only one. `isError` only when a code isn't open or we failed.
 
 **9. What the AI is told** is lane D's `content/ai`: `START`, `RULES`, `MOVES` (long and short), `EXAMPLES`, `CHAPTERS`. `open_page` answers, in at most 6,000 letters:
 
@@ -79,7 +79,9 @@ what is empty · the brain's brief(), with four ideas>
 ----- 7Q3F
 ```
 
-Too long: words are cut to 60 letters, then 24, then parts are only counted ("34 more: look at b_…"). `look` is that without `START`, up to 12,000 letters, with positions, overlaps and what the person changed since `told`; of one thing, every field by name, kind and limit. The photographer later adds an `image`; the text stays whole without it.
+Too long: words are cut to 60 letters, then 24, then parts are only counted ("34 more: look at b_…"). `look` is that without `START`, up to 12,000 letters, with positions, overlaps and what the person changed since `told`; of one thing, every field by name, kind and limit. The photographer later adds an `image` of the page; the text stays whole without it.
+
+A thing's line says which of their files it shows and where a tap on it leads. **Photos are seen, not guessed:** `look` with `at` a file (f_…) brings that photo, with `photos` up to twelve on one sheet, in the order they are named beside it, where each says where it stands (`photos.ts`). One that can't be read is a gap, and is named. A JPEG of at most 95,000 bytes, made from what we serve anyway.
 
 **10. The tools.** Instructions, since ChatGPT reads the first 512 letters:
 
@@ -88,7 +90,7 @@ Too long: words are cut to 60 letters, then 24, then parts are only counted ("34
 | Tool, title, input beside `code` | Description |
 |---|---|
 | `open_page` Open their page | Begin here. The person lets you in on their own screen, which can take 25 seconds. Answers with their page and its ids, what they told us, what is missing and how to work on it. If they haven't tapped yet, call it again. |
-| `look` Look at the page: `at?` | The page as it is now: what stands where, overlaps or is empty, and what the person changed since. With `at` (t_…, b_…, l_…) all about one thing. Look after every change. |
+| `look` Look at the page: `at?` | The page as it is now: what stands where, overlaps or is empty, and what the person changed since. With `at` all about one thing (t_…, b_…, r_…, l_…), or their photos as a picture. The answer to a change says what came of it, so look again when you are unsure, and once before you say you are done. |
 | `find` Find things for it: `for? job? mood? colour? loud? takes?` | Searches our shelf of things a page can hold: signs, players, menus. Answers what each does, what it needs, and its name for `change`. |
 | `ideas` Ideas for this page: `on? turn?` | Four ideas for this page or one thing on it, each with why and a ready move; `turn` 2 gives others. Let the person choose. |
 | `how` How pages are made well: `about` | One chapter: every move with examples, letters, colours, composition, or a kind of page. |
@@ -107,7 +109,7 @@ Too long: words are cut to 60 letters, then 24, then parts are only counted ("34
 3. **Their hand wins:** a move that would change what the person changed after `seen` isn't done, unless it is sent again with the new `seen`. Checked once more inside `addSteps`, on the held page (`guard`), so nothing that comes in between is lost. Every answer with a new `seen` names what the person changed.
 4. Swap the invite once more, counting the steps. Gone: nothing is written.
 5. One `addSteps`, each step refused alone. Only after it is written down what the AI has been told, so a write that fails loses neither the person's change nor their answer.
-6. Answer each move's line and number, or why not; the new `seen`; what the person changed; what `fit` found.
+6. Answer each move's line and number, or why not; what it brought that the line doesn't say (new names and where they stand, a part that went and with what, the colours as they came out); the new `seen`; what the person changed; what `fit` found.
 
 **13. `undo`** takes the AI's newest own turn (made through this door, under the name that was let in) as it stood at `seen`, or one line, through `addSteps` with `undoes`, `by` still `ai` and `ref`s made the same way. A step stays, and is named, if taking it back would change what a later hand set.
 

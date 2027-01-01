@@ -1,5 +1,14 @@
 import { createHash } from 'node:crypto';
-import { type By, LIMITS, type Step, standing, takeBack } from '@hrizzup/page';
+import {
+  type By,
+  type FileFacts,
+  type Files,
+  LIMITS,
+  type Op,
+  type Step,
+  standing,
+  takeBack,
+} from '@hrizzup/page';
 import { CHAPTERS as ABOUT, MOVES, RULES, START } from '@hrizzup/remix/told';
 import { tellRev } from '../studio/news.ts';
 import { codeAt, type Quick } from '../studio/quick.ts';
@@ -29,13 +38,17 @@ import {
   wondered,
 } from './invite.ts';
 import { readLoose } from './loose.ts';
+import { IN_A_ROW, ON_A_SHEET, pictureOf } from './photos.ts';
 import { changed, inviteOn } from './record.ts';
 import { moveShape, type Schema } from './shape.ts';
 import {
   briefText,
+  cameText,
   faultsText,
+  filesText,
   heldOf,
   ideasText,
+  isSeen,
   oneText,
   pageText,
   plain,
@@ -57,7 +70,8 @@ export type Door = {
   began: number;
   signal?: AbortSignal;
 };
-export type Said = { text: string; isError?: true; how: string };
+/** `picture`: a JPEG in base64, only where the app asked for one. */
+export type Said = { text: string; picture?: string; isError?: true; how: string };
 export type Args = { readonly [name: string]: unknown };
 
 /** An app gives up after a minute, and repeats what is slow. */
@@ -239,7 +253,9 @@ async function openPage(door: Door, args: Args): Promise<Said> {
   return {
     how: 'in',
     text: tell(
-      [`You are in. seen: ${row.rev}`, ...more.ours, START, RULES].join('\n'),
+      [`You are in. seen: ${row.rev}`, ...more.ours, START, RULES, ...photosHint(held.files)].join(
+        '\n',
+      ),
       safe(row, [pageText(held, door.studio.shelf, room), about, ...more.theirs]),
     ),
   };
@@ -252,7 +268,9 @@ async function look(door: Door, args: Args): Promise<Said> {
   const more = meanwhile(here);
   const at = typeof args.at === 'string' ? args.at.trim() : '';
   const held = heldOf(row);
-  const one = at ? oneText(held, shelf, at) : null;
+  const photos = PHOTOS.exec(at);
+  if (photos) return lookAtPhotos(door, here, Number(photos[1]) || 1);
+  const one = at ? oneText(held, shelf, at, LOOK_MOST - 800) : null;
   if (at && one === null) {
     return no(
       `There is no ${plain(at, 40)} on the page. Look at the whole page for its ids.`,
@@ -262,11 +280,69 @@ async function look(door: Door, args: Args): Promise<Said> {
   await nowKnows(door, here, row.rev, { isLook: true });
   const faults = at ? '' : faultsText(heldOf(row), shelf);
   const text = one ?? pageText(held, shelf, LOOK_MOST - faults.length - 800, true);
+  const file = held.files[at];
+  const photo = file && isSeen(file) ? await photosSeen(door, [file]) : null;
   return {
     how: at ? 'one' : 'all',
+    ...(photo?.jpeg ? { picture: photo.jpeg } : {}),
     text: tell(
-      [`seen: ${row.rev}`, ...more.ours].join('\n'),
+      [
+        `seen: ${row.rev}`,
+        ...(photo && !photo.jpeg ? [NO_PICTURE] : []),
+        ...(at ? [] : photosHint(held.files)),
+        ...more.ours,
+      ].join('\n'),
       safe(row, [text, faults && `The check found\n${faults}`, ...more.theirs]),
+    ),
+  };
+}
+
+const PHOTOS = /^(?:photo|picture)s?(?:\s+(\d{1,3}))?$/i;
+const NO_PICTURE = 'No picture right now. Go on with the words.';
+const photosHint = (files: Files): string[] =>
+  Object.values(files).some(isSeen)
+    ? ['To see what is on their photos: look at photos, or at one (f_…).']
+    : [];
+/** The words are worth more than the picture: without it they go out alone. */
+const photosSeen = async ({ studio }: Door, shown: readonly FileFacts[]) => {
+  const none = { jpeg: null, lost: shown.map((one) => one.id) };
+  if (!studio.files) return none;
+  return pictureOf(studio.files.objects, shown).catch((error: unknown) => {
+    console.error(`door: no photos: ${error instanceof Error ? error.name : ''}`);
+    return none;
+  });
+};
+
+/** All their photos, a sheet at a time, in an order that stays when some of them are put on the page meanwhile. */
+async function lookAtPhotos(door: Door, here: Inside, said: number): Promise<Said> {
+  const { row } = here;
+  const { page, files } = heldOf(row);
+  const turn = Math.max(1, said);
+  const all = Object.values(files)
+    .filter(isSeen)
+    .sort((a, b) => (a.id < b.id ? -1 : 1));
+  const shown = all.slice((turn - 1) * ON_A_SHEET, turn * ON_A_SHEET);
+  const { jpeg, lost } = await photosSeen(door, shown);
+  const left = all.length - turn * ON_A_SHEET;
+  const more = meanwhile(here);
+  await nowKnows(door, here, row.rev, { isLook: true });
+  const says =
+    shown.length === 0
+      ? `${all.length === 0 ? 'They have put no photos here yet' : 'There are no more'}. They add photos themselves, on their own screen.`
+      : jpeg
+        ? `The picture: their photos${shown.length > 1 ? `, row by row, ${IN_A_ROW} in a row, in this order` : ''}.${lost.length > 0 ? ` A white gap is one that can't be read right now: ${lost.join(', ')}.` : ''}`
+        : NO_PICTURE;
+  return {
+    how: jpeg ? 'photos seen' : 'photos',
+    ...(jpeg ? { picture: jpeg } : {}),
+    text: tell(
+      [
+        `seen: ${row.rev}`,
+        says,
+        ...(left > 0 ? [`${left} more: look at photos ${turn + 1}.`] : []),
+        ...more.ours,
+      ].join('\n'),
+      safe(row, [filesText(page, shown), ...more.theirs]),
     ),
   };
 }
@@ -377,7 +453,10 @@ async function change(door: Door, args: Args): Promise<Said> {
   if (before.length > 0) {
     const more = meanwhile(here);
     await nowKnows(door, here, row.rev);
-    const lines = before.map((step) => `line ${step.n}: ${plain(step.says)}`);
+    const lines = before.map((step) => {
+      const came = cameText(step.ops, heldOf(row).page);
+      return `line ${step.n}: ${plain(step.says)}${came && ` · now ${plain(came, 600)}`}`;
+    });
     return {
       how: 'again',
       text: tell(
@@ -389,7 +468,7 @@ async function change(door: Door, args: Args): Promise<Said> {
       ),
     };
   }
-  const { done } = work(row.page, studio.shelf, sent, {
+  const { page: planned, done } = work(row.page, studio.shelf, sent, {
     files: Object.keys(row.files),
     seed: of,
     zone: invite.zone,
@@ -426,7 +505,9 @@ async function change(door: Door, args: Args): Promise<Said> {
   if (added) tellRev(studio.quick, here.page, added.rev);
   // Only now that nothing can fail any more is it told; and what is on the page is there, whatever becomes of this note.
   await nowKnows(door, here, added?.rev ?? row.rev).catch(() => undefined);
-  const lines = done.map((one, i) => lineOf(one, i, `${of}_${i}`, added));
+  const after = heldOf({ ...row, page: added?.page ?? planned }).page;
+  const came = (ops: readonly Op[]) => cameText(ops, after, row.page);
+  const lines = done.map((one, i) => lineOf(one, i, `${of}_${i}`, added, came));
   const isGood = lines.filter((one) => one.isDone).length;
   const now = added?.page ?? null;
   const was = new Set(faultsText(row, studio.shelf).split('\n'));
@@ -458,7 +539,13 @@ const withNew = (here: Inside, added: Added | null): Inside => ({
   ...here,
   steps: [...here.steps, ...(added?.steps.filter((step) => step.n > here.row.rev) ?? [])],
 });
-function lineOf(one: Worked, i: number, ref: string, added: Added | null) {
+function lineOf(
+  one: Worked,
+  i: number,
+  ref: string,
+  added: Added | null,
+  came: (ops: readonly Op[]) => string,
+) {
   const nr = `${i + 1}`;
   if (!one.ok) return { isDone: false, text: `${nr} not done: ${plain(one.says, 600)}` };
   const note = one.note ? ` (${plain(one.note, 600)})` : '';
@@ -466,7 +553,11 @@ function lineOf(one: Worked, i: number, ref: string, added: Added | null) {
   const refused = added?.refused.find((step) => step.ref === ref);
   if (refused) return { isDone: false, text: `${nr} not done: ${plain(refused.says)}` };
   const n = added?.steps.find((step) => step.ref === ref)?.n;
-  return { isDone: true, text: `${nr} done, line ${n}: ${plain(one.says)}${note}` };
+  const brought = came(one.ops);
+  return {
+    isDone: true,
+    text: `${nr} done, line ${n}: ${plain(one.says)}${note}${brought && ` · now ${plain(brought, 600)}`}`,
+  };
 }
 
 /** Moves as a list, as one alone, or as text some apps make of them. */
@@ -656,10 +747,12 @@ export const TOOLS: readonly Tool[] = [
   {
     name: 'look',
     title: 'Look at the page',
-    says: 'The page as it is now: what stands where, overlaps or is empty, and what the person changed since. With at (t_…, b_…, l_…) all about one thing. Look after every change.',
+    says: 'The page as it is now: what stands where, overlaps or is empty, and what the person changed since. With at: all about one thing, or their photos as a picture. The answer to a change says what came of it, so look again when you are unsure, and once before you say you are done.',
     reads: true,
     input: input({
-      at: words('One thing (t_…), part (b_…), list (l_…) or file (f_…). Left out: the whole page.'),
+      at: words(
+        'One thing (t_…), part (b_…), further page (r_…) or list (l_…); one photo (f_…) or photos to see them. Left out: the whole page.',
+      ),
     }),
     run: look,
   },
